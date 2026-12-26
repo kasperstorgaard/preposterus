@@ -13,8 +13,6 @@ Considered and rejected, or out of scope.
 
 | Not doing | Why |
 | --- | --- |
-| Shuffle button | A slot machine, the same feel as AI (suggested, to confirm) |
-| Template voting | Needs a backend (suggested, to confirm) |
 | Templates as the starting point | From scratch comes first ([3](decisions.md#3-from-scratch-first-templates-toned-down)) |
 | Three modes: layout, background, text | Replaced by phases ([6](decisions.md#6-phases-instead-of-modes)) |
 | Flicking words between lines | Breaks are typed ([11](decisions.md#11-line-breaks-are-typed-flicking-is-a-bonus)) |
@@ -24,11 +22,9 @@ Considered and rejected, or out of scope.
 | Translated app copy | English only ([8](decisions.md#8-english-only-open-props)) |
 | A library of saved posters in v0.5 | A single draft ([20](decisions.md#20-local-only-for-v05-every-export-carries-the-design)) |
 | Server backup and encryption without accounts | The key is lost or the server sees it ([22](decisions.md#22-later-with-accounts-design-files-backed-up-encrypted)) |
-| Per-element layers panel | It grows forever; the phase stack is small and fixed (suggested, to confirm) |
-| Pen tool | Not a full design tool ([mission](mission.md#product-north-star)) (suggested, to confirm) |
 | Photo editing | Not a full design tool, and not Photoshop ([mission](mission.md#product-north-star)) |
 | Multiple pages | A design is a single page ([10](decisions.md#10-a3-is-the-largest-format-and-a-stretch-case)) |
-| Manual leading, tracking or kerning | Locked, so effort goes into decisions (suggested, to confirm) |
+| Manual leading, tracking or kerning | Locked, so effort goes into decisions ([decision 23](decisions.md#23-product-calls-from-the-brainstorm)) |
 | A Danish club niche | The audience is broad ([mission](mission.md#product-north-star)) |
 | Snell as a twin, for now | Parked ([1](decisions.md#1-preposterus-only-snell-parked)) |
 
@@ -129,7 +125,6 @@ Considered and rejected, or out of scope.
 
 ## Type
 
-- Locked: leading, tracking, kerning, spacing between elements and the scale.
 - Chosen: semantic type, font pairing, weight, color, line breaks and alignment.
 - Few steps with big differences: five distinct weights beat 900 values.
 - Leading is tuned by hand per type and font. 8-10 fonts and about 5 types is at

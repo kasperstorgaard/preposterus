@@ -490,5 +490,7 @@ gets a new entry that supersedes the old one, which stays.
     delimiters.
   - Fonts have good pairings, with overrides.
   - Custom fonts could be ok if the user is asked to configure them.
+  - No manual type settings: leading, tracking, kerning, spacing between
+    elements and the scale are locked.
 - **Alternatives:** none recorded.
-- **Why:** none recorded.
+- **Why:** none recorded, except for type settings: "Manual type combos, yes."
