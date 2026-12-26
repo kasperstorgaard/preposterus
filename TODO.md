@@ -25,14 +25,16 @@ In order. See [decision 16](docs/decisions.md#16-preliminary-tech-directions).
 Measured as [decision 24](docs/decisions.md#24-measured-on-desktop-proxies-and-an-android-phone)
 says.
 
-- **A print PDF comes out of a phone, offline,** with copyable text, or we know
-  krilla in WASM can't do it. Size and time are recorded.
+- **A print PDF comes out of the Android phone and Playwright WebKit,
+  offline,** with copyable text, or we know krilla in WASM can't do it. Size
+  and time are recorded.
 - **A title always fits perfectly** while you type it and break its lines, and
-  moving it across the grid stays at 60 fps on the baseline: one title, one
-  font, and fun for five minutes.
-- **Big photos and drafts survive on a phone:** ten 48 MP imports without a
-  reload, and a draft still there after relaunch, in a tab and in a Home
-  Screen install.
+  moving it across the grid stays at 60 fps in throttled Chromium: one title,
+  one font, and fun for five minutes on the Android phone.
+- **Big photos and drafts survive on the Android phone:** ten 48 MP imports
+  without a reload, and a draft still there after relaunch. The iOS risks, tab
+  reloads under memory pressure and Home Screen installs starting empty, are
+  left out.
 - **The PDF matches the preview,** and a font missing part of the Western set
   fails the build.
 - **The performance budgets are numbers,** replacing TBD in

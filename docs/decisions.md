@@ -354,6 +354,7 @@ gets a new entry that supersedes the old one, which stays.
   interactions when drawing."
 - **Limit:** Linux Chromium draws differently from iOS Safari. Real iPhones are
   checked by hand.
+- **Superseded in part:** by [24](#24-measured-on-desktop-proxies-and-an-android-phone). No iPhone is checked by hand.
 
 ## 19. Cloudflare for static hosting, GitHub Actions as the one pipeline
 
@@ -417,6 +418,7 @@ gets a new entry that supersedes the old one, which stays.
 - **Limit:** other apps may strip the attachment when they re-save a PDF, so
   it's a backup, not a guarantee. IndexedDB doesn't carry into a Home Screen
   install (confirm on the iOS versions we support).
+- **Superseded in part:** by [24](#24-measured-on-desktop-proxies-and-an-android-phone). The Home Screen limit can't be confirmed.
 
 ## 21. Design files open forever
 
@@ -500,21 +502,30 @@ gets a new entry that supersedes the old one, which stays.
 ## 24. Measured on desktop proxies and an Android phone
 
 - **Date:** 2026-12-26
-- **Decision:** supersedes [9](#9-supported-iphones-iphone-11-and-ios-26).
-  There is no iPhone to test on. iPhones on iOS 26 are still supported, but
-  nothing is measured on one. Where a spike or check says iPhone 11, it now
-  means:
+- **Decision:** supersedes [9](#9-supported-iphones-iphone-11-and-ios-26), and
+  the hand checks on a real iPhone in
+  [18](#18-tests-engine-under-bun-test-snapshots-and-e2e-in-playwright) and
+  [20](#20-local-only-for-v05-every-export-carries-the-design). There is no
+  iPhone to test on. iPhones on iOS 26 are still supported, but nothing is
+  measured on one. Where a spike or check says iPhone 11, it now means:
   - **Speed:** Playwright Chromium on a phone viewport, with CPU throttling.
-    The rate is calibrated per machine: its Speedometer score against the
-    A13's, with no rate below 1. Throttling doesn't reach workers, so worker
-    code is timed on the main thread.
-  - **Safari behaviour:** Playwright WebKit with an iPhone profile.
-  - **By hand:** Chrome on an Android phone, offline too, on the preview URL.
+    The rate is the machine's Speedometer 3.1 score over the A13's (19.8,
+    [community run](https://kreier.github.io/benchmark/browserbench/)), never
+    below 1. Each spike report records its machine, score and rate. Speed is
+    measured in spikes, not gated in CI. Throttling doesn't reach workers, so
+    worker code is timed on the main thread.
+  - **Safari behaviour:** Playwright WebKit with an iPhone profile. It answers
+    whether something runs in the engine iPhones use.
+  - **By hand:** Chrome on the Android phone, offline too, on the preview URL.
 - **Alternatives:** a used iPhone 11; a real-device cloud such as BrowserStack;
   borrowing one.
-- **Why:** "I don't have iphone." Desktop WebKit and throttled Chromium are free
-  and run in CI.
-- **Limit:** iOS Safari's own limits go unchecked: memory and canvas caps, tab
-  reloads on big images, storage clearing and Home Screen installs. Playwright's
-  WebKit is not iOS Safari. A real iPhone check comes back if one turns up.
-
+- **Why:** "I don't have iphone." Desktop WebKit and throttled Chromium are
+  free.
+- **Limit:**
+  - iOS Safari's own limits go unchecked: memory and canvas caps, tab reloads
+    on big images, storage clearing, Home Screen installs, and how it draws.
+    Playwright's WebKit is not iOS Safari.
+  - Speed is an estimate. Throttling slows the CPU only, not the GPU, canvas
+    drawing or memory, and Chromium's JavaScript and WASM engine is not
+    Safari's.
+  - A real iPhone check comes back if one turns up.
