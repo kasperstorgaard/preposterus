@@ -370,7 +370,9 @@ export default {
     /**
      * Playwright locators are role or label based, page objects included. Also
      * no selector actions on a page or frame (`page.click(selector)`). Those are
-     * told apart from locator actions by the receiver's name.
+     * told apart from locator actions by the receiver's name, and by the first
+     * argument: a page method takes a selector there, a locator action takes
+     * nothing or options.
      */
     "e2e-role-locators": {
       create(context: Context) {
@@ -379,10 +381,13 @@ export default {
             const { callee } = node;
             if (callee.type !== "MemberExpression") return;
             const name = callee.property.name;
-            if (
-              !BANNED_LOCATORS.has(name) &&
-              !(SELECTOR_METHODS.has(name) && isPageLike(callee.object))
-            ) {
+            const first: Node | undefined = node.arguments[0];
+            const isSelectorAction =
+              SELECTOR_METHODS.has(name) &&
+              isPageLike(callee.object) &&
+              first !== undefined &&
+              first.type !== "ObjectExpression";
+            if (!BANNED_LOCATORS.has(name) && !isSelectorAction) {
               return;
             }
             context.report({

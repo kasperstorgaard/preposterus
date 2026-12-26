@@ -601,6 +601,14 @@ tester.run("e2e-role-locators", rules["e2e-role-locators"], {
       ),
     },
     {
+      name: "allows locator actions on a name that reads like a page",
+      code: lines(
+        `const homePage = page.getByRole("main");`,
+        `await homePage.click();`,
+        `await homePage.click({ timeout: 1000 });`,
+      ),
+    },
+    {
       name: "allows the keyboard, mouse and navigation",
       code: lines(
         `await page.goto("/");`,
@@ -653,6 +661,11 @@ tester.run("e2e-role-locators", rules["e2e-role-locators"], {
       code: `await page.${method}(".title");`,
       errors: [{ message: `Use getByRole or getByLabel, not ${method}().` }],
     })),
+    {
+      name: "reports a selector held in a variable, with options",
+      code: `await homePage.click(selector, { timeout: 1000 });`,
+      errors: [{ message: /not click\(\)/ }],
+    },
     ...["$", "$$", "$eval", "$$eval", "waitForSelector", "frameLocator"].map(
       (method) => ({
         name: `reports ${method} on anything`,

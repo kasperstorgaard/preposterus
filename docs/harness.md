@@ -57,7 +57,7 @@ without them until then.
   | `no-mocks`                | no mocks, spies or fake clocks; no e2e route stubs  |
   | `no-component-tests`      | no `*_test.tsx` and no component test libraries     |
   | `disable-needs-reason`    | every `oxlint-disable` names its rules and says why |
-  | `e2e-role-locators`       | no CSS or text locators, no selectors on a page     |
+  | `e2e-role-locators`       | role and label locators only; no selectors on pages |
   | `e2e-page-structure`      | page tests: one `goto`, asserts at the end          |
 
   The unit rules (`test-unit-imports`, `test-imports-own-module`,
@@ -70,10 +70,13 @@ without them until then.
 
   `e2e-role-locators` knows `page.click(selector)` from `locator.click()` by
   the receiver's name: `page`, `frame`, `popup` or a name ending in `Page`,
-  `Frame` or `Popup`. A page under another name gets through.
+  `Frame` or `Popup`. A page under another name gets through. A call with no
+  argument, or only options, is a locator action.
 
   The plugin's own tests in `plugins/` are outside the test style lint. They use
   helpers and loops on purpose.
+- **Limits:** `page.evaluate` with DOM queries, `.filter({ hasText })` and a
+  side effect inside a `const` (`const _ = input.push(x)`) are held by review.
 - **Why:** rules 7 and 8.
 - **When:** first code PR.
 - **Done when:** each rule fails the lint on a violation, and has its own test.
