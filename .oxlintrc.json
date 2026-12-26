@@ -1,0 +1,56 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "jsPlugins": ["./plugins/preposterus.ts"],
+  "plugins": ["typescript", "unicorn", "oxc", "import"],
+  "categories": {
+    "correctness": "error",
+    "suspicious": "error",
+    "perf": "error"
+  },
+  "ignorePatterns": ["node_modules", "dist", "test-results"],
+  "rules": {
+    "preposterus/no-component-tests": "error",
+    "import/no-cycle": "error",
+    "import/no-unassigned-import": ["error", { "allow": ["**/*.css"] }]
+  },
+  "overrides": [
+    {
+      "files": ["src/engine/**"],
+      "rules": {
+        "preposterus/engine-imports": "error",
+        "preposterus/engine-has-test": "error"
+      }
+    },
+    {
+      "files": ["src/**/*_test.ts", "scripts/**/*_test.ts", "snapshots/**"],
+      "rules": {
+        "preposterus/test-top-level": "error",
+        "preposterus/test-no-helpers": "error",
+        "preposterus/test-single-assert": "error",
+        "preposterus/no-mocks": "error"
+      }
+    },
+    {
+      "files": ["src/**/*_test.ts", "scripts/**/*_test.ts"],
+      "rules": {
+        "preposterus/test-unit-imports": "error",
+        "preposterus/test-imports-own-module": "error"
+      }
+    },
+    {
+      "files": ["e2e/**", "snapshots/**"],
+      "rules": {
+        "preposterus/no-mocks": "error",
+        "preposterus/e2e-role-locators": "error"
+      }
+    },
+    {
+      "files": ["e2e/**/*_test.ts", "snapshots/**/*_test.ts"],
+      "rules": { "preposterus/e2e-page-structure": "error" }
+    },
+    {
+      "files": ["e2e/**/*-journey_test.ts"],
+      "rules": { "preposterus/e2e-page-structure": "off" }
+    }
+  ]
+}
