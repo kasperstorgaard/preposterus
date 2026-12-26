@@ -353,13 +353,12 @@ tester.run("engine-imports", rules["engine-imports"], {
       filename: "/x/src/engine/text/lines.ts",
     },
     {
-      name: "allows import type from the UI",
-      code: `import type { Theme } from "../ui/theme.ts";`,
-      filename: "/x/src/engine/layout.ts",
-    },
-    {
-      name: "allows export type from the UI",
-      code: `export type { Theme } from "../ui/theme.ts";`,
+      name: "allows type imports that stay in the engine",
+      code: lines(
+        `import type { A } from "./a.ts";`,
+        `export type { B } from "./b.ts";`,
+        `type C = import("./c.ts").C;`,
+      ),
       filename: "/x/src/engine/layout.ts",
     },
     {
@@ -374,6 +373,48 @@ tester.run("engine-imports", rules["engine-imports"], {
     },
   ],
   invalid: [
+    {
+      name: "reports import type from the UI",
+      code: `import type { Theme } from "../ui/theme.ts";`,
+      filename: "/x/src/engine/layout.ts",
+      errors: [{ message: ENGINE }],
+    },
+    {
+      name: "reports import type from a package",
+      code: `import type { VNode } from "preact";`,
+      filename: "/x/src/engine/layout.ts",
+      errors: [{ message: ENGINE }],
+    },
+    {
+      name: "reports export type from the UI",
+      code: `export type { Theme } from "../ui/theme.ts";`,
+      filename: "/x/src/engine/layout.ts",
+      errors: [{ message: ENGINE }],
+    },
+    {
+      name: "reports a star type re-export",
+      code: `export type * from "../ui/theme.ts";`,
+      filename: "/x/src/engine/layout.ts",
+      errors: [{ message: ENGINE }],
+    },
+    {
+      name: "reports an import() type",
+      code: `type Node = import("preact").VNode;`,
+      filename: "/x/src/engine/layout.ts",
+      errors: [{ message: ENGINE }],
+    },
+    {
+      name: "reports typeof import()",
+      code: `type App = typeof import("../ui/app.tsx");`,
+      filename: "/x/src/engine/layout.ts",
+      errors: [{ message: ENGINE }],
+    },
+    {
+      name: "reports import = require()",
+      code: `import preact = require("preact");`,
+      filename: "/x/src/engine/layout.ts",
+      errors: [{ message: ENGINE }],
+    },
     {
       name: "reports a UI import",
       code: `import { App } from "../ui/app.tsx";`,

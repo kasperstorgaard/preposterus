@@ -86,8 +86,8 @@ without them until then.
 ## Import boundary lint
 
 - **What:** the engine imports nothing from the UI, the DOM or I/O. Imports
-  point inward. `import type` passes. The `engine-imports` rule lets an engine
-  file import only engine files, so packages are out too.
+  point inward. The `engine-imports` rule lets an engine file import only engine
+  files, types included, so packages are out too.
 - **Why:** rule 6. A pure core runs on any thread and under `bun test`, and
   gives preview and export one layout.
 - **When:** first code PR.
@@ -95,9 +95,9 @@ without them until then.
 - **Globals:** `src/engine/tsconfig.json` has no DOM lib and no Bun or Node
   types, so `document`, `window`, `fetch` and the like don't typecheck there.
   A `/// <reference>` directive anywhere in `src/` fails the lint.
-- **Limits:** a per-file lint does not see transitive imports. A type import of
-  a package or a file outside `src/` that references the DOM brings its globals
-  back. Engine tests are typechecked with every global.
+- **Limits:** the lint reads one file at a time. It holds because every engine
+  file is held, so imports can't leave the engine. Engine tests are typechecked
+  with every global.
 
 ## Image snapshots
 

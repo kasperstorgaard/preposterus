@@ -130,3 +130,11 @@ for (const path of ["src/engine/a.ts", "src/ui/a.ts"]) {
     });
   }
 }
+
+test("a type import from a package fails in the engine", () => {
+  const code = 'import type { VNode } from "preact";\nexport type A = VNode;\n';
+
+  const result = lint("src/engine/a.ts", code);
+
+  deepStrictEqual(result, ["preposterus(engine-imports)"]);
+});

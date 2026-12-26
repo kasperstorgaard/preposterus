@@ -215,7 +215,8 @@ export default {
 
     /**
      * The engine imports only the engine: no UI, no packages (Preact included),
-     * no node: or bun: modules. `import type` passes. Tests are held by
+     * no node: or bun: modules. Type imports too: a type import of a file that
+     * references the DOM brings its globals back. Tests are held by
      * test-unit-imports instead.
      */
     "engine-imports": {
@@ -235,7 +236,7 @@ export default {
           }
           context.report({
             node,
-            message: `The engine imports only the engine (\`import type\` is fine): "${source ?? "a computed path"}"`,
+            message: `The engine imports only the engine, types included: "${source ?? "a computed path"}"`,
           });
         };
         return {
@@ -246,14 +247,15 @@ export default {
               message: "The engine holds no JSX: it would import Preact.",
             });
           },
-          ImportDeclaration(node: Node) {
-            if (node.importKind !== "type") check(node);
-          },
+          ImportDeclaration: check,
           ExportNamedDeclaration(node: Node) {
-            if (node.source && node.exportKind !== "type") check(node);
+            if (node.source) check(node);
           },
-          ExportAllDeclaration(node: Node) {
-            if (node.exportKind !== "type") check(node);
+          ExportAllDeclaration: check,
+          // `import("…").A` in a type, and `import a = require("…")`
+          TSImportType: check,
+          TSExternalModuleReference(node: Node) {
+            check({ ...node, source: node.expression });
           },
           ImportExpression: check,
         };
