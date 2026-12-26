@@ -1,0 +1,20 @@
+{
+  "name": "spike-krilla-wasm",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "wasm": "./build.sh",
+    "build": "vite build web",
+    "preview": "vite preview web --host",
+    "bench": "bun bench.ts",
+    "photo": "bun make-photo.ts"
+  },
+  "dependencies": {
+    "harfbuzzjs": "1.6.4"
+  },
+  "devDependencies": {
+    "binaryen": "^134.0.0",
+    "playwright": "1.61.0",
+    "vite": "^8.1.0"
+  }
+}

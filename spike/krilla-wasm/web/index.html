@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>krilla spike</title>
+    <style>
+      body { font: 16px/1.5 system-ui, sans-serif; margin: 16px; }
+      button, a { display: block; box-sizing: border-box; width: 100%; min-height: 48px; margin: 8px 0; padding: 12px; font: inherit; text-align: center; }
+      a { border: 1px solid; border-radius: 6px; }
+      a[hidden] { display: none; }
+      pre { white-space: pre-wrap; }
+    </style>
+  </head>
+  <body>
+    <h1>krilla spike</h1>
+    <button id="export" disabled>Export</button>
+    <a id="open" target="_blank" hidden>Open PDF</a>
+    <a id="download" download="spike.pdf" hidden>Download PDF</a>
+    <pre id="log"></pre>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>
