@@ -127,7 +127,7 @@ without them until then.
     `--update-snapshots` can't overwrite one with the other.
 - **Why:** rule 6, one layout for preview and export.
 - **When:** with PDF export, after
-  [spike 4](decisions.md#19-preliminary-tech-directions).
+  [spike 4](decisions.md#16-preliminary-tech-directions).
 - **Done when:** a PDF that differs from the preview fails CI.
 
 ## Playwright e2e
@@ -150,18 +150,17 @@ without them until then.
 ## Server
 
 - **What:** v0.5 has no server
-  ([decision 27](decisions.md#27-local-only-for-v05-every-export-carries-the-design)).
-  With accounts, e2e runs against the real Worker and its storage,
-  running locally. No mocks, as in skub. Media backups go to R2, with local
-  storage in dev and e2e. The cookie signing key is a secret.
+  ([decision 20](decisions.md#20-local-only-for-v05-every-export-carries-the-design)).
+  With accounts, e2e runs against the real Worker and its storage (design files
+  in R2, behind a login), running locally. No mocks, as in skub.
 - **Why:** rules 4, 8 and 11.
 - **When:** later, with accounts.
-- **Done when:** e2e shows a draft restored from the server backup.
+- **Done when:** e2e shows a design restored from its backup after signing in.
 
 ## Control limits
 
 - **What:** the limits in
-  [decision 22](decisions.md#22-contextual-menus-in-four-levels-of-control).
+  [decision 12](decisions.md#12-contextual-menus-in-four-levels-of-control).
   Menu definitions are data, typed to at most 5 entries per slide, so a sixth
   control doesn't compile. A Playwright test counts controls by role in each
   slide of every phase, and on the poster.
@@ -177,7 +176,7 @@ without them until then.
   test opens each with the app's "open file" and snapshots the poster. A newer
   file than the app is checked too: it opens without being overwritten.
 - **Why:** rule 11. Exports carry the design, so every shipped version must
-  open forever ([decision 28](decisions.md#28-design-files-open-forever)).
+  open forever ([decision 21](decisions.md#21-design-files-open-forever)).
 - **When:** from the first public export.
 - **Done when:** removing a migration step fails CI.
 
@@ -216,8 +215,8 @@ without them until then.
   snapshot review page is included. CI does not test against it. PRs from forks
   get no preview. Needs a Cloudflare API token as a GitHub secret.
 - **No data:** previews hold none, so there's nothing to clean up.
-- **Later, with accounts:** previews hold data. Each needs its own
-  storage, a cleanup when the PR closes, and a cookie signing key secret.
+- **Later, with accounts:** previews hold data. Each needs its own storage and
+  a cleanup when the PR closes.
 - **Why:** rule 3. A phone in the hand beats an emulated one.
 - **When:** first code PR with UI.
 - **Done when:** a pushed branch opens on a phone at its own URL.

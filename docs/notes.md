@@ -178,7 +178,7 @@ Working name. Hobby project, stewing stage. Notes as of 2026-12-26, merged from 
 - Set leading per type + font, tuned by hand. 8-10 fonts and about 5 types is 50 values at most.
 - Keep a minimum gap between roles when stepping down, so the title never ends up subtitle sized.
 - Set a floor. Below it, suggest a roomier layout or say "cut some text".
-- Å: open the leading only when glyphs would actually collide, applied to the whole title. (Changed: no special cases for Å or other accents. The normal leading handles them, see [decisions 19](decisions.md#19-preliminary-tech-directions).)
+- Å: open the leading only when glyphs would actually collide, applied to the whole title. (Changed: no special cases for Å or other accents. The normal leading handles them, see [decisions 16](decisions.md#16-preliminary-tech-directions).)
 - Compensate for side bearings on large type, or big titles look indented.
 - Without photos, type can lean on flat color, rules and blocks, oversized or cropped type, big numerals, and sparing paper grain or misregistration.
 
@@ -198,7 +198,7 @@ Working name. Hobby project, stewing stage. Notes as of 2026-12-26, merged from 
   2. The user adjusts title leading, title tracking, body leading and weight mapping on real specimens.
   3. Specimens are deliberately nasty: accented capitals under a line with descenders, all caps, long words, a date, a price.
   4. Name it and save it.
-- Check for æ, ø and å on import and say so upfront. (Changed: broad Western coverage instead, see [decisions 19](decisions.md#19-preliminary-tech-directions).)
+- Check for æ, ø and å on import and say so upfront. (Changed: broad Western coverage instead, see [decisions 16](decisions.md#16-preliminary-tech-directions).)
 - Let a font be title only.
 - When sharing designs, share the tuning and font name, never the font file, because of licences.
 - Custom fonts come after v1, but the tuning format should exist from day one.
@@ -240,7 +240,7 @@ Working name. Hobby project, stewing stage. Notes as of 2026-12-26, merged from 
 
 **Decided**
 
-- Mobile first, with context-based menus because space is limited. (see [decisions 22](decisions.md#22-contextual-menus-in-four-levels-of-control))
+- Mobile first, with context-based menus because space is limited. (see [decisions 12](decisions.md#12-contextual-menus-in-four-levels-of-control))
 - Work happens in phases (or modes). Most phases are also layers: the same thing. Known so far: the image phase/layer, the typography settings phase, the positioning phase for text, and more to come. This replaces the earlier three modes (layout, background, text).
 - The grid and systems setup is a phase too, but not really a layer. It sets the rules the layers follow rather than painting anything.
 - Pinch is probably reserved for zoom.
@@ -266,7 +266,7 @@ Working name. Hobby project, stewing stage. Notes as of 2026-12-26, merged from 
 | Two-finger tap | Undo |
 
 - Every gesture has a visible button equivalent.
-- Line breaks get their own state: select the title, tap "Break", then flick words between lines while the type refits. (Changed: line breaks are typed with return or set from the contextual menu, see [decisions 21](decisions.md#21-line-breaks-are-typed-flicking-is-a-bonus).)
+- Line breaks get their own state: select the title, tap "Break", then flick words between lines while the type refits. (Changed: line breaks are typed with return or set from the contextual menu, see [decisions 11](decisions.md#11-line-breaks-are-typed-flicking-is-a-bonus).)
 - Emphasis: push a word or element up or down the scale.
 - Everything is live on your own poster. No preview, no apply button.
 
@@ -318,14 +318,14 @@ Working name. Hobby project, stewing stage. Notes as of 2026-12-26, merged from 
 
 **Suggested**
 
-- **Layout engine:** TypeScript, a pure function in a worker. Takes document + tokens, returns positioned glyphs. WASM gains nothing here. (Changed: it runs on the main thread, see [decisions 19](decisions.md#19-preliminary-tech-directions).)
+- **Layout engine:** TypeScript, a pure function in a worker. Takes document + tokens, returns positioned glyphs. WASM gains nothing here. (Changed: it runs on the main thread, see [decisions 16](decisions.md#16-preliminary-tech-directions).)
 - **Shaping:** harfbuzzjs, loaded early. Shape each word once per font and weight, then cache.
 - **Preview:** glyph outlines cached as `Path2D`, filled on a normal canvas.
 - **PDF:** krilla, kept off the first load but fetched in the background right after, so export works offline. Fed the same glyph positions. **Compiling it to WASM is unverified, so spike it early.**
 - **DOM:** UI and text input only. Editing text inside a canvas on mobile is misery.
 - **Offline:** a hand-written service worker that precaches every hashed asset, the fonts and both WASM files. Skub's came to 2.6 KB gz. Keep the previous build's assets so an open tab survives a deploy, and ask for persistent storage on first save. Skub's `docs/cloudflare-move/spikes/offline-sw.md` lists the gotchas.
 - Skip CanvasKit: a whole graphics engine for a job native canvas already does.
-- Flicking a word between lines only re-runs arithmetic, no reshaping, so it should be possible every frame. (Changed: no flicking words between lines, see [decisions 21](decisions.md#21-line-breaks-are-typed-flicking-is-a-bonus).)
+- Flicking a word between lines only re-runs arithmetic, no reshaping, so it should be possible every frame. (Changed: no flicking words between lines, see [decisions 11](decisions.md#11-line-breaks-are-typed-flicking-is-a-bonus).)
 - Likely hard parts: PDF export (font embedding, bleed, CMYK, blend modes) and iOS memory limits with large photos.
 
 **Why not HTML-in-Canvas:** when checked in December 2026 it was in Chrome only. No Safari means no iPhones. It would also leave line breaking to the browser and export only pixels.
@@ -340,15 +340,15 @@ Working name. Hobby project, stewing stage. Notes as of 2026-12-26, merged from 
   2. Possible later: signup is the paid point, about $3, preferably one-time, for saved posters and sync.
   3. Lowest priority: free signup with donations.
 - ~~Exports are free, so losing locally saved work is rare and not worth designing around.~~ Superseded: the server backs up one draft, see the next point.
-- Local saving is the core, and the server is a backup of one draft per anonymous session (a cookie id, no account). Saving several posters is later and paid (option 2). See [decision 15](decisions.md#15-local-first-with-a-server-backup-of-one-draft). (Changed: v0.5 is local only, and the server backup is on hold until accounts, see [decisions 27](decisions.md#27-local-only-for-v05-every-export-carries-the-design).)
+- Local saving is the core, and the server is a backup of one draft per anonymous session (a cookie id, no account). Saving several posters is later and paid (option 2). See [decision 22](decisions.md#22-later-with-accounts-design-files-backed-up-encrypted). (Changed: v0.5 is local only, and the server backup is on hold until accounts, see [decisions 20](decisions.md#20-local-only-for-v05-every-export-carries-the-design).)
 
 **Suggested**
 
 - "Free forever" is an architecture decision: static files, everything on the device, no uploads. Open source would make it credible.
 - Ask for donations right after export: one line, easy to ignore, never blocking.
 - Ask the browser for persistent storage. It's one line of code.
-- Let people save a design as a file, and embed the design in the exported PDF so it can be reopened and edited. (Changed: decided, every export carries the design, see [decisions 27](decisions.md#27-local-only-for-v05-every-export-carries-the-design).)
-- No cap on local saves. Only charge for what costs money, which is sync. (Changed: a single draft, on the device and the server, see [decisions 19](decisions.md#19-preliminary-tech-directions).)
+- Let people save a design as a file, and embed the design in the exported PDF so it can be reopened and edited. (Changed: decided, every export carries the design, see [decisions 20](decisions.md#20-local-only-for-v05-every-export-carries-the-design).)
+- No cap on local saves. Only charge for what costs money, which is sync. (Changed: a single draft, on the device and the server, see [decisions 16](decisions.md#16-preliminary-tech-directions).)
 - If sync is one-time, cap storage per user.
 
 ## 13. Market
@@ -362,10 +362,10 @@ From a quick check on 2026-12-25. The tools were read about, not tried.
 
 **Suggested**
 
-- The pitch isn't unique, but the interaction model might be: semantic text, flicking line breaks, effort as the fun part, phone-first with proper print PDF. (Changed: flicking is for grid positioning and text flow direction, not line breaks, see [decisions 21](decisions.md#21-line-breaks-are-typed-flicking-is-a-bonus).)
+- The pitch isn't unique, but the interaction model might be: semantic text, flicking line breaks, effort as the fun part, phone-first with proper print PDF. (Changed: flicking is for grid positioning and text flow direction, not line breaks, see [decisions 11](decisions.md#11-line-breaks-are-typed-flicking-is-a-bonus).)
 - Good as a hobby, weak as a business.
 - "Not AI" and "0 ads" are reasons to like it, not to switch. Lead with "a good-looking poster from your phone in five minutes".
-- Possible niche: Danish school, club and association events. They make posters repeatedly, and proper Æ/Ø/Å is an edge. (Overruled: the audience is broad on purpose, see section 1. Æ/Ø/Å still matters.) (Changed: broad Western coverage instead, see [decisions 19](decisions.md#19-preliminary-tech-directions).)
+- Possible niche: Danish school, club and association events. They make posters repeatedly, and proper Æ/Ø/Å is an edge. (Overruled: the audience is broad on purpose, see section 1. Æ/Ø/Å still matters.) (Changed: broad Western coverage instead, see [decisions 16](decisions.md#16-preliminary-tech-directions).)
 - Cheapest test: make the same real event poster in neue-be, Flyer Maker and Canva on a phone.
 
 ## 14. Name and theme
@@ -424,7 +424,7 @@ Other names floated: Glutinator, Proscribo, Scribblius, Lacinia, Libellus, Invit
 
 1. Collect 20 posters you love. Note shared rules, layout archetypes and number of colors.
 2. Write the 15-20 one-line rules.
-3. First prototype: one title, one font, flick the line breaks, always fits perfectly. Needs only harfbuzzjs, one font and a canvas. If it isn't fun for five minutes, more templates won't save it. (Changed: line breaks are typed or set from the contextual menu, not flicked, see [decisions 21](decisions.md#21-line-breaks-are-typed-flicking-is-a-bonus).)
+3. First prototype: one title, one font, flick the line breaks, always fits perfectly. Needs only harfbuzzjs, one font and a canvas. If it isn't fun for five minutes, more templates won't save it. (Changed: line breaks are typed or set from the contextual menu, not flicked, see [decisions 11](decisions.md#11-line-breaks-are-typed-flicking-is-a-bonus).)
 4. Spike krilla compiled to WASM.
 5. Build the font tuning tool.
 
@@ -436,14 +436,14 @@ gh repo create preposterus --private --add-readme
 
 ## 16. Open questions
 
-- Print: home printer or print shop (bleed, CMYK)? (Preliminary answer: see [decisions 19](decisions.md#19-preliminary-tech-directions).)
-- App copy: English only at first? The humour is hard to translate. Posters themselves support every language. (Changed: Western languages only, see [decisions 19](decisions.md#19-preliminary-tech-directions).) (Answered: English only, see [decisions 24](decisions.md#24-english-only-open-props).)
+- Print: home printer or print shop (bleed, CMYK)? (Preliminary answer: see [decisions 16](decisions.md#16-preliminary-tech-directions).)
+- App copy: English only at first? The humour is hard to translate. Posters themselves support every language. (Changed: Western languages only, see [decisions 16](decisions.md#16-preliminary-tech-directions).) (Answered: English only, see [decisions 8](decisions.md#8-english-only-open-props).)
 - Palette and colors: curated only, or custom too?
 - Does the Monty Python theme fit with "no mascot"?
 - What did neue-be get right that's worth stealing?
 - Domain and trademark check for the name.
 - Full list of phases: where do color and spacers live?
-- Server backup guardrails: size and rate limits per session, a "delete my draft" button, a short privacy notice (photos of people are personal data under GDPR). (Partly answered: uploads only through the app, encrypted on the device, 7-day TTL; see [decisions 26](decisions.md#26-nobody-can-read-an-uploaded-image-including-us).) (Changed: on hold with the server backup; v0.5 still has a short privacy notice, see [decisions 27](decisions.md#27-local-only-for-v05-every-export-carries-the-design).)
+- Server backup guardrails: size and rate limits per session, a "delete my draft" button, a short privacy notice (photos of people are personal data under GDPR). (Partly answered: uploads only through the app, encrypted on the device, 7-day TTL; see [decisions 22](decisions.md#22-later-with-accounts-design-files-backed-up-encrypted).) (Changed: on hold with the server backup; v0.5 still has a short privacy notice, see [decisions 20](decisions.md#20-local-only-for-v05-every-export-carries-the-design).)
 - The empty page: how does someone who doesn't know what to build get going, now that templates are toned down? How are the examples found and used?
 - The app's own look: how the Monty Python theme shows in the interface, not just the posters.
 - Desktop: how far it's supported (mouse, keyboard shortcuts).
@@ -474,4 +474,4 @@ The first message, lightly cleaned up for typos:
 >
 > Approach: research literature and websites on good print design, web design. Use Open Props for inspo. Needs to be very very fast a la Squoosh. Preferably local first / worker based. JS required with a sorry, the things we are doing here need JS. Establish an opinionated size and spacing system. Some good font pairings with overrides.
 
-Later messages changed four things here: flick/pinch positioning gave way to spacers and pinch-to-zoom, voting hasn't come up again, the three modes became phases (most of which are also layers), and templates were toned down in favour of making things from scratch. (Changed: flicking is for grid positioning and text flow direction, see [decisions 21](decisions.md#21-line-breaks-are-typed-flicking-is-a-bonus).)
+Later messages changed four things here: flick/pinch positioning gave way to spacers and pinch-to-zoom, voting hasn't come up again, the three modes became phases (most of which are also layers), and templates were toned down in favour of making things from scratch. (Changed: flicking is for grid positioning and text flow direction, see [decisions 11](decisions.md#11-line-breaks-are-typed-flicking-is-a-bonus).)

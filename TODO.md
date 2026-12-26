@@ -17,9 +17,7 @@ PR finishes only part of an item, trim the item to what is left.
 
 ## Spikes
 
-In order. See [decision 19](docs/decisions.md#19-preliminary-tech-directions) and
-[decision
-21](docs/decisions.md#21-line-breaks-are-typed-flicking-is-a-bonus).
+In order. See [decision 16](docs/decisions.md#16-preliminary-tech-directions).
 
 - **A print PDF comes out of an iPhone 11, offline,** with copyable text, or we
   know krilla in WASM can't do it. Size and time are recorded.
@@ -45,14 +43,14 @@ In order. See [decision 19](docs/decisions.md#19-preliminary-tech-directions) an
 
 - **The control limits are checked visually** on an iPhone 11, in the app, and
   the numbers in [decision
-  22](docs/decisions.md#22-contextual-menus-in-four-levels-of-control) are
+  12](docs/decisions.md#12-contextual-menus-in-four-levels-of-control) are
   confirmed or changed.
 
 ## Backups
 
 - **A design comes back from its exported PDF,** photos included, through "open
   file". See [decision
-  27](docs/decisions.md#27-local-only-for-v05-every-export-carries-the-design).
+  20](docs/decisions.md#20-local-only-for-v05-every-export-carries-the-design).
 - **A design comes back from its exported PNG** too, if a spike shows it's
   feasible. Chat and social apps often recompress images and drop the data, so
   the spike checks that.
@@ -69,6 +67,4 @@ In order. See [decision 19](docs/decisions.md#19-preliminary-tech-directions) an
   on the device before upload, with a key tied to the account, as well as in
   transit. On hold: see
   [decision
-  15](docs/decisions.md#15-local-first-with-a-server-backup-of-one-draft),
-  [25](docs/decisions.md#25-uploaded-media-lives-7-days-on-the-server) and
-  [26](docs/decisions.md#26-nobody-can-read-an-uploaded-image-including-us).
+  22](docs/decisions.md#22-later-with-accounts-design-files-backed-up-encrypted).
