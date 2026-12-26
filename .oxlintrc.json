@@ -17,6 +17,15 @@
   },
   "overrides": [
     {
+      "files": ["src/**"],
+      "rules": {
+        "typescript/triple-slash-reference": [
+          "error",
+          { "lib": "never", "path": "never", "types": "never" }
+        ]
+      }
+    },
+    {
       "files": ["src/engine/**"],
       "rules": {
         "preposterus/engine-imports": "error",
