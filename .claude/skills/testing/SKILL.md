@@ -5,8 +5,9 @@ description: How to write tests - Arrange, Act, Assert for unit, image snapshot 
 
 # Testing
 
-The tooling and the reasons are in [harness.md](../../../docs/harness.md). None
-of it exists yet, so review holds these until it does.
+The tooling and the reasons are in [harness.md](../../../docs/harness.md). Unit
+tests and the test style lint exist. Playwright doesn't yet, so review holds the
+snapshot and e2e sections until it does.
 
 ## What goes where
 
@@ -20,6 +21,8 @@ No component tests, Playwright's `experimental-ct` included. No mocks, spies or
 fake clocks.
 
 ## Unit tests
+
+Run them with `bun run test`.
 
 - `*_test.ts` beside the module.
 - A file holds only imports and top-level `test(...)` calls. No `describe`,

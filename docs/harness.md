@@ -1,8 +1,9 @@
 # Harness
 
 The tooling that keeps Preposterus held to the [rules](rules.md). Each entry
-says what it is, why we need it, when it lands, and when it's done. None of it
-exists yet. How to write tests is in the
+says what it is, why we need it, when it lands, and when it's done. The first
+code PR's enforcers exist: unit tests, the test style and import boundary lint,
+the size report and CI. The rest don't yet. How to write tests is in the
 [testing skill](../.claude/skills/testing/SKILL.md).
 
 Prefer dogfooding over dev-only tools. Tests and reviews go through the app's
@@ -32,7 +33,8 @@ without them until then.
 - **What:** `*_test.ts` beside each module. Most tests live here: the layout
   engine is pure, so line breaks, sizes and positions are asserted as data.
   Engine code needs 100% line and function coverage per file
-  (`bunfig.toml`).
+  (`bunfig.toml`). The lint plugin's own tests run under `node --test`, since
+  Oxlint's `RuleTester` refuses Bun.
 - **Why:** rules 5, 6 and 8.
 - **When:** first code PR.
 - **Done when:** `bun test src` runs in CI, and an engine file below 100% fails
@@ -40,7 +42,8 @@ without them until then.
 
 ## Test style lint
 
-- **What:** an Oxlint JS plugin, ported from skub's `plugins/skub.ts`.
+- **What:** an Oxlint JS plugin, `plugins/preposterus.ts`, ported from skub's
+  `plugins/skub.ts`.
 
   | Rule                      | Holds                                               |
   | ------------------------- | --------------------------------------------------- |
@@ -56,7 +59,9 @@ without them until then.
   | `e2e-page-structure`      | page tests: one `goto`, asserts at the end          |
 
   The unit rules (`test-unit-imports`, `test-imports-own-module`,
-  `engine-has-test`) skip `e2e/` and `snapshots/`.
+  `engine-has-test`) skip `e2e/` and `snapshots/`. In `e2e/`, the shape rules
+  (`test-top-level`, `test-no-helpers`, `test-single-assert`) are off too. In
+  `snapshots/`, the assert may hold a locator call.
 - **Why:** rules 7 and 8.
 - **When:** first code PR.
 - **Done when:** each rule fails the lint on a violation, and has its own test.
@@ -69,7 +74,8 @@ without them until then.
 ## Import boundary lint
 
 - **What:** the engine imports nothing from the UI, the DOM or I/O. Imports
-  point inward. `import type` passes.
+  point inward. `import type` passes. The `engine-imports` rule lets an engine
+  file import only engine files, so packages are out too.
 - **Why:** rule 6. A pure core runs on any thread and under `bun test`, and
   gives preview and export one layout.
 - **When:** first code PR.
