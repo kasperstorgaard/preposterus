@@ -33,7 +33,8 @@ yet, and review holds the rule until it is.
 6. **A pure core.** The layout engine is a pure function, fully tested. The core
    has no I/O. Imports point inward: UI depends on the core, never the reverse.
    - Protects: one layout for preview and export.
-   - Enforced by: the import boundary lint and a coverage gate.
+   - Enforced by: the import boundary lint, an engine typecheck without the DOM
+     and a coverage gate.
 7. **Enforce by construction first.** Then lint, then build checks, then tests
    where behaviour is the rule, then review.
    - Protects: rules that can't be forgotten.

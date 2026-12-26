@@ -80,7 +80,10 @@ without them until then.
   gives preview and export one layout.
 - **When:** first code PR.
 - **Done when:** an engine file that imports UI or I/O code fails the lint.
-- **Limits:** a per-file lint does not see transitive imports or globals.
+- **Globals:** `src/engine/tsconfig.json` has no DOM lib and no Bun or Node
+  types, so `document`, `window`, `fetch` and the like don't typecheck there.
+- **Limits:** a per-file lint does not see transitive imports. Engine tests are
+  typechecked with every global.
 
 ## Image snapshots
 

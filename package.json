@@ -9,7 +9,7 @@
     "fmt": "bunx --bun oxfmt",
     "fmt:check": "bunx --bun oxfmt --check",
     "lint": "bunx --bun oxlint",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p src/engine",
     "test": "bun test src scripts && node --test plugins/*_test.ts",
     "size": "bun scripts/report-size.ts"
   },

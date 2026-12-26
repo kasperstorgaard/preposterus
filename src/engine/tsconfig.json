@@ -1,0 +1,10 @@
+{
+  // The engine sees no DOM, Bun or Node globals. Its tests are typechecked by
+  // the root config.
+  "extends": "../../tsconfig.json",
+  "compilerOptions": { "lib": ["ESNext"], "types": [] },
+  "include": ["**/*.ts"],
+  "exclude": ["**/*_test.ts"],
+  // Lets tsc accept the project while the engine has no files
+  "references": []
+}
