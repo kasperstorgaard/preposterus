@@ -24,6 +24,9 @@ fake clocks.
 
 Run them with `bun run test`.
 
+The lint plugin's tests in `plugins/` are outside the test style lint. They use
+helpers and loops on purpose, so this section doesn't hold them.
+
 - `*_test.ts` beside the module.
 - A file holds only imports and top-level `test(...)` calls. No `describe`,
   fixtures, `beforeEach` or helpers.
@@ -64,6 +67,8 @@ The example shows the shape. The function is made up.
 
 - Exactly one `const result = …`.
 - Never inside the assert.
+- The body is only `const`s, then the assert. No bare calls, `await`s or
+  assignments, and no `let`.
 
 ### Assert
 
