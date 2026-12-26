@@ -516,7 +516,8 @@ gets a new entry that supersedes the old one, which stays.
     worker code is timed on the main thread.
   - **Safari behaviour:** Playwright WebKit with an iPhone profile. It answers
     whether something runs in the engine iPhones use.
-  - **By hand:** Chrome on the Android phone, offline too, on the preview URL.
+  - **By hand:** Chrome on a Pixel 6a (Google Tensor, 2022), offline too, on
+    the preview URL.
 - **Alternatives:** a used iPhone 11; a real-device cloud such as BrowserStack;
   borrowing one.
 - **Why:** "I don't have iphone." Desktop WebKit and throttled Chromium are
