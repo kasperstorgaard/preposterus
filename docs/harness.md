@@ -64,8 +64,8 @@ without them until then.
   `engine-has-test`) skip `e2e/` and `snapshots/`. `no-type-assertions` is two
   built-in rules, `consistent-type-assertions` and `no-non-null-assertion`. In
   `e2e/`, the shape rules (`test-top-level`, `test-no-helpers`,
-  `test-single-assert`) are off too. In `snapshots/`, the assert may hold a
-  locator call.
+  `test-single-assert`) and `no-type-assertions` are off too. In `snapshots/`,
+  the assert may hold a locator call.
 - **Why:** rules 7 and 8.
 - **When:** first code PR.
 - **Done when:** each rule fails the lint on a violation, and has its own test.
