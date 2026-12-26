@@ -40,6 +40,13 @@ In order. See [decision 19](docs/decisions.md#19-preliminary-tech-directions) an
 - **Seeded design files are snapshot tested,** for depth and complex
   rendering: load the file, export PNG and PDF, snapshot the exports.
 
+## Interface
+
+- **The control limits are checked visually** on an iPhone 11, in the app, and
+  the numbers in [decision
+  22](docs/decisions.md#22-contextual-menus-in-four-levels-of-control) are
+  confirmed or changed.
+
 ## Fonts
 
 - **A font can be tuned on real specimens,** used for the built-in fonts first.

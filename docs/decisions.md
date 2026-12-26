@@ -429,7 +429,8 @@ state is described in [mission.md](mission.md) and [rules.md](rules.md).
     the poster: tapping + slides its suggestions into the selection slide.
     Column span is a stepper in the selection slide. All of it hides during
     pinch, drag and typing.
-  - **Hard limits,** for simplicity, not for space:
+  - **Hard limits,** for simplicity, not for space. The numbers are preliminary
+    until they're checked visually in the app, on a phone:
 
     | What | Limit |
     | --- | --- |
@@ -461,6 +462,7 @@ state is described in [mission.md](mission.md) and [rules.md](rules.md).
   darlings/simplicity/complexity." And: "noone said they have to be all
   visible all the time. Phases can be dropdown, others can be progressive
   enhancement." And: "Everything on board clutters." And: "Perhaps move arrows
-  too. As touch assist buttons."
+  too. As touch assist buttons." And: "Those are all preliminary numbers. Need
+  to verify visually."
 - **Risk:** discoverability. The global phase switch always shows where else
   you can go.
