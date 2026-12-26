@@ -51,12 +51,12 @@ In order. See [decision 16](docs/decisions.md#16-preliminary-tech-directions).
 
 ## Tutorial
 
-- **A full tutorial builds a seeded design, step by step.** Each step blocks
-  the app with a fun overlay that has a peek-through hole on the one control to
-  use next, and the explanation is written directly on the overlay, in the
-  app's Monty Python-esque voice. No tooltips or pop-ups. It runs through the
-  app's real controls, so it stays honest as the app changes, and the design it
-  builds is a known poster.
+- **A full tutorial is a slide show that builds a seeded design, step by
+  step.** A near full-colour overlay covers the app, with a peek-through hole
+  that moves from slide to slide to the part being shown. The explanation is
+  written directly on the overlay, in the app's Monty Python-esque voice. No
+  tooltips or pop-ups. The design builds in the real app underneath, so it
+  stays honest as the app changes, and it ends as a known poster.
 
 ## Backups
 
