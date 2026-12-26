@@ -14,6 +14,6 @@ let total = 0;
 for (const file of firstLoadJs(manifest)) {
   const kb = gzippedKb(readFileSync(`dist/${file}`));
   total += kb;
-  console.log(`${file}  ${kb.toFixed(2)} KB`);
+  console.log(`${file}  ${kb.toFixed(2)} kB`);
 }
-console.log(`App JS, first load: ${total.toFixed(2)} KB gzipped (budget TBD)`);
+console.log(`App JS, first load: ${total.toFixed(2)} kB gzipped (budget TBD)`);

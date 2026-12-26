@@ -21,5 +21,5 @@ export function firstLoadJs(manifest: Manifest): string[] {
 }
 
 export function gzippedKb(data: string | Uint8Array): number {
-  return gzipSync(data).length / 1024;
+  return gzipSync(data).length / 1000;
 }

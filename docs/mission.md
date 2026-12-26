@@ -40,7 +40,8 @@ held to; reasons live in [decisions](decisions.md).
 
 ### Performance budgets
 
-Numbers are set after a spike.
+Numbers are set after a spike. Sizes are in kB of 1000 bytes, as Vite reports
+them.
 
 | Measure                      | Budget                              |
 | ---------------------------- | ----------------------------------- |

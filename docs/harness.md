@@ -197,7 +197,7 @@ without them until then.
 
 - **What:** a build check of gzipped sizes against the
   [budgets](mission.md#performance-budgets): app JS on first load and each
-  WASM file.
+  WASM file. Sizes are in kB of 1000 bytes, as Vite reports them.
 - **Why:** rule 1.
 - **When:** first code PR reports sizes. It fails the build once the budgets are
   numbers.
