@@ -489,8 +489,9 @@ gets a new entry that supersedes the old one, which stays.
   - A text cluster is a flex-like, spaced sub-layout, with wrap and optional
     delimiters.
   - Fonts have good pairings, with overrides.
+  - Manual type combos are wanted: people can combine fonts themselves, beyond
+    the curated pairings.
   - Custom fonts could be ok if the user is asked to configure them.
-  - No manual type settings: leading, tracking, kerning, spacing between
-    elements and the scale are locked.
 - **Alternatives:** none recorded.
-- **Why:** none recorded, except for type settings: "Manual type combos, yes."
+- **Why:** none recorded, except for type combos: "We want manual type
+  combos."

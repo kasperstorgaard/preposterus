@@ -24,7 +24,6 @@ Considered and rejected, or out of scope.
 | Server backup and encryption without accounts | The key is lost or the server sees it ([22](decisions.md#22-later-with-accounts-design-files-backed-up-encrypted)) |
 | Photo editing | Not a full design tool, and not Photoshop ([mission](mission.md#product-north-star)) |
 | Multiple pages | A design is a single page ([10](decisions.md#10-a3-is-the-largest-format-and-a-stretch-case)) |
-| Manual leading, tracking or kerning | Locked, so effort goes into decisions ([decision 23](decisions.md#23-product-calls-from-the-brainstorm)) |
 | A Danish club niche | The audience is broad ([mission](mission.md#product-north-star)) |
 | Snell as a twin, for now | Parked ([1](decisions.md#1-preposterus-only-snell-parked)) |
 
@@ -125,6 +124,7 @@ Considered and rejected, or out of scope.
 
 ## Type
 
+- Locked: leading, tracking, kerning, spacing between elements and the scale.
 - Chosen: semantic type, font pairing, weight, color, line breaks and alignment.
 - Few steps with big differences: five distinct weights beat 900 values.
 - Leading is tuned by hand per type and font. 8-10 fonts and about 5 types is at
