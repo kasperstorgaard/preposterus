@@ -25,6 +25,7 @@ const TOP_LEVEL = /only imports and top-level test/;
 const HELPER = /helper function/;
 const ONE_ASSERT = /exactly one assert/;
 const ACT = /act goes in a const/;
+const CONST_ONLY = /Only `const` declarations/;
 const UNIT_IMPORTS = /imports only bun:test/;
 const OWN_MODULE = /imports its own module board\.ts/;
 const ENGINE = /engine imports only the engine/;
@@ -109,6 +110,19 @@ tester.run("test-single-assert", rules["test-single-assert"], {
       code: `test("a", async () => { const result = await load(); assertEquals(result, 1); });`,
     },
     {
+      name: "allows arrangement and the act, each in a const",
+      code: `test("a", () => { const input = [1]; const result = input.concat(2); assertEquals(result, [1, 2]); });`,
+    },
+    {
+      name: "allows an expression-bodied test that only asserts",
+      code: `test("a", () => assertEquals(1, 1));`,
+    },
+    {
+      name: "allows actions before the assert in snapshots/",
+      code: `test("a", async ({ page }) => { await page.goto("/"); await page.getByLabel("Title").fill("a"); await expect(page).toHaveScreenshot(); });`,
+      filename: "/x/snapshots/poster_test.ts",
+    },
+    {
       name: "allows a locator inside the assert in snapshots/",
       code: `test("a", async ({ page }) => { await expect(page.getByRole("img")).toHaveScreenshot(); });`,
       filename: "/x/snapshots/poster_test.ts",
@@ -149,6 +163,41 @@ tester.run("test-single-assert", rules["test-single-assert"], {
       name: "reports an expression-bodied test with the act in the assert",
       code: `test("a", () => assertEquals(move(), 1));`,
       errors: [{ message: ACT }],
+    },
+    {
+      name: "reports a bare act",
+      code: `test("a", () => { const input = []; input.push(1); assertEquals(input, [1]); });`,
+      errors: [{ message: CONST_ONLY }],
+    },
+    {
+      name: "reports a bare awaited act",
+      code: `test("a", async () => { await save(); assertEquals(1, 1); });`,
+      errors: [{ message: CONST_ONLY }],
+    },
+    {
+      name: "reports an assignment",
+      code: `test("a", () => { const board = {}; board.size = 1; assertEquals(board, { size: 1 }); });`,
+      errors: [{ message: CONST_ONLY }],
+    },
+    {
+      name: "reports let",
+      code: `test("a", () => { let result = move(); assertEquals(result, 1); });`,
+      errors: [{ message: CONST_ONLY }],
+    },
+    {
+      name: "reports var",
+      code: `test("a", () => { var result = move(); assertEquals(result, 1); });`,
+      errors: [{ message: CONST_ONLY }],
+    },
+    {
+      name: "reports a loop before the assert",
+      code: `test("a", () => { const out = []; for (const n of [1]) out.push(n); assertEquals(out, [1]); });`,
+      errors: [{ message: CONST_ONLY }],
+    },
+    {
+      name: "reports a branch before the assert",
+      code: `test("a", () => { const out = []; if (out) out.push(1); assertEquals(out, [1]); });`,
+      errors: [{ message: CONST_ONLY }],
     },
     {
       name: "reports two asserts",

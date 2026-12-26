@@ -65,8 +65,9 @@ export default {
 
     /**
      * Exactly one assert call per test (assert* or expect), as the last
-     * statement. The act goes in a const: no call or await inside the assert.
-     * In snapshots/ the assert takes a locator call, so only the count holds.
+     * statement. Only `const` declarations come before it, and the act goes in
+     * one: no call or await inside the assert. In snapshots/ the test drives the
+     * page and the assert takes a locator call, so only the count holds.
      */
     "test-single-assert": {
       create(context: Context) {
@@ -112,6 +113,16 @@ export default {
               last?.type === "AwaitExpression" ? last.argument : last;
             const root = chainRoot(call);
             if (current.asserts.length === 1 && current.asserts[0] === root) {
+              if (isSnapshot || fn.body.type !== "BlockStatement") return;
+              const before: Node[] = fn.body.body.slice(0, -1);
+              for (const statement of before) {
+                if (statement.kind === "const") continue;
+                context.report({
+                  node: statement,
+                  message:
+                    "Only `const` declarations come before the assert: `const result = …`.",
+                });
+              }
               return;
             }
             context.report({
