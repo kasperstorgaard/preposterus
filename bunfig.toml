@@ -1,0 +1,8 @@
+[test]
+coverage = true
+# Per-file gate, scoped to src/engine/ by ignoring everything else
+coverageThreshold = { lines = 1.0, functions = 1.0 }
+coveragePathIgnorePatterns = ["!src/engine/**"]
+# Oxlint's RuleTester refuses Bun: the plugin tests run under node --test.
+# e2e/ and snapshots/ are Playwright's.
+pathIgnorePatterns = ["plugins/**", "e2e/**", "snapshots/**"]
