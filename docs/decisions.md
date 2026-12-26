@@ -629,3 +629,29 @@ state is described in [mission.md](mission.md) and [rules.md](rules.md).
   - IndexedDB doesn't carry into a Home Screen install (to confirm, see
     [15](#15-local-first-with-a-server-backup-of-one-draft)). The draft moves
     over by opening an export or a design file.
+
+## 28. Design files open forever
+
+- **Date:** 2026-12-26
+- **Decision:** every exported PDF is a design file in the wild, so every
+  format version that ships must open forever.
+  - Until the first public export, the format may break without migrations.
+    From then on, it may not.
+  - Every design carries a format version. Migrations are pure functions from
+    vN to vN+1, run as a chain. No step is ever removed.
+  - The format stores intent, not layout: roles, text, tokens and choices, not
+    positions. The engine lays it out again on opening. Old posters may reflow
+    a little when the engine improves; the exported PDF stays the frozen
+    original.
+  - Fonts and tokens are never deleted, only retired. A retired one stays
+    bundled or maps to a named successor, so no design opens with something
+    missing.
+  - A file from a newer version is never overwritten. The app says it was made
+    with a newer version and offers the update.
+  - When the format version goes up, the snapshot tests' exported PDFs from the
+    old version are kept in the repo. A Playwright test opens each with "open
+    file" and snapshots it.
+- **Alternatives:** migrate only recent versions; store computed layout.
+- **Why:** "The only reason this is funky, is that we need migrations and
+  versioning." And: "All of these are great."
+

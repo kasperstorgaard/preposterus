@@ -22,6 +22,7 @@ without them until then.
 | [Playwright e2e](#playwright-e2e)                         | first code PR with UI |
 | [Server](#server)                                         | later, with accounts  |
 | [Control limits](#control-limits)                         | first code PR with UI |
+| [Old design files](#old-design-files)                     | first public export   |
 | [Size budget check](#size-budget-check)                   | first code PR         |
 | [CI pipeline](#ci-pipeline)                               | first code PR         |
 | [Per-branch previews](#per-branch-previews)               | first code PR with UI |
@@ -168,6 +169,17 @@ without them until then.
 - **When:** first code PR with UI.
 - **Done when:** a sixth control in a slide fails the typecheck, and an extra
   on-poster control fails the test.
+
+## Old design files
+
+- **What:** when the format version goes up, the snapshot tests' exported PDFs
+  from the old version are committed under `snapshots/formats/vN/`. A Playwright
+  test opens each with the app's "open file" and snapshots the poster. A newer
+  file than the app is checked too: it opens without being overwritten.
+- **Why:** rule 11. Exports carry the design, so every shipped version must
+  open forever ([decision 28](decisions.md#28-design-files-open-forever)).
+- **When:** from the first public export.
+- **Done when:** removing a migration step fails CI.
 
 ## Size budget check
 

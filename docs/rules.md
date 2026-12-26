@@ -51,9 +51,10 @@ marked "once set up" is not there, and review holds the rule until it is.
     - Enforced by: review.
 11. **Nothing shipped is lost.** An update never loses a user's poster. A changed
     stored format is migrated: on the device, in design files and in the design
-    embedded in exports, which is the backup.
+    embedded in exports, which is the backup. Every shipped format version opens
+    forever ([decision 28](decisions.md#28-design-files-open-forever)).
     - Protects: people's posters.
-    - Enforced by: tests on migrations, once set up; review.
+    - Enforced by: old exported PDFs opened in Playwright, once set up; review.
 12. **Split aggressively.** Small PRs, each reviewable as one unit of thought.
     - Protects: review keeps pace with generation.
     - Enforced by: review.
