@@ -22,12 +22,15 @@ PR finishes only part of an item, trim the item to what is left.
 
 In order. See [decision 16](docs/decisions.md#16-preliminary-tech-directions).
 
-- **A print PDF comes out of an iPhone 11, offline,** with copyable text, or we
-  know krilla in WASM can't do it. Size and time are recorded.
+Measured as [decision 24](docs/decisions.md#24-measured-on-desktop-proxies-and-an-android-phone)
+says.
+
+- **A print PDF comes out of a phone, offline,** with copyable text, or we know
+  krilla in WASM can't do it. Size and time are recorded.
 - **A title always fits perfectly** while you type it and break its lines, and
-  moving it across the grid stays at 60 fps on an iPhone 11: one title, one
+  moving it across the grid stays at 60 fps on the baseline: one title, one
   font, and fun for five minutes.
-- **Big photos and drafts survive on an iPhone:** ten 48 MP imports without a
+- **Big photos and drafts survive on a phone:** ten 48 MP imports without a
   reload, and a draft still there after relaunch, in a tab and in a Home
   Screen install.
 - **The PDF matches the preview,** and a font missing part of the Western set
@@ -47,7 +50,7 @@ In order. See [decision 16](docs/decisions.md#16-preliminary-tech-directions).
 
 ## Interface
 
-- **The control limits are checked visually** on an iPhone 11, in the app, and
+- **The control limits are checked visually** on a phone, in the app, and
   the numbers in [decision
   12](docs/decisions.md#12-contextual-menus-in-four-levels-of-control) are
   confirmed or changed.

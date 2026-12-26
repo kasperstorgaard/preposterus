@@ -110,7 +110,8 @@ without them until then.
   it can open a design file and export.
 - **Done when:** a visual change fails CI with a diff to look at.
 - **Limits:** Linux Chromium draws differently from iOS Safari. The hand check
-  on a real iPhone stays.
+  on a real phone stays
+  ([decision 24](decisions.md#24-measured-on-desktop-proxies-and-an-android-phone)).
 
 ## Snapshot review page
 
@@ -158,7 +159,8 @@ without them until then.
 - **When:** first code PR with UI. Offline with the service worker.
 - **Done when:** the main journey passes on both a phone profile and offline,
   export included.
-- **By hand:** real iPhone Safari, offline too, on the preview URL.
+- **By hand:** Chrome on an Android phone, offline too, on the preview URL
+  ([decision 24](decisions.md#24-measured-on-desktop-proxies-and-an-android-phone)).
 
 ## Server
 

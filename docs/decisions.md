@@ -92,6 +92,7 @@ gets a new entry that supersedes the old one, which stays.
   iPhones, and the last ones dropped (XS, XS Max, XR, at iOS 18) lost updates
   in September 2025. It avoids setting targets on a 2018 chip with 3 GB of
   memory.
+- **Superseded:** by [24](#24-measured-on-desktop-proxies-and-an-android-phone).
 
 ## 10. A3 is the largest format, and a stretch case
 
@@ -495,3 +496,25 @@ gets a new entry that supersedes the old one, which stays.
 - **Alternatives:** none recorded.
 - **Why:** none recorded, except for type combos: "We want manual type
   combos."
+
+## 24. Measured on desktop proxies and an Android phone
+
+- **Date:** 2026-12-26
+- **Decision:** supersedes [9](#9-supported-iphones-iphone-11-and-ios-26).
+  There is no iPhone to test on. iPhones on iOS 26 are still supported, but
+  nothing is measured on one. Where a spike or check says iPhone 11, it now
+  means:
+  - **Speed:** Playwright Chromium on a phone viewport, with CPU throttling.
+    The rate is calibrated per machine: its Speedometer score against the
+    A13's, with no rate below 1. Throttling doesn't reach workers, so worker
+    code is timed on the main thread.
+  - **Safari behaviour:** Playwright WebKit with an iPhone profile.
+  - **By hand:** Chrome on an Android phone, offline too, on the preview URL.
+- **Alternatives:** a used iPhone 11; a real-device cloud such as BrowserStack;
+  borrowing one.
+- **Why:** "I don't have iphone." Desktop WebKit and throttled Chromium are free
+  and run in CI.
+- **Limit:** iOS Safari's own limits go unchecked: memory and canvas caps, tab
+  reloads on big images, storage clearing and Home Screen installs. Playwright's
+  WebKit is not iOS Safari. A real iPhone check comes back if one turns up.
+
