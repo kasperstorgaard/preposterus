@@ -240,7 +240,7 @@ Working name. Hobby project, stewing stage. Notes as of 2026-12-26, merged from 
 
 **Decided**
 
-- Mobile first, with context-based menus because space is limited. (see [decisions 22](decisions.md#22-contextual-menus-are-a-core-design-principle))
+- Mobile first, with context-based menus because space is limited. (see [decisions 22](decisions.md#22-contextual-menus-in-four-levels-of-control))
 - Work happens in phases (or modes). Most phases are also layers: the same thing. Known so far: the image phase/layer, the typography settings phase, the positioning phase for text, and more to come. This replaces the earlier three modes (layout, background, text).
 - The grid and systems setup is a phase too, but not really a layer. It sets the rules the layers follow rather than painting anything.
 - Pinch is probably reserved for zoom.
