@@ -415,6 +415,32 @@ state is described in [mission.md](mission.md) and [rules.md](rules.md).
   4. **Phase contextual, on the selection:** controls attached to the selected
      element, such as the + that attaches a kicker to a title.
 
+  - **Visible is not the same as available.** Only the global bar is always on
+    screen: a phase dropdown, preview and export. Levels 2 and 3 share one
+    slider, as in skub's editor toolbar (native scroll-snap): selecting
+    something slides its controls in and pushes the phase controls off;
+    deselecting, a swipe or the arrow brings them back.
+  - **On the poster, almost nothing, always the same** (preliminary): the
+    selection outline, at most two + (above and below, only where a tied slot
+    is empty) and move arrows (only where a move is possible). One icon set,
+    one size, an editor colour no palette uses. No labels, menus or popovers on
+    the poster: tapping + slides its suggestions into the selection slide.
+    Column span is a stepper in the selection slide. All of it hides during
+    pinch, drag and typing.
+  - **Hard limits,** for simplicity, not for space:
+
+    | What | Limit |
+    | --- | --- |
+    | Phases, in the dropdown | 5 |
+    | Phase-wide controls, per phase | 5, one slide |
+    | Selection controls, per kind of element | 5, one slide |
+    | On the poster | outline, two +, move arrows |
+    | Suggestions per + | 3 |
+    | Choices in any picker | 7, steps only, no free sliders |
+    | Depth | a control opens at most one picker |
+
+    One in, one out: a level at its limit gets a new control only by removing
+    one.
   - With nothing selected, levels 3 and 4 are empty.
   - A focused state (such as editing text) steps everything else aside until
     done.
@@ -424,9 +450,15 @@ state is described in [mission.md](mission.md) and [rules.md](rules.md).
   - Menus are real DOM controls, so they're accessible and testable by role and
     label.
 - **Alternatives:** global toolbars; everything in one bar at the bottom of the
-  screen, the first suggestion; popovers only.
+  screen, the first suggestion; popovers only; drag handles for span on the
+  poster (a bonus to explore, like flicking).
 - **Why:** "How about contextual menus as a core design?" And: "We also have 4
   levels of control. Global (phase switch, preview, export), phase global, phase
-  contextual side, phase contextual on selection (attach kicker with +)."
+  contextual side, phase contextual on selection (attach kicker with +)." And:
+  "We need some hard upper limits on each, for space and kill your
+  darlings/simplicity/complexity." And: "noone said they have to be all
+  visible all the time. Phases can be dropdown, others can be progressive
+  enhancement." And: "Everything on board clutters." And: "Perhaps move arrows
+  too."
 - **Risk:** discoverability. The global phase switch always shows where else
   you can go.

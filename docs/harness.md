@@ -21,6 +21,7 @@ without them until then.
 | [PDF and preview parity](#pdf-and-preview-parity)         | with PDF export       |
 | [Playwright e2e](#playwright-e2e)                         | first code PR with UI |
 | [Server](#server)                                         | first server PR       |
+| [Control limits](#control-limits)                         | first code PR with UI |
 | [Size budget check](#size-budget-check)                   | first code PR         |
 | [CI pipeline](#ci-pipeline)                               | first code PR         |
 | [Per-branch previews](#per-branch-previews)               | first code PR with UI |
@@ -153,6 +154,18 @@ without them until then.
 - **Why:** rules 4, 8 and 11.
 - **When:** first server PR.
 - **Done when:** e2e shows a draft restored from the server backup.
+
+## Control limits
+
+- **What:** the limits in
+  [decision 22](decisions.md#22-contextual-menus-in-four-levels-of-control).
+  Menu definitions are data, typed to at most 5 entries per slide, so a sixth
+  control doesn't compile. A Playwright test counts controls by role in each
+  slide of every phase, and on the poster.
+- **Why:** rules 7 and 13. Kill your darlings by construction.
+- **When:** first code PR with UI.
+- **Done when:** a sixth control in a slide fails the typecheck, and an extra
+  on-poster control fails the test.
 
 ## Size budget check
 
