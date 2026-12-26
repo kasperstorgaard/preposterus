@@ -19,8 +19,8 @@ No app code or tooling yet.
 - [`docs/mission.md`](docs/mission.md) — the north star: what Preposterus is for.
 - [`docs/rules.md`](docs/rules.md) — what every PR is held to.
 - [`docs/decisions.md`](docs/decisions.md) — what was decided, and why.
-- [`docs/notes.md`](docs/notes.md) — brainstorm and history. Its "Suggested"
-  parts are not adopted.
+- [`docs/ideas.md`](docs/ideas.md) — ideas, not decisions. Read only when
+  taking on a system.
 - [`docs/harness.md`](docs/harness.md) — the tooling that enforces the rules.
 
 Writing or changing tests: use the
@@ -41,6 +41,9 @@ Split into a separate branch when a change:
 Size doesn't matter: a one-liner on a different topic still belongs elsewhere.
 
 ## Planning
+
+The flow is: idea (`docs/ideas.md`) → decision (`docs/decisions.md`) → work
+(`TODO.md`) → `spec.md` → PR. A decided idea is removed from the ideas file.
 
 When planning work before implementation, write the plan to `spec.md` at the
 project root and commit it. When the PR is opened, CI puts the spec in the PR
@@ -72,4 +75,4 @@ For docs, specs and PRs:
 
 - Plain, short, declarative sentences.
 - No essays, no self-justification, no filler.
-- Spelling follows `docs/notes.md`.
+- British spelling (behaviour, humour), but "color".

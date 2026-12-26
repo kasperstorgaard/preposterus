@@ -1,5 +1,8 @@
 # TODO
 
+[idea](docs/ideas.md) → [decision](docs/decisions.md) → work (this file) →
+`spec.md` → PR
+
 Standing backlog — things agreed as worth doing, but not scheduled. Not a spec;
 each item needs its own `spec.md` when it gets picked up.
 

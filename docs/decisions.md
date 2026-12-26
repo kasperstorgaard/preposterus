@@ -1,7 +1,7 @@
 # Decisions
 
-One entry per decision. The product notes are in [notes.md](notes.md); the end
-state is described in [mission.md](mission.md) and [rules.md](rules.md).
+One entry per decision. The end state is described in [mission.md](mission.md)
+and [rules.md](rules.md). Undecided ideas are in [ideas.md](ideas.md).
 
 Entries describe the current state. From the first merge on, a changed decision
 gets a new entry that supersedes the old one, which stays.
@@ -11,8 +11,7 @@ gets a new entry that supersedes the old one, which stays.
 - **Date:** 2026-12-26
 - **Decision:** the app is Preposterus. Snell is parked as a possible serious
   twin, if one is ever needed.
-- **Alternatives:** two twins from the start; other names, listed in
-  [notes.md](notes.md#14-name-and-theme).
+- **Alternatives:** two twins from the start; other names.
 - **Why:** memorable. Its only issue is the misspelling.
 
 ## 2. Theme: Monty Python
@@ -53,6 +52,8 @@ gets a new entry that supersedes the old one, which stays.
 - **Date:** 2026-12-26
 - **Decision:** work happens in phases. Most phases are also layers. Grid and
   systems setup is a phase but not a layer: it sets the rules the layers follow.
+  The grid setup is visible if you look. Phases known so far: image, typography
+  settings and positioning text, with more to come.
 - **Alternatives:** three modes: layout, background, text.
 - **Why:** space is limited on a phone, so menus follow the context.
 
@@ -96,7 +97,9 @@ gets a new entry that supersedes the old one, which stays.
 
 - **Date:** 2026-12-26
 - **Decision:** A3 is the largest format. Smaller formats come first, and A3
-  must not drive the design.
+  must not drive the design. There are many output formats, probably stories
+  too. Format is probably the one thing people always know up front. A design is
+  a single page.
 - **Alternatives:** A3 as a full v1 format; nothing above A4.
 - **Why:** "A3 is max, but a stretch case."
 - **Limit:** A3 at 300 dpi is 17.4 MP, over the long-quoted iPhone canvas cap of
@@ -108,7 +111,8 @@ gets a new entry that supersedes the old one, which stays.
 
 - **Date:** 2026-12-26
 - **Decision:** manual line breaks are typed with the on-screen keyboard
-  (return), or set from the contextual menu. Lines are balanced and auto-sized.
+  (return), or set from the contextual menu. Lines are balanced and auto-sized:
+  as text gets longer, it steps down to the next smaller scale step.
   Flicking is for grid positioning and text flow direction. It's a bonus to
   explore, kept only if it works well, and everything it does is also in the
   contextual menu.
@@ -159,6 +163,8 @@ gets a new entry that supersedes the old one, which stays.
     One in, one out: a level at its limit gets a new control only by removing
     one.
   - With nothing selected, levels 3 and 4 are empty.
+  - A single click detaches from the layout. Detaching a tied element turns it
+    into plain text.
   - A focused state (such as editing text) steps everything else aside until
     done.
   - Few options, all good: about 3-5 per menu. Only valid next steps: the +
@@ -462,3 +468,27 @@ gets a new entry that supersedes the old one, which stays.
   before it's encrypted. No web app can rule that out.
 - **Note:** still open: size and rate limits, a "delete my draft" button, and
   the privacy notice.
+
+## 23. Product calls from the brainstorm
+
+- **Date:** 2026-12-26
+- **Decision:**
+  - Tweaking is easy.
+  - Types are semantic, with semantic defaults.
+  - A title has a kicker. Tied elements sit close by default.
+  - Images are light by design.
+  - Backgrounds use photos, gradients, blending and burn.
+  - A font tuning tool, used for the built-in fonts first and custom fonts
+    later.
+  - Teaching basic design as you go is ok, but never a requirement.
+  - Print design best practice, combined with web spacing and tokens.
+  - No rows. Vertical position comes from margins or free position mode.
+  - Extra-long space comes from spacers or free position, not from flicking text
+    around.
+  - Spacers are vertical only. Horizontal is grid based.
+  - A text cluster is a flex-like, spaced sub-layout, with wrap and optional
+    delimiters.
+  - Fonts have good pairings, with overrides.
+  - Custom fonts could be ok if the user is asked to configure them.
+- **Alternatives:** none recorded.
+- **Why:** none recorded.
