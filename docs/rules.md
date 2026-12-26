@@ -8,12 +8,13 @@ for; reasons live in [decisions.md](decisions.md).
 Each rule says what it protects and what enforces it. Enforcement prefers, in
 order: construction (types, API or layout make the violation impossible), lint
 and typecheck, a build check stated as a positive equality, a test where
-behaviour is the rule, review. No app code or tooling exists yet: an enforcer
-marked "once set up" is not there, and review holds the rule until it is.
+behaviour is the rule, review. An enforcer marked "once set up" is not there
+yet, and review holds the rule until it is.
 
 1. **Performance first.** Budgets are numbers, and numbers are measured in CI.
    - Protects: the [budgets](mission.md#performance-budgets).
-   - Enforced by: build checks on size, once set up.
+   - Enforced by: a size report in CI; it fails the build once set up, when the
+     budgets are numbers.
 2. **Offline first.** Once loaded, everything works without a connection,
    export included.
    - Protects: the app on a bad or missing network.
@@ -28,11 +29,12 @@ marked "once set up" is not there, and review holds the rule until it is.
 5. **Model state, not UI.** State is modelled on its own; the UI is how it
    renders.
    - Protects: one state at a time.
-   - Enforced by: unit tests on state functions, once set up; review.
+   - Enforced by: unit tests on state functions; review.
 6. **A pure core.** The layout engine is a pure function, fully tested. The core
    has no I/O. Imports point inward: UI depends on the core, never the reverse.
    - Protects: one layout for preview and export.
-   - Enforced by: lint and a coverage gate, once set up.
+   - Enforced by: the import boundary lint, an engine typecheck without the DOM
+     and a coverage gate.
 7. **Enforce by construction first.** Then lint, then build checks, then tests
    where behaviour is the rule, then review.
    - Protects: rules that can't be forgotten.
@@ -41,7 +43,7 @@ marked "once set up" is not there, and review holds the rule until it is.
    in unit tests one act and one assert on the whole result. No mocks. How:
    [testing skill](../.claude/skills/testing/SKILL.md).
    - Protects: tests that catch refactor bugs and pass for the right reasons.
-   - Enforced by: lint, once set up; review.
+   - Enforced by: the test style lint; review.
 9. **Start minimal.** Build the barest version; ornament has to earn its place.
    - Protects: a clean product and a small bundle.
    - Enforced by: review.

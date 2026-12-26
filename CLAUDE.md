@@ -8,8 +8,12 @@ A mobile-first "InDesign light" for posters, flyers and invites.
 
 ## Layout
 
-No app code or tooling yet.
+A Bun project: Vite and Preact. Scripts are in `package.json`.
 
+- `src/engine/` — the pure core. Imports only itself.
+- `src/ui/` — everything that touches the DOM.
+- `plugins/` — the lint plugin.
+- `scripts/` — build checks.
 - `docs/` — product docs.
 - `specs/` — past specs.
 - `.github/` — workflows and the PR template.

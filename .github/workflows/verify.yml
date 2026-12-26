@@ -1,0 +1,87 @@
+name: Verify
+# `build` installs, builds once and reports sizes. `checks` runs format, lint,
+# typecheck and unit tests; drafts skip it. `gate` is the one check to require:
+# it passes when the others passed.
+# Never add a workflow-level paths filter.
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+# One run per PR or branch: a newer push replaces the run
+concurrency:
+  group: verify-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Setup repo
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: 1.4.5
+
+      - name: Install
+        run: bun install --frozen-lockfile
+
+      - name: Build
+        run: bun run build
+
+      - name: Size report
+        run: bun run size
+
+  checks:
+    if: ${{ !github.event.pull_request.draft }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Setup repo
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: 1.4.5
+
+      # Oxlint's RuleTester refuses Bun, so the plugin tests run on node --test
+      - name: Setup Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22.23.5
+
+      - name: Install
+        run: bun install --frozen-lockfile
+
+      - name: Verify formatting
+        run: bun run fmt:check
+
+      - name: Run linter
+        run: bun run lint
+
+      - name: Type check
+        run: bun run typecheck
+
+      - name: Run tests
+        run: bun run test
+
+  gate:
+    needs: [build, checks]
+    if: ${{ always() && !github.event.pull_request.draft }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Every job passed
+        env:
+          BUILD: ${{ needs.build.result }}
+          CHECKS: ${{ needs.checks.result }}
+        run: |
+          echo "build: $BUILD, checks: $CHECKS"
+          [ "$BUILD" = success ] && [ "$CHECKS" = success ]
