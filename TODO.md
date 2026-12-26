@@ -37,6 +37,9 @@ In order. See [decision 16](docs/decisions.md#16-preliminary-tech-directions).
 
 ## Examples
 
+- **Without JavaScript, the page is a printable poster made in Preposterus:**
+  a deadpan public notice saying the app needs JavaScript, built and exported
+  with the app, then left as the no-JavaScript page.
 - **A handful of real posters are built in snapshot tests,** through the app's
   UI, using every feature between them.
 - **Seeded design files are snapshot tested,** for depth and complex
