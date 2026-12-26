@@ -511,27 +511,41 @@ state is described in [mission.md](mission.md) and [rules.md](rules.md).
   own is needed. Still open: size and rate limits per session, a "delete my
   draft" button, and a short privacy notice.
 
-## 26. Uploaded media is private to its session
+## 26. Nobody can read an uploaded image, including us
 
 - **Date:** 2026-12-26
-- **Decision:**
-  - Media can only be uploaded through the app's own flow: the signed session
-    cookie (HttpOnly, SameSite=Strict) and a same-origin check, with size and
-    type checked on arrival.
-  - It can only be read back through the app, by the same session. No public
-    URLs; the Worker serves it after checking the session.
-  - It's stored encrypted to the user id. The key is derived from a server
-    secret and the session id, so the stored files are unreadable on their own.
+- **Decision:** images are encrypted on the device before upload, with a key
+  the server never receives.
+  - The app makes a random AES-GCM key on first upload (Web Crypto) and keeps
+    it non-extractable in IndexedDB.
+  - The server stores only ciphertext. No server-side image processing, ever:
+    resizing and scrim sampling already happen on the device.
+  - Images only. The draft's text and layout stay readable by the server, so
+    the backup still works when the device's storage is gone.
+  - Uploads only through the app's own flow (signed session cookie, HttpOnly,
+    SameSite=Strict, same-origin check, size and type checked). No public
+    URLs. Nothing logs request bodies or cookies.
+  - No session replay and no third-party scripts, since they'd see the images.
   - An account would give a longer TTL than 7 days. Accounts are out of scope.
 
   Amends [15](#15-local-first-with-a-server-backup-of-one-draft) and
   [25](#25-uploaded-media-lives-7-days-on-the-server).
-- **Alternatives:** public or unguessable URLs; storing media unencrypted.
+- **Guarantee:** no stored image can be read by anyone but its device, and
+  reading one would take a visible code change: the repo is public, and
+  production deploys only from `main`.
+- **Cost:** if the key is lost (Safari clears the site's storage, site data is
+  cleared, or the app is installed to the Home Screen), the backed-up photos
+  can't be read. The draft comes back without them, and you add them again
+  from your device. Safari only clears storage after 7 days without the site,
+  when the server copies have expired anyway.
+- **Alternatives:** server-side encryption with a key from a server secret and
+  the session id (the first version of this entry: the operator could
+  decrypt); public or unguessable URLs; encrypting the draft text too (losing
+  the key would lose the whole backup).
 - **Why:** "Account gives you longer TTL, but out of scope. Image upload cannot
   be done outside app flow and cannot be read outside app. Stored encrypted to
-  user id."
-  - Files nobody else can read are useless as free hosting, which takes away
-    most of the abuse risk.
-- **Limit:** a script holding a valid cookie can still imitate the app. Rate
+  user id." And: "Goal: make sure I cannot read a single image at any time."
+  And: "Which also rules out session replays kinda, lol."
+- **Limit:** a web app's operator ships its code, so a deliberate change could
+  copy an image before it's encrypted. No web app can rule that out. Rate
   limits per session stay on the open list.
-

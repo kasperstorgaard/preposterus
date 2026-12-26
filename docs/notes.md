@@ -443,7 +443,7 @@ gh repo create preposterus --private --add-readme
 - What did neue-be get right that's worth stealing?
 - Domain and trademark check for the name.
 - Full list of phases: where do color and spacers live?
-- Server backup guardrails: size and rate limits per session, a "delete my draft" button, a short privacy notice (photos of people are personal data under GDPR). (Partly answered: uploads only through the app, readable only by the same session, encrypted, 7-day TTL; see [decisions 26](decisions.md#26-uploaded-media-is-private-to-its-session).)
+- Server backup guardrails: size and rate limits per session, a "delete my draft" button, a short privacy notice (photos of people are personal data under GDPR). (Partly answered: uploads only through the app, encrypted on the device, 7-day TTL; see [decisions 26](decisions.md#26-nobody-can-read-an-uploaded-image-including-us).)
 - The empty page: how does someone who doesn't know what to build get going, now that templates are toned down? How are the examples found and used?
 - The app's own look: how the Monty Python theme shows in the interface, not just the posters.
 - Desktop: how far it's supported (mouse, keyboard shortcuts).
