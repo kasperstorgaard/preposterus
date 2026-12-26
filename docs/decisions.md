@@ -422,7 +422,9 @@ state is described in [mission.md](mission.md) and [rules.md](rules.md).
     deselecting, a swipe or the arrow brings them back.
   - **On the poster, almost nothing, always the same** (preliminary): the
     selection outline, at most two + (above and below, only where a tied slot
-    is empty) and move arrows (only where a move is possible). One icon set,
+    is empty) and move arrows (only where a move is possible). The move arrows
+    are touch assist buttons: one grid step per tap, where a finger is too
+    imprecise to drag. One icon set,
     one size, an editor colour no palette uses. No labels, menus or popovers on
     the poster: tapping + slides its suggestions into the selection slide.
     Column span is a stepper in the selection slide. All of it hides during
@@ -459,6 +461,6 @@ state is described in [mission.md](mission.md) and [rules.md](rules.md).
   darlings/simplicity/complexity." And: "noone said they have to be all
   visible all the time. Phases can be dropdown, others can be progressive
   enhancement." And: "Everything on board clutters." And: "Perhaps move arrows
-  too."
+  too. As touch assist buttons."
 - **Risk:** discoverability. The global phase switch always shows where else
   you can go.
