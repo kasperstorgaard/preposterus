@@ -340,14 +340,14 @@ Working name. Hobby project, stewing stage. Notes as of 2026-12-26, merged from 
   2. Possible later: signup is the paid point, about $3, preferably one-time, for saved posters and sync.
   3. Lowest priority: free signup with donations.
 - ~~Exports are free, so losing locally saved work is rare and not worth designing around.~~ Superseded: the server backs up one draft, see the next point.
-- Local saving is the core, and the server is a backup of one draft per anonymous session (a cookie id, no account). Saving several posters is later and paid (option 2). See [decision 15](decisions.md#15-local-first-with-a-server-backup-of-one-draft).
+- Local saving is the core, and the server is a backup of one draft per anonymous session (a cookie id, no account). Saving several posters is later and paid (option 2). See [decision 15](decisions.md#15-local-first-with-a-server-backup-of-one-draft). (Changed: v0.5 is local only, and the server backup is on hold until accounts, see [decisions 27](decisions.md#27-local-only-for-v05-every-export-carries-the-design).)
 
 **Suggested**
 
 - "Free forever" is an architecture decision: static files, everything on the device, no uploads. Open source would make it credible.
 - Ask for donations right after export: one line, easy to ignore, never blocking.
 - Ask the browser for persistent storage. It's one line of code.
-- Let people save a design as a file, and embed the design in the exported PDF so it can be reopened and edited.
+- Let people save a design as a file, and embed the design in the exported PDF so it can be reopened and edited. (Changed: decided, every export carries the design, see [decisions 27](decisions.md#27-local-only-for-v05-every-export-carries-the-design).)
 - No cap on local saves. Only charge for what costs money, which is sync. (Changed: a single draft, on the device and the server, see [decisions 19](decisions.md#19-preliminary-tech-directions).)
 - If sync is one-time, cap storage per user.
 
@@ -443,7 +443,7 @@ gh repo create preposterus --private --add-readme
 - What did neue-be get right that's worth stealing?
 - Domain and trademark check for the name.
 - Full list of phases: where do color and spacers live?
-- Server backup guardrails: size and rate limits per session, a "delete my draft" button, a short privacy notice (photos of people are personal data under GDPR). (Partly answered: uploads only through the app, encrypted on the device, 7-day TTL; see [decisions 26](decisions.md#26-nobody-can-read-an-uploaded-image-including-us).)
+- Server backup guardrails: size and rate limits per session, a "delete my draft" button, a short privacy notice (photos of people are personal data under GDPR). (Partly answered: uploads only through the app, encrypted on the device, 7-day TTL; see [decisions 26](decisions.md#26-nobody-can-read-an-uploaded-image-including-us).) (Changed: on hold with the server backup; v0.5 still has a short privacy notice, see [decisions 27](decisions.md#27-local-only-for-v05-every-export-carries-the-design).)
 - The empty page: how does someone who doesn't know what to build get going, now that templates are toned down? How are the examples found and used?
 - The app's own look: how the Monty Python theme shows in the interface, not just the posters.
 - Desktop: how far it's supported (mouse, keyboard shortcuts).

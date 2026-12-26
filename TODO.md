@@ -27,7 +27,8 @@ In order. See [decision 19](docs/decisions.md#19-preliminary-tech-directions) an
   moving it across the grid stays at 60 fps on an iPhone 11: one title, one
   font, and fun for five minutes.
 - **Big photos and drafts survive on an iPhone:** ten 48 MP imports without a
-  reload, and a draft still there after relaunch.
+  reload, and a draft still there after relaunch, in a tab and in a Home
+  Screen install.
 - **The PDF matches the preview,** and a font missing part of the Western set
   fails the build.
 - **The performance budgets are numbers,** replacing TBD in
@@ -47,6 +48,27 @@ In order. See [decision 19](docs/decisions.md#19-preliminary-tech-directions) an
   22](docs/decisions.md#22-contextual-menus-in-four-levels-of-control) are
   confirmed or changed.
 
+## Backups
+
+- **A design comes back from its exported PDF,** photos included, through "open
+  file". See [decision
+  27](docs/decisions.md#27-local-only-for-v05-every-export-carries-the-design).
+- **A design comes back from its exported PNG** too, if a spike shows it's
+  feasible. Chat and social apps often recompress images and drop the data, so
+  the spike checks that.
+- **A short privacy notice says nothing leaves the device.**
+
 ## Fonts
 
 - **A font can be tuned on real specimens,** used for the built-in fonts first.
+
+## Later
+
+- **Accounts back up designs as files.** The backup API is just design files
+  (the same ones the exports carry) in Cloudflare R2, behind a login. Encrypted
+  on the device before upload, with a key tied to the account, as well as in
+  transit. On hold: see
+  [decision
+  15](docs/decisions.md#15-local-first-with-a-server-backup-of-one-draft),
+  [25](docs/decisions.md#25-uploaded-media-lives-7-days-on-the-server) and
+  [26](docs/decisions.md#26-nobody-can-read-an-uploaded-image-including-us).

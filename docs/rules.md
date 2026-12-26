@@ -21,8 +21,8 @@ marked "once set up" is not there, and review holds the rule until it is.
 3. **Mobile first.** Designed for a phone, then everything else.
    - Protects: the small screen, where space is limited.
    - Enforced by: e2e tests on a mobile viewport, once set up; review.
-4. **Anonymous and local first.** No account needed: a session is a cookie id.
-   Work is saved on the device first. The server only keeps a backup.
+4. **Anonymous and local first.** No account needed, and no server in v0.5.
+   Work stays on the device.
    - Protects: anyone can make and export a poster without signing up.
    - Enforced by: e2e tests run offline, once set up; review.
 5. **Model state, not UI.** State is modelled on its own; the UI is how it
@@ -50,7 +50,8 @@ marked "once set up" is not there, and review holds the rule until it is.
     - Protects: code that says what it means, and people's work.
     - Enforced by: review.
 11. **Nothing shipped is lost.** An update never loses a user's poster. A changed
-    stored format is migrated, on the device and in the server backup.
+    stored format is migrated: on the device, in design files and in the design
+    embedded in exports, which is the backup.
     - Protects: people's posters.
     - Enforced by: tests on migrations, once set up; review.
 12. **Split aggressively.** Small PRs, each reviewable as one unit of thought.

@@ -23,6 +23,7 @@ held to; reasons live in [decisions](decisions.md).
 - **Print and screen.** Both. Print is built first.
 - **Mobile first.**
 - **Offline first.** Works fully without a connection once loaded.
+- **Your poster never leaves your device.** The promise in v0.5.
 - **Very fast.**
 - **Not AI.** It takes a base level of effort, and that should be fun. Friction
   is ok.

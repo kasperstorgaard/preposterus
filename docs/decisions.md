@@ -89,6 +89,8 @@ state is described in [mission.md](mission.md) and [rules.md](rules.md).
 - **Why:** a hobby project, free forever. Donations are a stretch goal.
 - **Amended by [15](#15-local-first-with-a-server-backup-of-one-draft):**
   one draft is backed up for free. Saving several posters is the paid point.
+- **Amended by [27](#27-local-only-for-v05-every-export-carries-the-design):**
+  no backup in v0.5, not even of one draft.
 
 ## 11. Three test layers, Playwright kept thin
 
@@ -122,6 +124,9 @@ state is described in [mission.md](mission.md) and [rules.md](rules.md).
 - **Amended by [15](#15-local-first-with-a-server-backup-of-one-draft):**
   previews hold data, so they need their own storage and a cleanup, and e2e runs
   with the Worker.
+- **Amended by [27](#27-local-only-for-v05-every-export-carries-the-design):**
+  v0.5 has no server, so this stands again: previews hold no data, there's no
+  cleanup, and e2e runs against `vite preview` alone.
 
 ## 13. AAA tests, as in skub
 
@@ -157,6 +162,8 @@ state is described in [mission.md](mission.md) and [rules.md](rules.md).
   forks, which is fine for a hobby project.
 - **Amended by [15](#15-local-first-with-a-server-backup-of-one-draft):**
   Cloudflare also runs server code and storage.
+- **Amended by [27](#27-local-only-for-v05-every-export-carries-the-design):**
+  in v0.5, Cloudflare is for hosting only again.
 
 ## 15. Local first, with a server backup of one draft
 
@@ -199,6 +206,8 @@ state is described in [mission.md](mission.md) and [rules.md](rules.md).
   and the app says so plainly.
 - **Amended by [25](#25-uploaded-media-lives-7-days-on-the-server):** uploaded
   media is kept for 7 days.
+- **Amended by [27](#27-local-only-for-v05-every-export-carries-the-design):**
+  on hold until accounts.
 
 ## 16. A3 is the largest format, and a stretch case
 
@@ -343,6 +352,9 @@ state is described in [mission.md](mission.md) and [rules.md](rules.md).
   element across the grid re-run layout every frame. Spike 2 is: typing into a
   poster-size title and moving it across grid columns hold 60 fps on an
   iPhone 11, with layer caching. Flicking is a bonus, not part of the spike.
+- **Amended by [27](#27-local-only-for-v05-every-export-carries-the-design):**
+  in v0.5 there's no backup on a server (item 7). Every export carries the
+  design.
 
 ## 20. Image snapshots and PDF comparison in Playwright
 
@@ -510,6 +522,8 @@ state is described in [mission.md](mission.md) and [rules.md](rules.md).
 - **Note:** an R2 lifecycle rule can expire objects by age, so no job of our
   own is needed. Still open: size and rate limits per session, a "delete my
   draft" button, and a short privacy notice.
+- **Amended by [27](#27-local-only-for-v05-every-export-carries-the-design):**
+  on hold until accounts.
 
 ## 26. Nobody can read an uploaded image, including us
 
@@ -549,3 +563,69 @@ state is described in [mission.md](mission.md) and [rules.md](rules.md).
 - **Limit:** a web app's operator ships its code, so a deliberate change could
   copy an image before it's encrypted. No web app can rule that out. Rate
   limits per session stay on the open list.
+- **Amended by [27](#27-local-only-for-v05-every-export-carries-the-design):**
+  on hold until accounts.
+
+## 27. Local only for v0.5; every export carries the design
+
+- **Date:** 2026-12-26
+- **Decision:** v0.5 is local only. The promise: "Your poster never leaves your
+  device."
+  - The draft lives only on the device: a single draft in IndexedDB. No server,
+    no session cookie, no upload.
+  - Cloudflare hosts static files only, as
+    [first decided](#14-cloudflare-for-hosting-only-deployed-from-github-actions).
+    No Worker, Durable Objects, R2 or signing key, no previews with data, no
+    server e2e.
+  - **Every export is a backup.** The exported PDF carries the design as an
+    embedded file (krilla embedded files; plain PDF, since PDF/A-2 forbids
+    arbitrary attachments). The PNG carries it too if feasible, such as in a
+    text chunk; a spike decides. "Open file" on either brings the poster back,
+    editable.
+  - The embedded design has the photo working copies, so it reopens complete.
+    Image bytes the PDF already holds aren't stored twice, if a spike shows
+    that's possible.
+  - Only the current design is embedded: no undo history, nothing deleted.
+  - Anyone you give the file to can reopen the design, including the full
+    photos, cropped parts too. The app says so. Whether to embed only the
+    visible crop is open.
+  - The design file (save and open) stays.
+  - Saving is worded honestly, such as: "Saved on this device. Safari may clear
+    it after a week away: export or save a file."
+  - "Add to Home Screen" is suggested, never required. Installed web apps are
+    exempt from Safari's 7-day clearing, but start with empty storage, so the
+    app says: export first, then open the file in the installed app.
+  - The app asks for persistent storage (`navigator.storage.persist()`), which
+    helps on Chrome.
+  - Nothing people make is stored on a server, so only the GDPR basics remain:
+    Cloudflare's hosting logs. A short privacy notice says so.
+
+  Amends [10](#10-no-signup-a-donation-link),
+  [12](#12-e2e-against-vite-preview-previews-for-phones),
+  [14](#14-cloudflare-for-hosting-only-deployed-from-github-actions) and
+  [19](#19-preliminary-tech-directions). Puts
+  [15](#15-local-first-with-a-server-backup-of-one-draft),
+  [25](#25-uploaded-media-lives-7-days-on-the-server) and
+  [26](#26-nobody-can-read-an-uploaded-image-including-us) on hold until
+  accounts: they're the plan for later, and accounts need end-to-end
+  encryption.
+- **Alternatives:** a server backup with a two-cookie key; a passkey-protected
+  key; server-side encryption.
+- **Why:** "Does chrome have a similar 'create a safe key on the users device'
+  api? Also, maybe this is the whole reason local only is the way to go at
+  first. Account would need encryption." And, on the embedded design: "I love
+  the embedding. Genius backup strategy".
+  - No browser offers a silent key, held by the device, that survives
+    everything.
+  - Web Crypto non-extractable keys live in IndexedDB, so they're lost with it.
+  - Passkeys with PRF (Safari with iCloud Keychain from iOS 18.4, Chrome with
+    Google Password Manager) need a Face ID, fingerprint or PIN prompt.
+  - Chrome has no 7-day clearing and grants persistent storage, so eviction is
+    mostly a Safari issue.
+  - With accounts, the key can be tied to a passkey or the login.
+- **Limits:**
+  - Other apps may strip the attachment when they re-save a PDF, so it's a
+    backup, not a guarantee.
+  - IndexedDB doesn't carry into a Home Screen install (to confirm, see
+    [15](#15-local-first-with-a-server-backup-of-one-draft)). The draft moves
+    over by opening an export or a design file.

@@ -20,7 +20,7 @@ without them until then.
 | [Snapshot review page](#snapshot-review-page)             | with image snapshots  |
 | [PDF and preview parity](#pdf-and-preview-parity)         | with PDF export       |
 | [Playwright e2e](#playwright-e2e)                         | first code PR with UI |
-| [Server](#server)                                         | first server PR       |
+| [Server](#server)                                         | later, with accounts  |
 | [Control limits](#control-limits)                         | first code PR with UI |
 | [Size budget check](#size-budget-check)                   | first code PR         |
 | [CI pipeline](#ci-pipeline)                               | first code PR         |
@@ -132,7 +132,7 @@ without them until then.
 ## Playwright e2e
 
 - **What:** a thin layer, run against the built app via `vite preview`, with
-  the [server](#server) once set up. Two projects:
+  the [server](#server), later, with accounts. Two projects:
   - `mobile`: WebKit with an iPhone profile. The main journey.
   - `mobile-offline`: Chromium with a phone profile. `@offline` tests only,
     since Playwright's WebKit can't load pages under `setOffline`.
@@ -148,11 +148,13 @@ without them until then.
 
 ## Server
 
-- **What:** once set up, e2e runs against the real Worker and its storage,
+- **What:** v0.5 has no server
+  ([decision 27](decisions.md#27-local-only-for-v05-every-export-carries-the-design)).
+  With accounts, e2e runs against the real Worker and its storage,
   running locally. No mocks, as in skub. Media backups go to R2, with local
   storage in dev and e2e. The cookie signing key is a secret.
 - **Why:** rules 4, 8 and 11.
-- **When:** first server PR.
+- **When:** later, with accounts.
 - **Done when:** e2e shows a draft restored from the server backup.
 
 ## Control limits
@@ -181,11 +183,12 @@ without them until then.
 
 - **What:** GitHub Actions, the one pipeline. It builds once, then runs format,
   lint, typecheck, unit tests, the size check and the Playwright stage: image
-  snapshots and e2e, both against `vite preview` of that build, with the Worker
-  once set up. Snapshots run in the [pinned Docker image](#image-snapshots). The
-  same build is then deployed. A branch goes to a Cloudflare preview as soon as
-  the build succeeds, failing checks or not. When the snapshots have run, CI
-  deploys the preview a second time with the report and the exported files.
+  snapshots and e2e, both against `vite preview` of that build, and later, with
+  accounts, the Worker. Snapshots run in the
+  [pinned Docker image](#image-snapshots). The same build is then deployed. A
+  branch goes to a Cloudflare preview as soon as the build succeeds, failing
+  checks or not. When the snapshots have run, CI deploys the preview a second
+  time with the report and the exported files.
   `main` goes to production only when every check passes. One required gate job
   depends on the rest. Draft PRs get the build, snapshots and preview, and skip
   the other checks. A step joins when its tool lands.
@@ -200,7 +203,8 @@ without them until then.
   with a preview URL per branch, for opening a branch on a real phone. The
   snapshot review page is included. CI does not test against it. PRs from forks
   get no preview. Needs a Cloudflare API token as a GitHub secret.
-- **With the server, once set up:** previews hold data. Each needs its own
+- **No data:** previews hold none, so there's nothing to clean up.
+- **Later, with accounts:** previews hold data. Each needs its own
   storage, a cleanup when the PR closes, and a cookie signing key secret.
 - **Why:** rule 3. A phone in the hand beats an emulated one.
 - **When:** first code PR with UI.
