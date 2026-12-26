@@ -551,6 +551,23 @@ tester.run("e2e-role-locators", rules["e2e-role-locators"], {
       name: "allows role and label locators",
       code: `page.getByRole("button"); page.getByLabel("Title");`,
     },
+    {
+      name: "allows actions on a role or label locator",
+      code: lines(
+        `await page.getByRole("button").click();`,
+        `await page.getByLabel("Title").fill("Lost cat");`,
+        `await title.type("Lost cat");`,
+      ),
+    },
+    {
+      name: "allows the keyboard, mouse and navigation",
+      code: lines(
+        `await page.goto("/");`,
+        `await page.keyboard.press("Enter");`,
+        `await page.keyboard.type("Lost cat");`,
+        `await page.mouse.click(1, 2);`,
+      ),
+    },
   ],
   invalid: [
     {
@@ -563,6 +580,52 @@ tester.run("e2e-role-locators", rules["e2e-role-locators"], {
       code: `page.getByText("Title");`,
       errors: [{ message: /not getByText\(\)/ }],
     },
+    ...[
+      "click",
+      "dblclick",
+      "fill",
+      "type",
+      "press",
+      "hover",
+      "check",
+      "uncheck",
+      "setChecked",
+      "tap",
+      "focus",
+      "selectOption",
+      "setInputFiles",
+      "dispatchEvent",
+      "dragAndDrop",
+      "textContent",
+      "innerText",
+      "innerHTML",
+      "inputValue",
+      "getAttribute",
+      "isVisible",
+      "isHidden",
+      "isChecked",
+      "isEnabled",
+      "isDisabled",
+      "isEditable",
+    ].map((method) => ({
+      name: `reports page.${method} with a selector`,
+      code: `await page.${method}(".title");`,
+      errors: [{ message: `Use getByRole or getByLabel, not ${method}().` }],
+    })),
+    ...["$", "$$", "$eval", "$$eval", "waitForSelector", "frameLocator"].map(
+      (method) => ({
+        name: `reports ${method} on anything`,
+        code: `await handle.${method}(".title");`,
+        errors: [{ message: /Use getByRole/ }],
+      }),
+    ),
+    ...["this.page", "newPage", "popup", "frame", "page.mainFrame()"].map(
+      (receiver) => ({
+        name: `reports a selector click on ${receiver}`,
+        code: `await ${receiver}.click(".title");`,
+        errors: [{ message: /not click\(\)/ }],
+      }),
+    ),
   ],
 });
 

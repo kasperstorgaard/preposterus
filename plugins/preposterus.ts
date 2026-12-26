@@ -365,7 +365,11 @@ export default {
       },
     },
 
-    /** Playwright locators are role or label based, page objects included. */
+    /**
+     * Playwright locators are role or label based, page objects included. Also
+     * no selector actions on a page or frame (`page.click(selector)`). Those are
+     * told apart from locator actions by the receiver's name.
+     */
     "e2e-role-locators": {
       create(context: Context) {
         return {
@@ -373,7 +377,12 @@ export default {
             const { callee } = node;
             if (callee.type !== "MemberExpression") return;
             const name = callee.property.name;
-            if (!BANNED_LOCATORS.has(name)) return;
+            if (
+              !BANNED_LOCATORS.has(name) &&
+              !(SELECTOR_METHODS.has(name) && isPageLike(callee.object))
+            ) {
+              return;
+            }
             context.report({
               node: callee.property,
               message: `Use getByRole or getByLabel, not ${name}().`,
@@ -437,14 +446,56 @@ const COMPONENT_TEST_LIBS = [
 ];
 const BANNED_LOCATORS = new Set([
   "locator",
+  "frameLocator",
+  "waitForSelector",
   "$",
   "$$",
+  "$eval",
+  "$$eval",
   "getByTestId",
   "getByText",
   "getByPlaceholder",
   "getByAltText",
   "getByTitle",
 ]);
+
+// Page and Frame methods that take a selector. Locators have the same names
+// without one, so these count only on a page or frame.
+const SELECTOR_METHODS = new Set([
+  "check",
+  "click",
+  "dblclick",
+  "dispatchEvent",
+  "dragAndDrop",
+  "fill",
+  "focus",
+  "getAttribute",
+  "hover",
+  "innerHTML",
+  "innerText",
+  "inputValue",
+  "isChecked",
+  "isDisabled",
+  "isEditable",
+  "isEnabled",
+  "isHidden",
+  "isVisible",
+  "press",
+  "selectOption",
+  "setChecked",
+  "setInputFiles",
+  "tap",
+  "textContent",
+  "type",
+  "uncheck",
+]);
+
+// page, this.page, newPage, popup, frame, page.mainFrame()
+function isPageLike(node: Node): boolean {
+  const target = node.type === "CallExpression" ? node.callee : node;
+  const name = target.property?.name ?? target.name;
+  return /^(page|frame|popup)$|(Page|Frame|Popup)$/.test(name ?? "");
+}
 
 function slashed(filename: string): string {
   return `/${filename.replaceAll("\\", "/")}`.replace(/^\/\//, "/");
