@@ -53,6 +53,7 @@ without them until then.
   | `test-unit-imports`       | `bun:test`, `@std/assert` and the module under test |
   | `test-imports-own-module` | the module is loaded, so coverage measures it       |
   | `engine-has-test`         | every engine module has a sibling test              |
+  | `no-type-assertions`      | in tests, no `as` (but `as const`), `<T>x` or `x!`  |
   | `no-mocks`                | no mocks, spies or fake clocks; no e2e route stubs  |
   | `no-component-tests`      | no `*_test.tsx` and no component test libraries     |
   | `disable-needs-reason`    | every `oxlint-disable` names its rules and says why |
@@ -60,9 +61,11 @@ without them until then.
   | `e2e-page-structure`      | page tests: one `goto`, asserts at the end          |
 
   The unit rules (`test-unit-imports`, `test-imports-own-module`,
-  `engine-has-test`) skip `e2e/` and `snapshots/`. In `e2e/`, the shape rules
-  (`test-top-level`, `test-no-helpers`, `test-single-assert`) are off too. In
-  `snapshots/`, the assert may hold a locator call.
+  `engine-has-test`) skip `e2e/` and `snapshots/`. `no-type-assertions` is two
+  built-in rules, `consistent-type-assertions` and `no-non-null-assertion`. In
+  `e2e/`, the shape rules (`test-top-level`, `test-no-helpers`,
+  `test-single-assert`) are off too. In `snapshots/`, the assert may hold a
+  locator call.
 - **Why:** rules 7 and 8.
 - **When:** first code PR.
 - **Done when:** each rule fails the lint on a violation, and has its own test.

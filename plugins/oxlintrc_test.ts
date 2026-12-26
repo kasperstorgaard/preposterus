@@ -66,3 +66,47 @@ test("a blanket same-line disable can't silence itself", () => {
 
   deepStrictEqual(result, [ABUSIVE]);
 });
+
+const ASSERTION = "typescript(consistent-type-assertions)";
+const NON_NULL = "typescript(no-non-null-assertion)";
+
+// Just the type assertion rules: the snippets aren't whole tests
+for (const path of [
+  "src/a_test.ts",
+  "scripts/a_test.ts",
+  "snapshots/a_test.ts",
+]) {
+  test(`type assertions fail in ${path}`, () => {
+    const code = "const a: unknown = 1;\nconst b = a as number;\nb!;\n";
+
+    const result = lint(path, code).filter(
+      (c) => c === ASSERTION || c === NON_NULL,
+    );
+
+    deepStrictEqual(result, [ASSERTION, NON_NULL]);
+  });
+}
+
+test("as const passes in a test", () => {
+  const result = lint("src/a_test.ts", "const a = [1] as const;\n").filter(
+    (c) => c === ASSERTION,
+  );
+
+  deepStrictEqual(result, []);
+});
+
+test("an angle-bracket assertion fails in a test", () => {
+  const code = "const a: unknown = 1;\nconst b = <number>a;\n";
+
+  const result = lint("src/a_test.ts", code).filter((c) => c === ASSERTION);
+
+  deepStrictEqual(result, [ASSERTION]);
+});
+
+test("a type assertion outside tests passes", () => {
+  const code = "const a: unknown = 1;\nexport const b = a as number;\n";
+
+  const result = lint("src/a.ts", code);
+
+  deepStrictEqual(result, []);
+});

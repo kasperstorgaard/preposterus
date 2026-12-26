@@ -29,7 +29,12 @@
         "preposterus/test-top-level": "error",
         "preposterus/test-no-helpers": "error",
         "preposterus/test-single-assert": "error",
-        "preposterus/no-mocks": "error"
+        "preposterus/no-mocks": "error",
+        "typescript/consistent-type-assertions": [
+          "error",
+          { "assertionStyle": "never" }
+        ],
+        "typescript/no-non-null-assertion": "error"
       }
     },
     {
