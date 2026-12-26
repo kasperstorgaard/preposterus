@@ -46,5 +46,5 @@ them.
 | Measure                      | Budget                              |
 | ---------------------------- | ----------------------------------- |
 | App JS, first load           | TBD                                 |
-| WASM, first load: harfbuzzjs | TBD (about 170 KB brotli, measured) |
+| WASM, first load: harfbuzzjs | TBD (about 170 kB brotli, measured) |
 | WASM, lazy: krilla           | TBD                                 |
