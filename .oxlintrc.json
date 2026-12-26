@@ -10,6 +10,8 @@
   "ignorePatterns": ["node_modules", "dist", "test-results"],
   "rules": {
     "preposterus/no-component-tests": "error",
+    "preposterus/disable-needs-reason": "error",
+    "unicorn/no-abusive-eslint-disable": "error",
     "import/no-cycle": "error",
     "import/no-unassigned-import": ["error", { "allow": ["**/*.css"] }]
   },

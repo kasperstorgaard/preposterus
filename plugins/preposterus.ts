@@ -5,11 +5,12 @@ import { basename, dirname, join, posix } from "node:path";
 
 type Context = {
   filename: string;
+  sourceCode: { getAllComments(): { value: string }[] };
   report(d: { node: unknown; message: string }): void;
 };
 
 // Loose node shape: the rules only read what they match on
-// oxlint-disable-next-line typescript/no-explicit-any
+// oxlint-disable-next-line typescript/no-explicit-any -- ESTree is untyped here
 type Node = { type: string; parent?: Node; [key: string]: any };
 
 export default {
@@ -294,6 +295,32 @@ export default {
               context.report({
                 node: specifier,
                 message: `Unit tests do not use ${name}: arrange real inputs.`,
+              });
+            }
+          },
+        };
+      },
+    },
+
+    /**
+     * Every oxlint-disable comment carries a reason:
+     * `// oxlint-disable-next-line <rule> -- <why>`.
+     */
+    "disable-needs-reason": {
+      create(context: Context) {
+        return {
+          Program() {
+            for (const comment of context.sourceCode.getAllComments()) {
+              const match = comment.value.match(
+                /^\s*(?:oxlint|eslint)-disable(?:-next-line|-line)?\b([^]*)$/,
+              );
+              if (!match) continue;
+              if (match[1].split("--").slice(1).join("--").trim() !== "") {
+                continue;
+              }
+              context.report({
+                node: comment,
+                message: "A disable comment needs a reason: add `-- <why>`.",
               });
             }
           },

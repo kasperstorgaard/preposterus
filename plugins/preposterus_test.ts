@@ -537,3 +537,47 @@ tester.run("e2e-page-structure", rules["e2e-page-structure"], {
     },
   ],
 });
+
+tester.run("disable-needs-reason", rules["disable-needs-reason"], {
+  valid: [
+    {
+      name: "allows a disable with a reason",
+      code: `// oxlint-disable-next-line preposterus/no-mocks -- why\nexport {};`,
+    },
+    {
+      name: "allows a block disable with a reason",
+      code: `/* oxlint-disable complexity -- generated table */\nexport {};`,
+    },
+    {
+      name: "allows ordinary comments",
+      code: `// disable the thing later\nexport {};`,
+    },
+  ],
+  invalid: [
+    {
+      name: "reports a rule disable without a reason",
+      code: `// oxlint-disable-next-line preposterus/no-mocks\nexport {};`,
+      errors: [{ message: /needs a reason/ }],
+    },
+    {
+      name: "reports an empty reason",
+      code: `// oxlint-disable-next-line no-console --\nexport {};`,
+      errors: [{ message: /needs a reason/ }],
+    },
+    {
+      name: "reports a blanket disable",
+      code: `// oxlint-disable-next-line\nexport {};`,
+      errors: [{ message: /needs a reason/ }],
+    },
+    {
+      name: "reports a block disable",
+      code: `/* oxlint-disable no-console */\nexport {};`,
+      errors: [{ message: /needs a reason/ }],
+    },
+    {
+      name: "reports an eslint-style disable",
+      code: `// eslint-disable-next-line complexity\nexport {};`,
+      errors: [{ message: /needs a reason/ }],
+    },
+  ],
+});

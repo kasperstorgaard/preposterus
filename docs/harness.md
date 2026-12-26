@@ -55,6 +55,7 @@ without them until then.
   | `engine-has-test`         | every engine module has a sibling test              |
   | `no-mocks`                | no mocks, spies or fake clocks; no e2e route stubs  |
   | `no-component-tests`      | no `*_test.tsx` and no component test libraries     |
+  | `disable-needs-reason`    | every `oxlint-disable` names its rules and says why |
   | `e2e-role-locators`       | `getByRole` and `getByLabel` only                   |
   | `e2e-page-structure`      | page tests: one `goto`, asserts at the end          |
 
