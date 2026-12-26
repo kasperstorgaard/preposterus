@@ -55,8 +55,10 @@ In order. See [decision 16](docs/decisions.md#16-preliminary-tech-directions).
   step.** A near full-colour overlay covers the app, with a peek-through hole
   that moves from slide to slide to the part being shown. The explanation is
   written directly on the overlay, in the app's Monty Python-esque voice. No
-  tooltips or pop-ups. The design builds in the real app underneath, so it
-  stays honest as the app changes, and it ends as a known poster.
+  tooltips or pop-ups. Each slide moves on either when you use the control in
+  the peek, or when you tap Next and the app does that step for you. The design
+  builds in the real app underneath, so it stays honest as the app changes, and
+  it ends as a known poster.
 
 ## Backups
 
