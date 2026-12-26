@@ -511,3 +511,27 @@ state is described in [mission.md](mission.md) and [rules.md](rules.md).
   own is needed. Still open: size and rate limits per session, a "delete my
   draft" button, and a short privacy notice.
 
+## 26. Uploaded media is private to its session
+
+- **Date:** 2026-12-26
+- **Decision:**
+  - Media can only be uploaded through the app's own flow: the signed session
+    cookie (HttpOnly, SameSite=Strict) and a same-origin check, with size and
+    type checked on arrival.
+  - It can only be read back through the app, by the same session. No public
+    URLs; the Worker serves it after checking the session.
+  - It's stored encrypted to the user id. The key is derived from a server
+    secret and the session id, so the stored files are unreadable on their own.
+  - An account would give a longer TTL than 7 days. Accounts are out of scope.
+
+  Amends [15](#15-local-first-with-a-server-backup-of-one-draft) and
+  [25](#25-uploaded-media-lives-7-days-on-the-server).
+- **Alternatives:** public or unguessable URLs; storing media unencrypted.
+- **Why:** "Account gives you longer TTL, but out of scope. Image upload cannot
+  be done outside app flow and cannot be read outside app. Stored encrypted to
+  user id."
+  - Files nobody else can read are useless as free hosting, which takes away
+    most of the abuse risk.
+- **Limit:** a script holding a valid cookie can still imitate the app. Rate
+  limits per session stay on the open list.
+
