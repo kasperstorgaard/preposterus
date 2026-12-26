@@ -197,6 +197,8 @@ state is described in [mission.md](mission.md) and [rules.md](rules.md).
   (R2). The backup holds the capped working copy, not the original, with a cap
   per draft. This is the first time anything people make leaves their device,
   and the app says so plainly.
+- **Amended by [25](#25-uploaded-media-lives-7-days-on-the-server):** uploaded
+  media is kept for 7 days.
 
 ## 16. A3 is the largest format, and a stretch case
 
@@ -466,3 +468,46 @@ state is described in [mission.md](mission.md) and [rules.md](rules.md).
   to verify visually."
 - **Risk:** discoverability. The global phase switch always shows where else
   you can go.
+
+## 23. v0.5: images, grid-fitted scrims, export, a handful of fonts, all phases
+
+- **Date:** 2026-12-26
+- **Decision:** the first usable version, v0.5, has:
+  - all phases;
+  - images, with scrims that fit to the grid;
+  - export;
+  - a handful of fonts.
+- **Systems one at a time.** The systems (type scale, spacing, grid per format,
+  roles, palettes) are built one by one. Each needs its own investigation and
+  product decisions when it's taken on, not before.
+- **Alternatives:** a smaller v1 with typography and positioning only; deciding
+  every system up front.
+- **Why:** "V0.5 includes images, scrim fits to grid, export, handful of fonts,
+  all phases. Systems are built one by one and need investigation and product
+  decisions when taken on."
+
+## 24. English only, Open Props
+
+- **Date:** 2026-12-26
+- **Decision:** the app's own text is in English only. Posters support the
+  Western languages ([19](#19-preliminary-tech-directions)). The app's styling
+  uses Open Props for its design tokens.
+- **Alternatives:** translated app copy; Tailwind and Open Props, as in skub.
+- **Why:** "English only, open props." The humour doesn't translate well.
+
+## 25. Uploaded media lives 7 days on the server
+
+- **Date:** 2026-12-26
+- **Decision:** photos and other media in the server backup expire 7 days after
+  upload. The text and layout of the draft stay. A draft restored after that
+  comes back without its photos, and you add them again from your device.
+
+  Amends [15](#15-local-first-with-a-server-backup-of-one-draft).
+- **Alternatives:** keep media as long as the draft; no media on the server.
+- **Why:** "Image upload is a 7 day ttl, since you presumably upload them from
+  a device and have them there." It also caps storage cost and how long
+  anyone's photos sit on our server.
+- **Note:** an R2 lifecycle rule can expire objects by age, so no job of our
+  own is needed. Still open: size and rate limits per session, a "delete my
+  draft" button, and a short privacy notice.
+

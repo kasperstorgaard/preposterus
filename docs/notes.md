@@ -437,12 +437,18 @@ gh repo create preposterus --private --add-readme
 ## 16. Open questions
 
 - Print: home printer or print shop (bleed, CMYK)? (Preliminary answer: see [decisions 19](decisions.md#19-preliminary-tech-directions).)
-- App copy: English only at first? The humour is hard to translate. Posters themselves support every language. (Changed: Western languages only, see [decisions 19](decisions.md#19-preliminary-tech-directions).)
+- App copy: English only at first? The humour is hard to translate. Posters themselves support every language. (Changed: Western languages only, see [decisions 19](decisions.md#19-preliminary-tech-directions).) (Answered: English only, see [decisions 24](decisions.md#24-english-only-open-props).)
 - Palette and colors: curated only, or custom too?
 - Does the Monty Python theme fit with "no mascot"?
 - What did neue-be get right that's worth stealing?
 - Domain and trademark check for the name.
 - Full list of phases: where do color and spacers live?
+- Server backup guardrails: size and rate limits per session, a "delete my draft" button, a short privacy notice (photos of people are personal data under GDPR).
+- The empty page: how does someone who doesn't know what to build get going, now that templates are toned down? How are the examples found and used?
+- The app's own look: how the Monty Python theme shows in the interface, not just the posters.
+- Desktop: how far it's supported (mouse, keyboard shortcuts).
+- Where the public-domain engravings come from.
+- Donations in v0.5 or later?
 
 ## 17. Appendix: original idea dump
 
