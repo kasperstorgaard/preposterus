@@ -333,8 +333,14 @@ state is described in [mission.md](mission.md) and [rules.md](rules.md).
      (@napi-rs/canvas) and PDF (rasterized with PDFium) within a set threshold.
      The font build fails on a font missing part of the Western set.
 - **Amended by [20](#20-image-snapshots-and-pdf-comparison-in-playwright):**
-  spike 4 compares in Playwright, not with @napi-rs/canvas. It picks pdf.js or
-  PDFium WASM to render the PDF in the browser.
+  spike 4 compares in Playwright, not with @napi-rs/canvas. It picks the
+  Playwright PDF snapshot plugin.
+- **Amended by [21](#21-line-breaks-are-typed-flicking-is-a-bonus):**
+  there are no flicked line breaks. Breaks are typed or set from the contextual
+  menu. The engine stays on the main thread because typing and moving an
+  element across the grid re-run layout every frame. Spike 2 is: typing into a
+  poster-size title and moving it across grid columns hold 60 fps on an
+  iPhone 11, with layer caching. Flicking is a bonus, not part of the spike.
 
 ## 20. Image snapshots and PDF comparison in Playwright
 
@@ -378,3 +384,44 @@ state is described in [mission.md](mission.md) and [rules.md](rules.md).
   the solution."
 - **Limit:** Linux Chromium draws differently from iOS Safari. The hand check on
   a real iPhone stays.
+
+## 21. Line breaks are typed; flicking is a bonus
+
+- **Date:** 2026-12-26
+- **Decision:** manual line breaks are typed with the on-screen keyboard
+  (return), or set from the contextual menu. No flicking words between lines.
+  Balanced lines and auto-sizing stay as they are.
+  - Flicking is for grid positioning and text flow direction. It isn't core:
+    it's a bonus to explore, kept only if it works well. Everything it does is
+    also in the contextual menu.
+
+  Amends [19](#19-preliminary-tech-directions).
+- **Alternatives:** flicking words between lines, the earlier idea.
+- **Why:** "The whole flick is a bit misguided. Manual line break is just an on
+  screen keyboard thing or contextual menu. The flicking is for grid positioning
+  and text flow direction." And: "But it's not core, it's something to explore
+  as a nice bonus if it works well."
+
+## 22. Contextual menus are a core design principle
+
+- **Date:** 2026-12-26
+- **Decision:** no global toolbars and no settings screens. What you see is
+  always the next decisions for what you're doing.
+  - Three levels of context, wide to narrow:
+    - Phase (grid, image, typography, positioning): which kinds of controls
+      exist.
+    - Selection: a title shows sizes, weights and line breaks. A photo shows
+      crop and scrim. With nothing selected, the phase's own menu shows.
+    - State: a focused mode steps everything else aside until done.
+  - Few options, all good: about 3-5 per menu.
+  - Only valid next steps. The + menu shows only empty slots.
+  - Every gesture has a visible button equivalent.
+  - Menus are real DOM controls, so they're accessible and testable by role and
+    label.
+  - **Preliminary, not confirmed:** one context-dependent bar at the bottom of
+    the screen, in thumb reach, like editing in iPhone Photos, rather than
+    popovers by the element.
+- **Alternatives:** global toolbars; popovers next to the element.
+- **Why:** "How about contextual menus as a core design?"
+- **Risk:** discoverability. The always-visible phase bar shows where else you
+  can go.

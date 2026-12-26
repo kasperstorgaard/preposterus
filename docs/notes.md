@@ -240,7 +240,7 @@ Working name. Hobby project, stewing stage. Notes as of 2026-12-26, merged from 
 
 **Decided**
 
-- Mobile first, with context-based menus because space is limited.
+- Mobile first, with context-based menus because space is limited. (see [decisions 22](decisions.md#22-contextual-menus-are-a-core-design-principle))
 - Work happens in phases (or modes). Most phases are also layers: the same thing. Known so far: the image phase/layer, the typography settings phase, the positioning phase for text, and more to come. This replaces the earlier three modes (layout, background, text).
 - The grid and systems setup is a phase too, but not really a layer. It sets the rules the layers follow rather than painting anything.
 - Pinch is probably reserved for zoom.
@@ -266,7 +266,7 @@ Working name. Hobby project, stewing stage. Notes as of 2026-12-26, merged from 
 | Two-finger tap | Undo |
 
 - Every gesture has a visible button equivalent.
-- Line breaks get their own state: select the title, tap "Break", then flick words between lines while the type refits.
+- Line breaks get their own state: select the title, tap "Break", then flick words between lines while the type refits. (Changed: line breaks are typed with return or set from the contextual menu, see [decisions 21](decisions.md#21-line-breaks-are-typed-flicking-is-a-bonus).)
 - Emphasis: push a word or element up or down the scale.
 - Everything is live on your own poster. No preview, no apply button.
 
@@ -325,7 +325,7 @@ Working name. Hobby project, stewing stage. Notes as of 2026-12-26, merged from 
 - **DOM:** UI and text input only. Editing text inside a canvas on mobile is misery.
 - **Offline:** a hand-written service worker that precaches every hashed asset, the fonts and both WASM files. Skub's came to 2.6 KB gz. Keep the previous build's assets so an open tab survives a deploy, and ask for persistent storage on first save. Skub's `docs/cloudflare-move/spikes/offline-sw.md` lists the gotchas.
 - Skip CanvasKit: a whole graphics engine for a job native canvas already does.
-- Flicking a word between lines only re-runs arithmetic, no reshaping, so it should be possible every frame.
+- Flicking a word between lines only re-runs arithmetic, no reshaping, so it should be possible every frame. (Changed: no flicking words between lines, see [decisions 21](decisions.md#21-line-breaks-are-typed-flicking-is-a-bonus).)
 - Likely hard parts: PDF export (font embedding, bleed, CMYK, blend modes) and iOS memory limits with large photos.
 
 **Why not HTML-in-Canvas:** when checked in December 2026 it was in Chrome only. No Safari means no iPhones. It would also leave line breaking to the browser and export only pixels.
@@ -362,7 +362,7 @@ From a quick check on 2026-12-25. The tools were read about, not tried.
 
 **Suggested**
 
-- The pitch isn't unique, but the interaction model might be: semantic text, flicking line breaks, effort as the fun part, phone-first with proper print PDF.
+- The pitch isn't unique, but the interaction model might be: semantic text, flicking line breaks, effort as the fun part, phone-first with proper print PDF. (Changed: flicking is for grid positioning and text flow direction, not line breaks, see [decisions 21](decisions.md#21-line-breaks-are-typed-flicking-is-a-bonus).)
 - Good as a hobby, weak as a business.
 - "Not AI" and "0 ads" are reasons to like it, not to switch. Lead with "a good-looking poster from your phone in five minutes".
 - Possible niche: Danish school, club and association events. They make posters repeatedly, and proper Æ/Ø/Å is an edge. (Overruled: the audience is broad on purpose, see section 1. Æ/Ø/Å still matters.) (Changed: broad Western coverage instead, see [decisions 19](decisions.md#19-preliminary-tech-directions).)
@@ -424,7 +424,7 @@ Other names floated: Glutinator, Proscribo, Scribblius, Lacinia, Libellus, Invit
 
 1. Collect 20 posters you love. Note shared rules, layout archetypes and number of colors.
 2. Write the 15-20 one-line rules.
-3. First prototype: one title, one font, flick the line breaks, always fits perfectly. Needs only harfbuzzjs, one font and a canvas. If it isn't fun for five minutes, more templates won't save it.
+3. First prototype: one title, one font, flick the line breaks, always fits perfectly. Needs only harfbuzzjs, one font and a canvas. If it isn't fun for five minutes, more templates won't save it. (Changed: line breaks are typed or set from the contextual menu, not flicked, see [decisions 21](decisions.md#21-line-breaks-are-typed-flicking-is-a-bonus).)
 4. Spike krilla compiled to WASM.
 5. Build the font tuning tool.
 
@@ -468,4 +468,4 @@ The first message, lightly cleaned up for typos:
 >
 > Approach: research literature and websites on good print design, web design. Use Open Props for inspo. Needs to be very very fast a la Squoosh. Preferably local first / worker based. JS required with a sorry, the things we are doing here need JS. Establish an opinionated size and spacing system. Some good font pairings with overrides.
 
-Later messages changed four things here: flick/pinch positioning gave way to spacers and pinch-to-zoom, voting hasn't come up again, the three modes became phases (most of which are also layers), and templates were toned down in favour of making things from scratch.
+Later messages changed four things here: flick/pinch positioning gave way to spacers and pinch-to-zoom, voting hasn't come up again, the three modes became phases (most of which are also layers), and templates were toned down in favour of making things from scratch. (Changed: flicking is for grid positioning and text flow direction, see [decisions 21](decisions.md#21-line-breaks-are-typed-flicking-is-a-bonus).)

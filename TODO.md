@@ -17,12 +17,15 @@ PR finishes only part of an item, trim the item to what is left.
 
 ## Spikes
 
-In order. See [decision 19](docs/decisions.md#19-preliminary-tech-directions).
+In order. See [decision 19](docs/decisions.md#19-preliminary-tech-directions) and
+[decision
+21](docs/decisions.md#21-line-breaks-are-typed-flicking-is-a-bonus).
 
 - **A print PDF comes out of an iPhone 11, offline,** with copyable text, or we
   know krilla in WASM can't do it. Size and time are recorded.
-- **A title always fits perfectly** while you flick its line breaks, at 60 fps
-  on an iPhone 11: one title, one font, and fun for five minutes.
+- **A title always fits perfectly** while you type it and break its lines, and
+  moving it across the grid stays at 60 fps on an iPhone 11: one title, one
+  font, and fun for five minutes.
 - **Big photos and drafts survive on an iPhone:** ten 48 MP imports without a
   reload, and a draft still there after relaunch.
 - **The PDF matches the preview,** and a font missing part of the Western set

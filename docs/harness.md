@@ -78,8 +78,8 @@ without them until then.
 
 - **What:** Playwright tests in CI, against the built app.
   - **Posters, built for real:** a handful of tests each build an actual poster
-    through the app's UI, as a person would: pick a format, type, flick line
-    breaks, add a photo, pick a palette. Between them they use every feature.
+    through the app's UI, as a person would: pick a format, type, break lines,
+    add a photo, pick a palette. Between them they use every feature.
     Each ends with `toHaveScreenshot` of the poster.
   - **Seeded, later:** simple tests for depth and complex rendering. A seeded
     generator writes a design file. The test loads it with "open file", exports

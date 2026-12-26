@@ -56,3 +56,7 @@ marked "once set up" is not there, and review holds the rule until it is.
 12. **Split aggressively.** Small PRs, each reviewable as one unit of thought.
     - Protects: review keeps pace with generation.
     - Enforced by: review.
+13. **Contextual, not global.** No global toolbars and no settings screens.
+    Controls follow the phase, the selection and the state.
+    - Protects: what you see is the next decisions for what you're doing.
+    - Enforced by: review.

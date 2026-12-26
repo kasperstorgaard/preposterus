@@ -13,6 +13,8 @@ held to; reasons live in [decisions](decisions.md).
 - **Made from scratch.** Intuitive systems and small, satisfying decisions.
   Templates play a smaller part.
 - **Decisions, not operations.** Effort goes into deciding and fine tuning.
+- **Contextual, not global.** What you see is the next decisions for what you're
+  doing.
 - **Easy to look good,** so people can add their personal touches. Powerful but
   focused, and opinionated. Not a full design tool.
 - **Ugly is allowed.** Ugly and humour are directions you can take, not things
