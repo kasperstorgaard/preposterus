@@ -30,6 +30,13 @@ In order. See [decision 19](docs/decisions.md#19-preliminary-tech-directions).
 - **The performance budgets are numbers,** replacing TBD in
   [mission.md](docs/mission.md#performance-budgets).
 
+## Examples
+
+- **A handful of real posters are built in snapshot tests,** through the app's
+  UI, using every feature between them.
+- **Seeded design files are snapshot tested,** for depth and complex
+  rendering: load the file, export PNG and PDF, snapshot the exports.
+
 ## Fonts
 
 - **A font can be tuned on real specimens,** used for the built-in fonts first.

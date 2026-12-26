@@ -104,6 +104,8 @@ state is described in [mission.md](mission.md) and [rules.md](rules.md).
   is public; skipped for now).
 - **Why:** the engine is pure, so most behaviour can be asserted without a
   browser. Real iPhones are checked by hand.
+- **Amended by [20](#20-image-snapshots-and-pdf-comparison-in-playwright):**
+  image snapshots and the PDF comparison run in Playwright.
 
 ## 12. E2E against `vite preview`, previews for phones
 
@@ -330,3 +332,49 @@ state is described in [mission.md](mission.md) and [rules.md](rules.md).
   4. One display list with every op type matches between canvas
      (@napi-rs/canvas) and PDF (rasterized with PDFium) within a set threshold.
      The font build fails on a font missing part of the Western set.
+- **Amended by [20](#20-image-snapshots-and-pdf-comparison-in-playwright):**
+  spike 4 compares in Playwright, not with @napi-rs/canvas. It picks pdf.js or
+  PDFium WASM to render the PDF in the browser.
+
+## 20. Image snapshots and PDF comparison in Playwright
+
+- **Date:** 2026-12-26
+- **Decision:** image snapshots and the PDF comparison run in Playwright in CI.
+  - A handful of tests each build an actual poster through the app's UI, as a
+    person would, and screenshot it. Between them they use every feature.
+  - Later, seeded tests for depth and complex rendering: a seeded generator
+    writes a design file, the test loads it with "open file", exports the PNG
+    and PDF, and snapshots the exports.
+  - No test-only pages, routes, flags, hooks or builds, and no Playwright
+    component testing.
+  - The export is the app's real one. The PDF and PNG are kept as CI artifacts.
+  - The exported PDF is snapshotted with a Playwright PDF snapshot plugin, which
+    renders its pages on the test side. It's checked against its own golden,
+    and with a tolerance against the preview. Nothing is added to the app for
+    it. Spike 4 picks the plugin.
+  - Goldens are made, checked and updated only in Playwright's official pinned
+    Docker image, in Chromium.
+  - Playwright's HTML report is the snapshot review page. It's deployed with the
+    branch preview, with the exported PDF and PNG. The examples themselves are
+    reviewed in the app on the preview, on a phone.
+  - Prefer dogfooding over dev-only tools.
+  - Engine tests stay plain data under `bun test`.
+
+  Amends [11](#11-three-test-layers-playwright-kept-thin) and
+  [19](#19-preliminary-tech-directions).
+- **Alternatives:** @napi-rs/canvas under `bun test` with PDFium and our own
+  review page (the previous plan); a test-only page that draws display-list
+  fixtures, built as a second entry; hosted visual tools.
+- **Why:** "Why not use playwright ci for snapshots?" And: "the pdf part could
+  be browser induced snapshots too. Or artifacts generated in app, then visually
+  compared". And: "Would prefer dog fooding instead of dev only tools." The
+  tests go through the app's real paths, and the report replaces a page we'd
+  have to build. "We can also do seed based snapshots later. Handful of tests
+  to test basic features. Then a couple of seeded complex ones to test loading
+  data and complex rendering." And: "So the first handful is to use all
+  features to build the actual posters. Then seeded for depth and complex
+  interactions when drawing." And: "So the seeded ones are simple. Load this
+  file, export image/pdf, snapshot." And: "A playwright pdf snapshot plugin is
+  the solution."
+- **Limit:** Linux Chromium draws differently from iOS Safari. The hand check on
+  a real iPhone stays.

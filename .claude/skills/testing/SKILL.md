@@ -16,7 +16,8 @@ of it exists yet, so review holds these until it does.
 | How a poster looks, PDF matching preview | image snapshot  |
 | The main journey, offline                | e2e (keep thin) |
 
-No component tests. No mocks, spies or fake clocks.
+No component tests, Playwright's `experimental-ct` included. No mocks, spies or
+fake clocks.
 
 ## Unit tests
 
@@ -78,14 +79,40 @@ A blank line between arrange, act and assert when there is arrangement. No
 
 ## Image snapshot tests
 
-The same shape. The tools are not picked yet.
+Playwright tests in `snapshots/`, against the built app. The same shape.
 
-- Arrange a document inline.
-- Act renders it: `const result = …`.
-- One assert that it matches its golden. Its helper is the one extra import.
-- For parity, the preview of the same document is what the PDF must match.
-- Goldens change only through the update command. Look at the diff image before
-  running it.
+- No test-only pages, routes, query flags, hooks or builds.
+- Poster tests build an actual poster through the UI, as a person would.
+  Between them they use every feature. No hand-written design files.
+- Seeded tests (later) are simple: load a design file a seeded generator wrote,
+  with "open file", export the PNG and PDF, and snapshot the exports.
+- Arrange: one `goto` to the app.
+- Act: build the poster through the UI.
+- Assert: one `toHaveScreenshot` of the poster, the last statement.
+- Elements are found by role and label, as in e2e.
+- For parity, the test exports through the app and snapshots the PDF with the
+  Playwright PDF snapshot plugin. Its own golden and the match with the preview
+  are two tests.
+- Goldens are made and checked only in Playwright's pinned Docker image. Update
+  them with `--update-snapshots` in that image, locally or in CI, never straight
+  on the host. Look at the diff in the report first.
+
+```ts
+import { expect, test } from "@playwright/test";
+
+test("poster: a lost cat notice on A4", async ({ page }) => {
+  await page.goto("/");
+
+  await page.getByRole("button", { name: "A4" }).click();
+  await page.getByLabel("Title").fill("Lost cat");
+  await page.getByRole("button", { name: "Add photo" }).click();
+  await page.getByLabel("Photo").setInputFiles("snapshots/photos/cat.jpg");
+
+  await expect(page.getByRole("img", { name: "Poster" })).toHaveScreenshot();
+});
+```
+
+The example shows the shape. The poster and the labels are made up.
 
 ## E2E tests
 

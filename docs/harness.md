@@ -5,12 +5,18 @@ says what it is, why we need it, when it lands, and when it's done. None of it
 exists yet. How to write tests is in the
 [testing skill](../.claude/skills/testing/SKILL.md).
 
+Prefer dogfooding over dev-only tools. Tests and reviews go through the app's
+real paths.
+Spikes are throwaway branches and may use whatever they need. Image
+snapshots start once the app can save and open a design; the renderer goes
+without them until then.
+
 | Harness                                                   | When                  |
 | --------------------------------------------------------- | --------------------- |
 | [Unit tests under `bun test`](#unit-tests-under-bun-test) | first code PR         |
 | [Test style lint](#test-style-lint)                       | first code PR         |
 | [Import boundary lint](#import-boundary-lint)             | first code PR         |
-| [Image snapshots](#image-snapshots)                       | after a spike         |
+| [Image snapshots](#image-snapshots)                       | with save and open    |
 | [Snapshot review page](#snapshot-review-page)             | with image snapshots  |
 | [PDF and preview parity](#pdf-and-preview-parity)         | with PDF export       |
 | [Playwright e2e](#playwright-e2e)                         | first code PR with UI |
@@ -47,6 +53,8 @@ exists yet. How to write tests is in the
   | `e2e-role-locators`       | `getByRole` and `getByLabel` only                   |
   | `e2e-page-structure`      | page tests: one `goto`, asserts at the end          |
 
+  The unit rules (`test-unit-imports`, `test-imports-own-module`,
+  `engine-has-test`) skip `e2e/` and `snapshots/`.
 - **Why:** rules 7 and 8.
 - **When:** first code PR.
 - **Done when:** each rule fails the lint on a violation, and has its own test.
@@ -68,38 +76,56 @@ exists yet. How to write tests is in the
 
 ## Image snapshots
 
-- **What:** the engine's output is rendered to PNG without a browser (likely
-  @napi-rs/canvas, confirmed by the spike) and compared with a golden. Goldens
-  change only through an explicit update command. A failure uploads the diff
-  image as a CI artifact. Fonts are bundled, and goldens are made and checked on
-  one pinned CI image.
+- **What:** Playwright tests in CI, against the built app.
+  - **Posters, built for real:** a handful of tests each build an actual poster
+    through the app's UI, as a person would: pick a format, type, flick line
+    breaks, add a photo, pick a palette. Between them they use every feature.
+    Each ends with `toHaveScreenshot` of the poster.
+  - **Seeded, later:** simple tests for depth and complex rendering. A seeded
+    generator writes a design file. The test loads it with "open file", exports
+    the PNG and PDF, and snapshots the exports. The PNG is compared as it is;
+    the PDF is rendered first. The app doesn't know about the generator.
+  - No test-only pages, routes, query flags, hooks or builds. No Playwright
+    component testing. Fonts are bundled. Goldens are made and checked only in
+    Playwright's official pinned Docker image, in Chromium. They change only
+    through `--update-snapshots`, run in that image, locally or in CI, never
+    straight on the host.
 - **Why:** positions can be right as data and wrong on the page.
-- **When:** after [spike 4](decisions.md#19-preliminary-tech-directions) confirms
-  the renderer, with a diff tool picked.
-- **Done when:** a visual change fails CI with a diff image to look at.
+- **When:** the poster tests when the app can build a poster; seeded ones once
+  it can open a design file and export.
+- **Done when:** a visual change fails CI with a diff to look at.
+- **Limits:** Linux Chromium draws differently from iOS Safari. The hand check
+  on a real iPhone stays.
 
 ## Snapshot review page
 
-- **What:** a static page built from a snapshot run. Each changed snapshot shows
-  golden, new and diff, with a slider and a blink toggle. Unchanged ones show
-  below, so the page is also a catalogue of every snapshot. CI deploys it with
-  the branch preview, never with production, so it opens on a phone.
+- **What:** Playwright's HTML report: expected, actual and diff, with a slider.
+  It's CI output, not app code. CI deploys it with the branch preview, never with
+  production, together with the exported PDF and PNG, so all of it opens on a
+  phone. The report is where the diffs are. The posters themselves are reviewed
+  in the app on the preview, on a phone. That's the dogfooding review.
 - **Why:** a diff is only reviewed if it's easy to look at. Looking is a
   decision; updating goldens stays a command.
 - **When:** with image snapshots.
 - **Done when:** a PR with a visual change links to a page that shows the
   change, and approving it is one update command.
 - **Failing snapshots:** the preview deploys once the build succeeds, whatever
-  the checks say, so a failing snapshot still has a page to look at.
-- **Alternatives:** hosted tools (Argos, Lost Pixel, Percy) or reg-suit's static
-  report. Check them before building the page.
+  the checks say, so a failing snapshot still has a report to look at.
 
 ## PDF and preview parity
 
-- **What:** the exported PDF is rendered to PNG (likely PDFium WASM, confirmed
-  by the spike) and compared with the preview of the same document. No browser.
+- **What:** a poster test builds its poster, then drives the app's real export,
+  through the krilla WASM worker. It catches the PDF and PNG with the download
+  event and keeps them as CI artifacts. A Playwright PDF snapshot plugin renders
+  each page to an image on the test side. Spike 4 picks the plugin. Two checks:
+  - its own golden, through the plugin;
+  - a tolerant comparison with the preview screenshot of the same document.
+    Both screenshots are taken live in the same test and diffed in memory
+    (pixelmatch, as Playwright uses), never stored as a golden, so
+    `--update-snapshots` can't overwrite one with the other.
 - **Why:** rule 6, one layout for preview and export.
-- **When:** with PDF export, after the snapshot spike.
+- **When:** with PDF export, after
+  [spike 4](decisions.md#19-preliminary-tech-directions).
 - **Done when:** a PDF that differs from the preview fails CI.
 
 ## Playwright e2e
@@ -141,13 +167,15 @@ exists yet. How to write tests is in the
 ## CI pipeline
 
 - **What:** GitHub Actions, the one pipeline. It builds once, then runs format,
-  lint, typecheck, unit tests, image snapshots, the size check and e2e against
-  `vite preview` of that build, with the Worker once set up. The same build is
-  then deployed. A branch goes to a Cloudflare preview as soon as the build
-  succeeds, failing checks or not. `main` goes to production only when every
-  check passes. One required gate job depends on the rest. Draft PRs get the
-  build, snapshots and preview, and skip the other checks. A step joins when its
-  tool lands.
+  lint, typecheck, unit tests, the size check and the Playwright stage: image
+  snapshots and e2e, both against `vite preview` of that build, with the Worker
+  once set up. Snapshots run in the [pinned Docker image](#image-snapshots). The
+  same build is then deployed. A branch goes to a Cloudflare preview as soon as
+  the build succeeds, failing checks or not. When the snapshots have run, CI
+  deploys the preview a second time with the report and the exported files.
+  `main` goes to production only when every check passes. One required gate job
+  depends on the rest. Draft PRs get the build, snapshots and preview, and skip
+  the other checks. A step joins when its tool lands.
 - **Why:** the rules hold without anyone remembering them, and what's tested is
   what's deployed.
 - **When:** first code PR.
