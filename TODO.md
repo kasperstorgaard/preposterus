@@ -1,0 +1,35 @@
+# TODO
+
+Standing backlog — things agreed as worth doing, but not scheduled. Not a spec;
+each item needs its own `spec.md` when it gets picked up.
+
+Lifecycle: picking an item up leaves it here while the branch and `spec.md`
+exist. The PR that finishes it deletes the item in the same change; `specs/` is
+the record of what was built, this file is only what remains. An item that turns
+out not worth doing is deleted too, with the reason in the commit message. If a
+PR finishes only part of an item, trim the item to what is left.
+
+## Research
+
+- **Print and web design are researched** before building starts: 20 posters
+  worth loving, with their shared rules, layouts and number of colors.
+- **The design rules are written down** as 15-20 one-liners.
+
+## Spikes
+
+In order. See [decision 19](docs/decisions.md#19-preliminary-tech-directions).
+
+- **A print PDF comes out of an iPhone 11, offline,** with copyable text, or we
+  know krilla in WASM can't do it. Size and time are recorded.
+- **A title always fits perfectly** while you flick its line breaks, at 60 fps
+  on an iPhone 11: one title, one font, and fun for five minutes.
+- **Big photos and drafts survive on an iPhone:** ten 48 MP imports without a
+  reload, and a draft still there after relaunch.
+- **The PDF matches the preview,** and a font missing part of the Western set
+  fails the build.
+- **The performance budgets are numbers,** replacing TBD in
+  [mission.md](docs/mission.md#performance-budgets).
+
+## Fonts
+
+- **A font can be tuned on real specimens,** used for the built-in fonts first.

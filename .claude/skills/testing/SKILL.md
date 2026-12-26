@@ -1,0 +1,115 @@
+---
+name: testing
+description: How to write tests - Arrange, Act, Assert for unit, image snapshot and e2e tests
+---
+
+# Testing
+
+The tooling and the reasons are in [harness.md](../../../docs/harness.md). None
+of it exists yet, so review holds these until it does.
+
+## What goes where
+
+| Behaviour                                | Test            |
+| ---------------------------------------- | --------------- |
+| Line breaks, sizes, positions, state     | unit (most)     |
+| How a poster looks, PDF matching preview | image snapshot  |
+| The main journey, offline                | e2e (keep thin) |
+
+No component tests. No mocks, spies or fake clocks.
+
+## Unit tests
+
+- `*_test.ts` beside the module.
+- A file holds only imports and top-level `test(...)` calls. No `describe`,
+  fixtures, `beforeEach` or helpers.
+- Imports: `bun:test`, `@std/assert` and the module under test. The module must
+  be imported. Type imports are free.
+- Name: `"<function>: <behaviour in plain words>"`.
+- One behaviour per test.
+- Every engine module has a sibling test. Engine code has 100% line and function
+  coverage per file.
+
+```ts
+import { assertEquals } from "@std/assert";
+import { test } from "bun:test";
+
+import { breakLines } from "./break-lines.ts";
+
+test("breakLines: a word that does not fit moves to the next line", () => {
+  const words = [
+    { text: "LOST", width: 4 },
+    { text: "CAT", width: 3 },
+  ];
+
+  const result = breakLines({ words, span: 6 });
+
+  assertEquals(result, [["LOST"], ["CAT"]]);
+});
+```
+
+The example shows the shape. The function is made up.
+
+### Arrange
+
+- Inline literals, only what the behaviour needs.
+- Source functions take narrow inputs, so tests don't build whole documents:
+  `<T extends Pick<Doc, "title">>`.
+
+### Act
+
+- Exactly one `const result = …`.
+- Never inside the assert.
+
+### Assert
+
+- Exactly one assert, the last statement.
+- Deep equality on the whole result, with `assertEquals`.
+- No partial checks, no negative assertions.
+- No type assertions except `as const`.
+- No `assertThrows`. Code that checks user files or stored documents returns the
+  problem as a value (`{ ok: false, reason: "not-a-poster" }`), and the test
+  asserts it like any other result.
+
+### Layout
+
+A blank line between arrange, act and assert when there is arrangement. No
+`// Arrange` comments.
+
+## Image snapshot tests
+
+The same shape. The tools are not picked yet.
+
+- Arrange a document inline.
+- Act renders it: `const result = …`.
+- One assert that it matches its golden. Its helper is the one extra import.
+- For parity, the preview of the same document is what the PDF must match.
+- Goldens change only through the update command. Look at the diff image before
+  running it.
+
+## E2E tests
+
+- They live in `e2e/`. Journeys are `*-journey_test.ts`. Other files are page
+  tests.
+- Arrange: one `goto` per page test, to a realistic start state.
+- Act: through `getByRole` and `getByLabel` only.
+- Assert: only at the end. A journey spanning several steps may assert along the
+  way.
+- `setOffline` is fine. No `.route*` or `.clock`.
+- Offline tests are tagged `@offline`.
+- If something can't be found by role or label, fix the app's accessibility, not
+  the test.
+
+```ts
+import { expect, test } from "@playwright/test";
+
+test("editor: a typed title is on the poster", async ({ page }) => {
+  await page.goto("/");
+
+  await page.getByLabel("Title").fill("Lost cat");
+
+  await expect(
+    page.getByRole("list", { name: "Poster" }).getByRole("listitem"),
+  ).toHaveText(["Lost cat"]);
+});
+```

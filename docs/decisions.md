@@ -1,0 +1,332 @@
+# Decisions
+
+One entry per decision. The product notes are in [notes.md](notes.md); the end
+state is described in [mission.md](mission.md) and [rules.md](rules.md).
+
+## 1. Preposterus only, Snell parked
+
+- **Date:** 2026-12-26
+- **Decision:** the app is Preposterus. Snell is parked as a possible serious
+  twin, if one is ever needed.
+- **Alternatives:** two twins from the start; other names, listed in
+  [notes.md](notes.md#14-name-and-theme).
+- **Why:** memorable. Its only issue is the misspelling.
+
+## 2. Theme: Monty Python
+
+- **Date:** 2026-12-26
+- **Decision:** the theme is Monty Python-esque, in the look as well as the
+  copy. Spirit only: no Monty Python name, sketch quotes, characters or Gilliam's
+  artwork.
+- **Alternatives:** none recorded.
+- **Why:** the humour hints that this isn't meant for the very sophisticated.
+  The property belongs to Python (Monty) Pictures.
+
+## 3. From scratch first, templates toned down
+
+- **Date:** 2026-12-26
+- **Decision:** making something from scratch is the main path. Templates play a
+  smaller part.
+- **Alternatives:** templates as the starting point, one per case. The first
+  idea: "A template per case, maybe localized, maybe user favorite based or vote
+  based. But always a fast way to go custom."
+- **Why:** the core is intuitive systems and small, satisfying decisions.
+
+## 4. Ugly is allowed
+
+- **Date:** 2026-12-26
+- **Decision:** preventing ugly is not a goal. Ugly and humour are one direction
+  you can take.
+- **Alternatives:** none recorded.
+- **Why:** people should be able to put in their personal touches.
+
+## 5. Print first
+
+- **Date:** 2026-12-26
+- **Decision:** print and screen both. Print is built first.
+- **Alternatives:** none recorded.
+- **Why:** the two aren't opposites.
+
+## 6. Phases instead of modes
+
+- **Date:** 2026-12-26
+- **Decision:** work happens in phases. Most phases are also layers. Grid and
+  systems setup is a phase but not a layer: it sets the rules the layers follow.
+- **Alternatives:** the first idea, "3 modes": layout, background, text.
+- **Why:** space is limited on a phone, so menus follow the context.
+
+## 7. Plain Vite and Preact
+
+- **Date:** 2026-12-26
+- **Decision:** plain Vite with Preact.
+- **Alternatives:** Astro, as in skub.
+- **Why:** server rendering, no-JS and islands don't help a canvas editor.
+  JavaScript is required, with a "sorry".
+
+## 8. Toolchain: Bun, strict TypeScript, Oxlint and Oxfmt
+
+- **Date:** 2026-12-26
+- **Decision:** Bun, strict TypeScript, Oxlint and Oxfmt.
+- **Alternatives:** none recorded.
+- **Why:** the same as skub.
+
+## 9. WASM, not HTML-in-Canvas
+
+- **Date:** 2026-12-26
+- **Decision:** WASM instead of HTML-in-Canvas. harfbuzzjs (text shaping) and
+  krilla (PDF export) are the avenues to explore; krilla in WASM is unverified.
+- **Alternatives:** HTML-in-Canvas.
+- **Why:** checked in December 2026, HTML-in-Canvas was in Chrome only, so no
+  iPhones. It would also leave line breaking to the browser and export only
+  pixels.
+
+## 10. No signup, a donation link
+
+- **Date:** 2026-12-26
+- **Decision:** no signup, plus a donation link. Exports are free.
+- **Alternatives:** possible later, a paid signup (about $3, preferably
+  one-time) for saved posters and sync. Lowest, a free signup with donations.
+- **Why:** a hobby project, free forever. Donations are a stretch goal.
+- **Amended by [15](#15-local-first-with-a-server-backup-of-one-draft):**
+  one draft is backed up for free. Saving several posters is the paid point.
+
+## 11. Three test layers, Playwright kept thin
+
+- **Date:** 2026-12-26
+- **Decision:** engine tests under `bun test` are the bulk. Image snapshots run
+  without a browser, including the exported PDF against the preview. A thin
+  Playwright layer covers the main journey on mobile WebKit, and offline on
+  mobile Chromium. See [harness.md](harness.md).
+- **Alternatives:** for e2e: Vitest browser mode (still Playwright underneath,
+  and component tests are out anyway); Puppeteer and Cypress (no proper WebKit);
+  WebdriverIO with a real-device cloud such as BrowserStack (the only way to
+  real iPhone Safari in CI; heavy, possibly free for open source while the repo
+  is public; skipped for now).
+- **Why:** the engine is pure, so most behaviour can be asserted without a
+  browser. Real iPhones are checked by hand.
+
+## 12. E2E against `vite preview`, previews for phones
+
+- **Date:** 2026-12-26
+- **Decision:** CI runs e2e against the built static files via `vite preview`.
+  Cloudflare's per-branch preview URLs are for opening a branch on a real phone.
+  No cleanup workflow or sweep.
+- **Alternatives:** e2e against the deployed preview, with per-branch cleanup,
+  as in skub.
+- **Why:** the app is static. Skub needs that machinery because its previews
+  carry server storage.
+- **Amended by [14](#14-cloudflare-for-hosting-only-deployed-from-github-actions):**
+  CI deploys the previews, and they carry the snapshot review page.
+- **Amended by [15](#15-local-first-with-a-server-backup-of-one-draft):**
+  previews hold data, so they need their own storage and a cleanup, and e2e runs
+  with the Worker.
+
+## 13. AAA tests, as in skub
+
+- **Date:** 2026-12-26
+- **Decision:** Arrange, Act, Assert, as in skub. The act always goes in a
+  `const result = …`, never inside the assert. See the
+  [testing skill](../.claude/skills/testing/SKILL.md).
+- **Alternatives:** the act inside the assert, which skub's lint still allows.
+- **Why:** tests read the same way, and catch refactor bugs.
+
+## 14. Cloudflare for hosting only, deployed from GitHub Actions
+
+- **Date:** 2026-12-26
+- **Decision:** Cloudflare hosts the static files (Workers static assets), with
+  a preview URL per branch. No server code, storage, image service or analytics
+  for now. GitHub Actions is the one pipeline: it builds once, checks that
+  build, deploys it with the snapshot review page to a preview, and deploys
+  production from `main`. Amends
+  [12](#12-e2e-against-vite-preview-previews-for-phones).
+- **Alternatives:** Cloudflare Workers Builds, as in skub; GitHub Pages (no
+  custom headers, no per-branch previews); Netlify or Vercel (could set headers,
+  but a new account and tooling).
+- **Why:**
+  - Cloudflare sets custom headers: cross-origin isolation if the WASM parts
+    want threads, cache rules so the service worker updates cleanly, and a
+    content security policy.
+  - The account and tooling are known from skub.
+  - If paid sync comes, Cloudflare storage is the natural place.
+  - What's tested is what's deployed.
+  - The snapshot review page is made in CI anyway.
+  - No second build config in Cloudflare's dashboard.
+- **Costs:** a Cloudflare API token as a GitHub secret. No previews for PRs from
+  forks, which is fine for a hobby project.
+- **Amended by [15](#15-local-first-with-a-server-backup-of-one-draft):**
+  Cloudflare also runs server code and storage.
+
+## 15. Local first, with a server backup of one draft
+
+- **Date:** 2026-12-26
+- **Decision:** local saving (IndexedDB) is the core and the copy you edit. It
+  works offline. The server keeps a backup of one draft per anonymous session.
+  - The session is a cookie id, signed and HttpOnly, set by the server, as in
+    skub. No account, no signup.
+  - Edits go to the server when online. Offline edits queue and send later, like
+    skub's offline solves. Latest write wins.
+  - A device with no draft restores from the backup. An empty device never
+    overwrites the backup.
+  - Saving several posters comes later, and is the paid point
+    ([notes](notes.md#12-saving-export-and-money), option 2).
+  - The server is a Cloudflare Worker with storage. The likely choice, not
+    final: one SQLite-backed Durable Object per session, as in skub.
+  - The design file stays as an export and an extra backup. It's no longer the
+    main safety net.
+
+  Amends [10](#10-no-signup-a-donation-link),
+  [12](#12-e2e-against-vite-preview-previews-for-phones) and
+  [14](#14-cloudflare-for-hosting-only-deployed-from-github-actions).
+- **Alternatives:** static only, with the design file as backup; the server as
+  the core, with local as a cache; accounts.
+- **Limit:** clearing site data removes the cookie too, and with it the way to
+  the backup. The design file covers that case.
+- **Why:** "the model is local cookie id backed session, ala skub. With a single
+  draft saved on server, so it cannot be evicted. Then multi save is
+  later/paid." And: "the server backing is a backup and local saving is the
+  core."
+  - Safari can delete storage written by page scripts after 7 days of Safari
+    use without interaction with the site (WebKit tracking prevention).
+    Server-set HttpOnly cookies aren't covered by that cap.
+  - Cookies carry into a Home Screen install. IndexedDB doesn't. Confirm on the
+    iOS versions we support.
+  - So the backup survives both.
+- **Media:** photos and other media are backed up too, stored on Cloudflare
+  (R2). The backup holds the capped working copy, not the original, with a cap
+  per draft. This is the first time anything people make leaves their device,
+  and the app says so plainly.
+
+## 16. A3 is the largest format, and a stretch case
+
+- **Date:** 2026-12-26
+- **Decision:** A3 is the largest format. It's a stretch case: smaller formats
+  come first, and A3 must not drive the design.
+- **Alternatives:** A3 as a full v1 format; nothing above A4.
+- **Why:** "A3 is max, but a stretch case."
+  - A3 at 300 dpi is 17.4 MP, over the long-quoted iPhone canvas cap of 16.7 MP
+    (unconfirmed for current iOS). PDF export isn't affected; an A3 PNG may need
+    a lower resolution.
+  - Photo working copies sized for A4 come out at about 240 dpi on A3. That's
+    acceptable for a stretch case.
+
+## 17. The PDF WASM is built locally and committed
+
+- **Date:** 2026-12-26
+- **Decision:** the krilla binding is built to WASM on a dev machine and the
+  built file is committed. CI doesn't install Rust. The Rust source, its
+  lockfile and the build script live in the repo, so anyone can rebuild it.
+- **Alternatives:** build the WASM in CI on every run.
+- **Why:** "Commit built wasm." It keeps Rust out of CI and the build fast. The
+  WASM changes rarely.
+- **Note:** a stamp next to the WASM records the hash of the source and
+  lockfile it was built from. CI fails if the source changed and the stamp
+  didn't, so a stale build can't slip through.
+
+## 18. Supported iPhones: iPhone 11 and iOS 26
+
+- **Date:** 2026-12-26
+- **Decision:** the oldest supported iPhone is the iPhone 11 (A13, 2019) on
+  iOS 26. It's a fixed baseline, not a rolling one: it changes only by a new
+  decision. It's the device the performance targets and spikes are measured on.
+- **Alternatives:** iPhones up to 3 years old (today the iPhone 15); a rolling
+  rule of 1 or 2 years past end of life.
+- **Why:** "Let's do 1 year eol. But not a moving target." Applied today: iOS 27
+  dropped no iPhones, and the last ones dropped (XS, XS Max, XR, at iOS 18) lost
+  updates in September 2025. So the iPhone 11 on iOS 26 is the floor. It avoids
+  setting the targets on a 2018 chip with 3 GB of memory.
+
+## 19. Preliminary tech directions
+
+- **Date:** 2026-12-26
+- **Decision:** preliminary: these hold until the spikes report back.
+
+1. **One display list for every output.** The engine emits plain data in page
+   points: glyph runs with ids and positions, paths, images, gradients, and
+   groups with clip, opacity and blend. Canvas preview, PNG, PDF and the test
+   renderer consume it; nothing else draws. Only what canvas and PDF both do:
+   the 16 shared blend modes, linear and radial gradients, clips, group opacity.
+   No shadows, canvas `filter` (flagged in Safari), other Porter-Duff modes or
+   conic gradients. Blur and the like are baked into a new image once. Hit boxes
+   and the accessible element list are a second output. Prior art: Typst's
+   frames feed its PDF exporter, which uses krilla.
+2. **CSS-like layout, our own engine.** CSS's model and words: column start and
+   span, gap tokens, collapsing margins, fill spacers like `flex: 1`, clusters
+   like `flex-wrap`. Small, pure TypeScript. Real CSS is for the app's own UI.
+3. **Text.** harfbuzzjs 1.6.4 (WASM and JS about 170 KB brotli) is the one
+   shaper, in the app and in tests, in a worker, and in the first load. Outlines
+   come from `glyphToPath`, drawn as cached `Path2D`, never `fillText`. The
+   engine takes shaped words as data (advance, ink bounds, glyphs, and a pair
+   adjustment for fonts that kern across spaces), so its tests need no fonts.
+   Line breaking is our own: flicked breaks and balanced lines, no automatic
+   hyphenation on display type. Left-to-right Latin only. No special cases for
+   Å or other accented capitals: the leading per font and role covers them.
+4. **Threads and drawing.** The engine is thread-agnostic and runs on the main
+   thread for the flick loop. Workers shape, decode and sample images, and
+   export PDF, over typed `postMessage`. The preview is Canvas 2D on the main
+   thread. No cross-origin isolation, so WASM is single-threaded.
+   - **Layer caching:** inactive layers are flattened into at most two bitmaps,
+     below and above the active one (about 6 MB each on an iPhone 11). Layers
+     above with a blend mode draw live. A cache redraws when its part of the
+     display list changes, and is CSS-scaled during pinch, then redrawn sharp.
+     Exports never use the caches.
+5. **PDF.** krilla 0.8.2 in a worker, precached after first load so export works
+   offline, built per [17](#17-the-pdf-wasm-is-built-locally-and-committed).
+   Very likely compiles to wasm32; size unknown, guess 0.5-1.2 MB gzipped.
+   Fallback if too big: pdf-writer and subsetter. Print v1 is home printer and
+   copy shop: sRGB, a safe-margin guide of about 5 mm, no bleed or crop marks.
+   Bleed, CMYK and spot colors later: store sizes in physical units and colors
+   as palette roles.
+6. **Photos.** On import: decode, turn upright, convert to sRGB, re-encode as
+   JPEG (PNG only if transparent) at about 4000 px on the long side, and drop
+   the original. Scrim sampling runs in a worker on a small copy, and its result
+   is engine input. Warn under about 150 dpi at placed size.
+7. **Storage on the device.** A single draft, not a library of posters. Saving
+   several, on the device and the server, is later and paid. IndexedDB only, no
+   OPFS. Stored documents are versioned and migrated vN to vN+1, with stored
+   fixtures. A failed migration never overwrites, and code never writes over a
+   newer document. The document is one immutable JSON object in a signal; undo
+   is a stack of snapshots, one per gesture. Images are asset ids. Selection,
+   phase and zoom live outside it. Backup per
+   [15](#15-local-first-with-a-server-backup-of-one-draft). The design file is
+   an extra backup. "Add to Home Screen" is never required.
+8. **Offline.** A small hand-written service worker precaches every hashed
+   asset, the fonts, HarfBuzz and krilla. No `skipWaiting()` while editing: an
+   update takes over on next launch, or on a reload after autosave. Check for
+   updates on `visibilitychange`. From skub: `ignoreVary: true`, and `persist()`
+   only from the window.
+9. **Input: as close to native as we can get.** Real input elements, the native
+   share sheet (generate first, share on a second tap), file and photo pickers,
+   and scrolling. Custom only for pinch, pan and two-finger undo, with pointer
+   events and `touch-action: none`, no gesture library. Text is edited in a
+   field docked above the keyboard, not over the glyphs. Inputs are 16 px or
+   larger, hit areas 44 px.
+10. **Fonts.** Curated open fonts, built at build time: pinned static TTF
+    instances and a tuning JSON each. Coverage is broad Western (Latin and Latin
+    Extended), checked in CI. No Hebrew, Arabic, CJK or other complex scripts.
+    Fonts with a Reserved Font Name (such as Playfair Display) ship unmodified
+    or not at all, since the OFL counts subsetting and pinning as modification.
+
+- **Alternatives:**
+  - Layout by browser CSS: needs a browser, and measures and rounds its own way.
+  - The poster as DOM, with CSS layout and `contenteditable` text over the
+    image: the most native editing, and much less code, but the PDF has to be
+    rebuilt from the browser's layout and tests need a browser. Considered; the
+    first prototype is built without CSS ("Let's build the first without css").
+  - Taffy, CSS layout in WASM: too much machinery, and a JS-WASM hop per frame.
+  - WebGL, WebGPU, CanvasKit or an OffscreenCanvas preview: not for now.
+  - Comlink: a typed union is enough.
+- **Why:** one shaper and one display list give one layout for preview, export
+  and tests ([rule 6](rules.md#the-rules)). Our own engine keeps it pure and
+  testable without a browser. It builds on [7](#7-plain-vite-and-preact) and
+  [9](#9-wasm-not-html-in-canvas). "It's a good preliminary direction."
+- **Spikes, in order.** Only the first could change the architecture.
+  1. krilla in WASM on an iPhone 11: an offline A4 PDF from HarfBuzz output,
+     with a variable font, a 12 MP JPEG, a gradient and a multiply blend. Text
+     copies. Record gzipped size and time.
+  2. Flicking a poster-size title holds 60 fps on an iPhone 11, with layer
+     caching.
+  3. Ten 48 MP HEIC imports don't reload the tab. A draft survives relaunch, in
+     a tab and in a Home Screen install.
+  4. One display list with every op type matches between canvas
+     (@napi-rs/canvas) and PDF (rasterized with PDFium) within a set threshold.
+     The font build fails on a font missing part of the Western set.
