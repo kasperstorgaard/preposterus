@@ -225,7 +225,7 @@ gets a new entry that supersedes the old one, which stays.
      and span, gap tokens, collapsing margins, fill spacers like `flex: 1`,
      clusters like `flex-wrap`. Small, pure TypeScript. Real CSS is for the
      app's own UI.
-  3. **Text.** harfbuzzjs 1.6.4 (WASM and JS about 170 KB brotli) is the one
+  3. **Text.** harfbuzzjs 1.6.4 (WASM and JS about 170 kB brotli) is the one
      shaper, in the app and in tests, in a worker, and in the first load.
      Outlines come from `glyphToPath`, drawn as cached `Path2D`, never
      `fillText`. The engine takes shaped words as data (advance, ink bounds,

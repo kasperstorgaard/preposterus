@@ -41,5 +41,5 @@ test("firstLoadJs: a stylesheet entry is not JS", () => {
 test("gzippedKb: empty input is the gzip envelope alone", () => {
   const result = gzippedKb("");
 
-  assertEquals(result, 20 / 1024);
+  assertEquals(result, 20 / 1000);
 });

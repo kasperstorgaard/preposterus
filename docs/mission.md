@@ -40,10 +40,11 @@ held to; reasons live in [decisions](decisions.md).
 
 ### Performance budgets
 
-Numbers are set after a spike.
+Numbers are set after a spike. Sizes are in kB of 1000 bytes, as Vite reports
+them.
 
 | Measure                      | Budget                              |
 | ---------------------------- | ----------------------------------- |
 | App JS, first load           | TBD                                 |
-| WASM, first load: harfbuzzjs | TBD (about 170 KB brotli, measured) |
+| WASM, first load: harfbuzzjs | TBD (about 170 kB brotli, measured) |
 | WASM, lazy: krilla           | TBD                                 |
