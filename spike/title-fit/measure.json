@@ -1,0 +1,2220 @@
+{
+  "gpu info": {
+    "version": "149.0.7827.55",
+    "canvas": "enabled",
+    "raster": "enabled"
+  },
+  "gpu rate 1 worker cache on": {
+    "key latency": {
+      "n": 163,
+      "median": 11.4,
+      "p95": 21.3,
+      "max": 31.4
+    },
+    "key app": {
+      "n": 163,
+      "median": 11.3,
+      "p95": 21.1,
+      "max": 31.2
+    },
+    "type work": {
+      "n": 163,
+      "median": 0.7,
+      "p95": 1.7,
+      "max": 2.5
+    },
+    "layout": {
+      "n": 883,
+      "median": 0,
+      "p95": 0.1,
+      "max": 0.2
+    },
+    "shape": {
+      "n": 168,
+      "median": 0.2,
+      "p95": 0.4,
+      "max": 0.6
+    },
+    "shape round trip": {
+      "n": 168,
+      "median": 1.1,
+      "p95": 8.3,
+      "max": 17.1
+    },
+    "drag interval": {
+      "n": 729,
+      "median": 16.7,
+      "p95": 16.7,
+      "max": 16.8
+    },
+    "drag late": 0,
+    "drag work": {
+      "n": 720,
+      "median": 0.8,
+      "p95": 1.7,
+      "max": 2.7
+    },
+    "drag latency": {
+      "n": 720,
+      "median": 31,
+      "p95": 33.1,
+      "max": 34.9
+    },
+    "drag app": {
+      "n": 720,
+      "median": 1,
+      "p95": 1.9,
+      "max": 16.4
+    },
+    "span latency": {
+      "n": 66,
+      "median": 15.5,
+      "p95": 17.7,
+      "max": 18.1
+    },
+    "span app": {
+      "n": 66,
+      "median": 15,
+      "p95": 17.2,
+      "max": 17.7
+    },
+    "span work": {
+      "n": 66,
+      "median": 2.2,
+      "p95": 2.6,
+      "max": 2.8
+    },
+    "ready": {
+      "n": 3,
+      "median": 149.6,
+      "p95": 157.2,
+      "max": 157.2
+    }
+  },
+  "gpu rate 1 worker cache off": {
+    "key latency": {
+      "n": 163,
+      "median": 10.8,
+      "p95": 19.8,
+      "max": 33.4
+    },
+    "key app": {
+      "n": 163,
+      "median": 10.6,
+      "p95": 19.6,
+      "max": 33.2
+    },
+    "type work": {
+      "n": 163,
+      "median": 0.7,
+      "p95": 1.7,
+      "max": 2.2
+    },
+    "layout": {
+      "n": 883,
+      "median": 0,
+      "p95": 0.1,
+      "max": 0.2
+    },
+    "shape": {
+      "n": 168,
+      "median": 0.2,
+      "p95": 0.4,
+      "max": 0.8
+    },
+    "shape round trip": {
+      "n": 168,
+      "median": 1.1,
+      "p95": 7.9,
+      "max": 16.1
+    },
+    "drag interval": {
+      "n": 729,
+      "median": 16.7,
+      "p95": 16.8,
+      "max": 16.8
+    },
+    "drag late": 0,
+    "drag work": {
+      "n": 720,
+      "median": 0.6,
+      "p95": 1.6,
+      "max": 2.3
+    },
+    "drag latency": {
+      "n": 720,
+      "median": 31.8,
+      "p95": 33.3,
+      "max": 34.6
+    },
+    "drag app": {
+      "n": 720,
+      "median": 0.7,
+      "p95": 1.7,
+      "max": 10.9
+    },
+    "span latency": {
+      "n": 66,
+      "median": 15.3,
+      "p95": 17.3,
+      "max": 17.7
+    },
+    "span app": {
+      "n": 66,
+      "median": 14.8,
+      "p95": 16.8,
+      "max": 17.2
+    },
+    "span work": {
+      "n": 66,
+      "median": 2,
+      "p95": 2.4,
+      "max": 2.9
+    },
+    "ready": {
+      "n": 3,
+      "median": 148.7,
+      "p95": 153.8,
+      "max": 153.8
+    }
+  },
+  "gpu rate 1 main cache on": {
+    "key latency": {
+      "n": 168,
+      "median": 2.3,
+      "p95": 4.6,
+      "max": 17.5
+    },
+    "key app": {
+      "n": 168,
+      "median": 2.1,
+      "p95": 4.3,
+      "max": 17.4
+    },
+    "type work": {
+      "n": 168,
+      "median": 1.5,
+      "p95": 2.4,
+      "max": 16.7
+    },
+    "layout": {
+      "n": 888,
+      "median": 0,
+      "p95": 0.1,
+      "max": 0.3
+    },
+    "shape": {
+      "n": 168,
+      "median": 0.2,
+      "p95": 0.5,
+      "max": 0.7
+    },
+    "shape round trip": {
+      "n": 168,
+      "median": 0.2,
+      "p95": 0.5,
+      "max": 0.7
+    },
+    "drag interval": {
+      "n": 729,
+      "median": 16.7,
+      "p95": 16.8,
+      "max": 16.8
+    },
+    "drag late": 0,
+    "drag work": {
+      "n": 720,
+      "median": 0.8,
+      "p95": 1.8,
+      "max": 2.5
+    },
+    "drag latency": {
+      "n": 720,
+      "median": 30.6,
+      "p95": 32.9,
+      "max": 34.7
+    },
+    "drag app": {
+      "n": 720,
+      "median": 0.9,
+      "p95": 1.9,
+      "max": 19.4
+    },
+    "span latency": {
+      "n": 66,
+      "median": 15.1,
+      "p95": 17.6,
+      "max": 17.9
+    },
+    "span app": {
+      "n": 66,
+      "median": 14.6,
+      "p95": 16.8,
+      "max": 17.4
+    },
+    "span work": {
+      "n": 66,
+      "median": 2.2,
+      "p95": 2.8,
+      "max": 3
+    },
+    "ready": {
+      "n": 3,
+      "median": 111.3,
+      "p95": 115.1,
+      "max": 115.1
+    }
+  },
+  "gpu rate 1 main cache off": {
+    "key latency": {
+      "n": 168,
+      "median": 2.1,
+      "p95": 5.7,
+      "max": 15.3
+    },
+    "key app": {
+      "n": 168,
+      "median": 1.9,
+      "p95": 5.6,
+      "max": 15.1
+    },
+    "type work": {
+      "n": 168,
+      "median": 1.4,
+      "p95": 2.1,
+      "max": 14.5
+    },
+    "layout": {
+      "n": 888,
+      "median": 0,
+      "p95": 0.1,
+      "max": 0.2
+    },
+    "shape": {
+      "n": 168,
+      "median": 0.2,
+      "p95": 0.4,
+      "max": 0.6
+    },
+    "shape round trip": {
+      "n": 168,
+      "median": 0.2,
+      "p95": 0.4,
+      "max": 0.6
+    },
+    "drag interval": {
+      "n": 729,
+      "median": 16.7,
+      "p95": 16.7,
+      "max": 16.8
+    },
+    "drag late": 0,
+    "drag work": {
+      "n": 720,
+      "median": 0.6,
+      "p95": 1.6,
+      "max": 2.2
+    },
+    "drag latency": {
+      "n": 720,
+      "median": 31.2,
+      "p95": 33.4,
+      "max": 35.3
+    },
+    "drag app": {
+      "n": 720,
+      "median": 0.8,
+      "p95": 1.7,
+      "max": 14.7
+    },
+    "span latency": {
+      "n": 66,
+      "median": 16,
+      "p95": 17.2,
+      "max": 17.5
+    },
+    "span app": {
+      "n": 66,
+      "median": 15.6,
+      "p95": 16.7,
+      "max": 17.1
+    },
+    "span work": {
+      "n": 66,
+      "median": 1.9,
+      "p95": 2.4,
+      "max": 2.6
+    },
+    "ready": {
+      "n": 3,
+      "median": 108.6,
+      "p95": 113.5,
+      "max": 113.5
+    }
+  },
+  "gpu rate 1 main, no word cache": {
+    "shape": {
+      "n": 56,
+      "median": 0.5,
+      "p95": 0.9,
+      "max": 1.4
+    }
+  },
+  "gpu rate 1 uncapped cache on": {
+    "n": 300,
+    "median": 0.3,
+    "p95": 0.4,
+    "max": 2.1
+  },
+  "gpu rate 1 uncapped cache off": {
+    "n": 300,
+    "median": 0.2,
+    "p95": 0.4,
+    "max": 1.2
+  },
+  "gpu rate 2 worker cache on": {
+    "key latency": {
+      "n": 162,
+      "median": 13,
+      "p95": 22.9,
+      "max": 35.3
+    },
+    "key app": {
+      "n": 162,
+      "median": 12.6,
+      "p95": 22.5,
+      "max": 35
+    },
+    "type work": {
+      "n": 162,
+      "median": 0.9,
+      "p95": 2.2,
+      "max": 3
+    },
+    "layout": {
+      "n": 882,
+      "median": 0,
+      "p95": 0.2,
+      "max": 0.5
+    },
+    "shape": {
+      "n": 168,
+      "median": 0.2,
+      "p95": 0.5,
+      "max": 0.7
+    },
+    "shape round trip": {
+      "n": 168,
+      "median": 1.7,
+      "p95": 5.1,
+      "max": 17.4
+    },
+    "drag interval": {
+      "n": 729,
+      "median": 16.7,
+      "p95": 16.7,
+      "max": 16.8
+    },
+    "drag late": 0,
+    "drag work": {
+      "n": 720,
+      "median": 0.8,
+      "p95": 2.3,
+      "max": 3.7
+    },
+    "drag latency": {
+      "n": 720,
+      "median": 31.2,
+      "p95": 33.7,
+      "max": 35.9
+    },
+    "drag app": {
+      "n": 720,
+      "median": 0.9,
+      "p95": 2.4,
+      "max": 11.5
+    },
+    "span latency": {
+      "n": 66,
+      "median": 16.5,
+      "p95": 18.1,
+      "max": 18.9
+    },
+    "span app": {
+      "n": 66,
+      "median": 15.4,
+      "p95": 17.2,
+      "max": 18.1
+    },
+    "span work": {
+      "n": 66,
+      "median": 2.9,
+      "p95": 3.6,
+      "max": 4.9
+    },
+    "ready": {
+      "n": 3,
+      "median": 146,
+      "p95": 162.1,
+      "max": 162.1
+    }
+  },
+  "gpu rate 2 worker cache off": {
+    "key latency": {
+      "n": 162,
+      "median": 12.3,
+      "p95": 22.1,
+      "max": 28.9
+    },
+    "key app": {
+      "n": 162,
+      "median": 12,
+      "p95": 21.7,
+      "max": 28.4
+    },
+    "type work": {
+      "n": 162,
+      "median": 0.9,
+      "p95": 2.5,
+      "max": 3.9
+    },
+    "layout": {
+      "n": 882,
+      "median": 0,
+      "p95": 0.2,
+      "max": 0.4
+    },
+    "shape": {
+      "n": 168,
+      "median": 0.2,
+      "p95": 0.4,
+      "max": 0.5
+    },
+    "shape round trip": {
+      "n": 168,
+      "median": 1.8,
+      "p95": 7,
+      "max": 11.8
+    },
+    "drag interval": {
+      "n": 731,
+      "median": 16.7,
+      "p95": 16.7,
+      "max": 16.8
+    },
+    "drag late": 0,
+    "drag work": {
+      "n": 720,
+      "median": 0.8,
+      "p95": 2.4,
+      "max": 3.5
+    },
+    "drag latency": {
+      "n": 720,
+      "median": 32.3,
+      "p95": 34,
+      "max": 36
+    },
+    "drag app": {
+      "n": 720,
+      "median": 0.9,
+      "p95": 2.4,
+      "max": 14.3
+    },
+    "span latency": {
+      "n": 66,
+      "median": 17,
+      "p95": 18,
+      "max": 18.6
+    },
+    "span app": {
+      "n": 66,
+      "median": 16.2,
+      "p95": 17.2,
+      "max": 17.5
+    },
+    "span work": {
+      "n": 66,
+      "median": 2.9,
+      "p95": 3.6,
+      "max": 4.5
+    },
+    "ready": {
+      "n": 3,
+      "median": 157.3,
+      "p95": 159.7,
+      "max": 159.7
+    }
+  },
+  "gpu rate 2 main cache on": {
+    "key latency": {
+      "n": 168,
+      "median": 3.5,
+      "p95": 14.8,
+      "max": 21.4
+    },
+    "key app": {
+      "n": 168,
+      "median": 3.2,
+      "p95": 14.6,
+      "max": 21.1
+    },
+    "type work": {
+      "n": 168,
+      "median": 2.4,
+      "p95": 3.9,
+      "max": 19.3
+    },
+    "layout": {
+      "n": 888,
+      "median": 0,
+      "p95": 0.2,
+      "max": 0.5
+    },
+    "shape": {
+      "n": 168,
+      "median": 0.4,
+      "p95": 0.9,
+      "max": 1.3
+    },
+    "shape round trip": {
+      "n": 168,
+      "median": 0.4,
+      "p95": 0.9,
+      "max": 1.3
+    },
+    "drag interval": {
+      "n": 730,
+      "median": 16.7,
+      "p95": 16.7,
+      "max": 16.8
+    },
+    "drag late": 0,
+    "drag work": {
+      "n": 720,
+      "median": 0.8,
+      "p95": 2.2,
+      "max": 3.8
+    },
+    "drag latency": {
+      "n": 720,
+      "median": 31,
+      "p95": 33.1,
+      "max": 35.3
+    },
+    "drag app": {
+      "n": 720,
+      "median": 0.9,
+      "p95": 2.4,
+      "max": 14.1
+    },
+    "span latency": {
+      "n": 66,
+      "median": 15.7,
+      "p95": 17.9,
+      "max": 18.3
+    },
+    "span app": {
+      "n": 66,
+      "median": 14.9,
+      "p95": 17.1,
+      "max": 17.5
+    },
+    "span work": {
+      "n": 66,
+      "median": 2.7,
+      "p95": 3.5,
+      "max": 4
+    },
+    "ready": {
+      "n": 3,
+      "median": 132,
+      "p95": 138.1,
+      "max": 138.1
+    }
+  },
+  "gpu rate 2 main cache off": {
+    "key latency": {
+      "n": 168,
+      "median": 3.4,
+      "p95": 10.2,
+      "max": 19.4
+    },
+    "key app": {
+      "n": 168,
+      "median": 3.1,
+      "p95": 10.1,
+      "max": 19.3
+    },
+    "type work": {
+      "n": 168,
+      "median": 2.4,
+      "p95": 3.9,
+      "max": 18.3
+    },
+    "layout": {
+      "n": 888,
+      "median": 0,
+      "p95": 0.2,
+      "max": 0.4
+    },
+    "shape": {
+      "n": 168,
+      "median": 0.4,
+      "p95": 0.8,
+      "max": 1
+    },
+    "shape round trip": {
+      "n": 168,
+      "median": 0.4,
+      "p95": 0.8,
+      "max": 1
+    },
+    "drag interval": {
+      "n": 731,
+      "median": 16.7,
+      "p95": 16.8,
+      "max": 16.8
+    },
+    "drag late": 0,
+    "drag work": {
+      "n": 720,
+      "median": 0.8,
+      "p95": 2.5,
+      "max": 5.1
+    },
+    "drag latency": {
+      "n": 720,
+      "median": 32.5,
+      "p95": 34.4,
+      "max": 36.4
+    },
+    "drag app": {
+      "n": 720,
+      "median": 1,
+      "p95": 2.5,
+      "max": 8.5
+    },
+    "span latency": {
+      "n": 66,
+      "median": 16.7,
+      "p95": 17.8,
+      "max": 18.8
+    },
+    "span app": {
+      "n": 66,
+      "median": 15.9,
+      "p95": 17.1,
+      "max": 18.1
+    },
+    "span work": {
+      "n": 66,
+      "median": 3,
+      "p95": 3.5,
+      "max": 4
+    },
+    "ready": {
+      "n": 3,
+      "median": 128.1,
+      "p95": 159.5,
+      "max": 159.5
+    }
+  },
+  "gpu rate 2 main, no word cache": {
+    "shape": {
+      "n": 56,
+      "median": 0.6,
+      "p95": 1.3,
+      "max": 1.8
+    }
+  },
+  "gpu rate 2 uncapped cache on": {
+    "n": 300,
+    "median": 0.5,
+    "p95": 0.9,
+    "max": 1.9
+  },
+  "gpu rate 2 uncapped cache off": {
+    "n": 300,
+    "median": 0.5,
+    "p95": 0.9,
+    "max": 2.4
+  },
+  "gpu rate 4 worker cache on": {
+    "key latency": {
+      "n": 162,
+      "median": 15.8,
+      "p95": 23.6,
+      "max": 40.6
+    },
+    "key app": {
+      "n": 162,
+      "median": 15.1,
+      "p95": 23.1,
+      "max": 40.5
+    },
+    "type work": {
+      "n": 162,
+      "median": 1.8,
+      "p95": 4.7,
+      "max": 7
+    },
+    "layout": {
+      "n": 882,
+      "median": 0,
+      "p95": 0.5,
+      "max": 0.9
+    },
+    "shape": {
+      "n": 168,
+      "median": 0.2,
+      "p95": 0.4,
+      "max": 0.5
+    },
+    "shape round trip": {
+      "n": 168,
+      "median": 3.7,
+      "p95": 7.9,
+      "max": 22.1
+    },
+    "drag interval": {
+      "n": 731,
+      "median": 16.7,
+      "p95": 16.8,
+      "max": 16.8
+    },
+    "drag late": 0,
+    "drag work": {
+      "n": 720,
+      "median": 1.3,
+      "p95": 4.5,
+      "max": 7.5
+    },
+    "drag latency": {
+      "n": 720,
+      "median": 32,
+      "p95": 35.4,
+      "max": 40
+    },
+    "drag app": {
+      "n": 720,
+      "median": 1.6,
+      "p95": 4.6,
+      "max": 8.8
+    },
+    "span latency": {
+      "n": 66,
+      "median": 18.1,
+      "p95": 20.2,
+      "max": 21.9
+    },
+    "span app": {
+      "n": 66,
+      "median": 16.4,
+      "p95": 18.5,
+      "max": 19.9
+    },
+    "span work": {
+      "n": 66,
+      "median": 5.7,
+      "p95": 7.3,
+      "max": 10.5
+    },
+    "ready": {
+      "n": 3,
+      "median": 192.1,
+      "p95": 197.3,
+      "max": 197.3
+    }
+  },
+  "gpu rate 4 worker cache off": {
+    "key latency": {
+      "n": 162,
+      "median": 15.7,
+      "p95": 24.2,
+      "max": 41.7
+    },
+    "key app": {
+      "n": 162,
+      "median": 15.3,
+      "p95": 24.1,
+      "max": 41
+    },
+    "type work": {
+      "n": 162,
+      "median": 2,
+      "p95": 4.8,
+      "max": 5.9
+    },
+    "layout": {
+      "n": 882,
+      "median": 0,
+      "p95": 0.5,
+      "max": 1
+    },
+    "shape": {
+      "n": 168,
+      "median": 0.2,
+      "p95": 0.4,
+      "max": 0.6
+    },
+    "shape round trip": {
+      "n": 168,
+      "median": 3.7,
+      "p95": 13.4,
+      "max": 22.1
+    },
+    "drag interval": {
+      "n": 731,
+      "median": 16.7,
+      "p95": 16.7,
+      "max": 16.8
+    },
+    "drag late": 0,
+    "drag work": {
+      "n": 720,
+      "median": 1.6,
+      "p95": 4.6,
+      "max": 8.7
+    },
+    "drag latency": {
+      "n": 720,
+      "median": 31.3,
+      "p95": 34.9,
+      "max": 38.7
+    },
+    "drag app": {
+      "n": 720,
+      "median": 1.8,
+      "p95": 4.7,
+      "max": 12.7
+    },
+    "span latency": {
+      "n": 66,
+      "median": 18,
+      "p95": 20,
+      "max": 20.5
+    },
+    "span app": {
+      "n": 66,
+      "median": 16.4,
+      "p95": 18.2,
+      "max": 18.7
+    },
+    "span work": {
+      "n": 66,
+      "median": 5.8,
+      "p95": 7.1,
+      "max": 7.4
+    },
+    "ready": {
+      "n": 3,
+      "median": 176.2,
+      "p95": 186.3,
+      "max": 186.3
+    }
+  },
+  "gpu rate 4 main cache on": {
+    "key latency": {
+      "n": 166,
+      "median": 7.1,
+      "p95": 11.1,
+      "max": 27.5
+    },
+    "key app": {
+      "n": 166,
+      "median": 6.5,
+      "p95": 10.9,
+      "max": 27.1
+    },
+    "type work": {
+      "n": 166,
+      "median": 4.7,
+      "p95": 7.6,
+      "max": 24.5
+    },
+    "layout": {
+      "n": 886,
+      "median": 0,
+      "p95": 0.6,
+      "max": 1
+    },
+    "shape": {
+      "n": 168,
+      "median": 0.8,
+      "p95": 1.9,
+      "max": 2.7
+    },
+    "shape round trip": {
+      "n": 168,
+      "median": 0.8,
+      "p95": 1.9,
+      "max": 2.7
+    },
+    "drag interval": {
+      "n": 729,
+      "median": 16.7,
+      "p95": 16.7,
+      "max": 16.8
+    },
+    "drag late": 0,
+    "drag work": {
+      "n": 720,
+      "median": 1.5,
+      "p95": 4.5,
+      "max": 9.6
+    },
+    "drag latency": {
+      "n": 720,
+      "median": 31.4,
+      "p95": 34.8,
+      "max": 42.6
+    },
+    "drag app": {
+      "n": 720,
+      "median": 1.7,
+      "p95": 4.6,
+      "max": 19.4
+    },
+    "span latency": {
+      "n": 66,
+      "median": 17.3,
+      "p95": 19.5,
+      "max": 23.3
+    },
+    "span app": {
+      "n": 66,
+      "median": 15.6,
+      "p95": 18,
+      "max": 21.5
+    },
+    "span work": {
+      "n": 66,
+      "median": 5,
+      "p95": 6.7,
+      "max": 9.1
+    },
+    "ready": {
+      "n": 3,
+      "median": 183,
+      "p95": 183.5,
+      "max": 183.5
+    }
+  },
+  "gpu rate 4 main cache off": {
+    "key latency": {
+      "n": 168,
+      "median": 6.6,
+      "p95": 13.5,
+      "max": 27.1
+    },
+    "key app": {
+      "n": 168,
+      "median": 6.2,
+      "p95": 12.8,
+      "max": 26.2
+    },
+    "type work": {
+      "n": 168,
+      "median": 4.6,
+      "p95": 7,
+      "max": 23.8
+    },
+    "layout": {
+      "n": 888,
+      "median": 0,
+      "p95": 0.6,
+      "max": 0.9
+    },
+    "shape": {
+      "n": 168,
+      "median": 0.8,
+      "p95": 1.6,
+      "max": 2.1
+    },
+    "shape round trip": {
+      "n": 168,
+      "median": 0.8,
+      "p95": 1.6,
+      "max": 2.1
+    },
+    "drag interval": {
+      "n": 731,
+      "median": 16.7,
+      "p95": 16.8,
+      "max": 16.8
+    },
+    "drag late": 0,
+    "drag work": {
+      "n": 720,
+      "median": 1.6,
+      "p95": 4.6,
+      "max": 9.6
+    },
+    "drag latency": {
+      "n": 720,
+      "median": 31.6,
+      "p95": 35.7,
+      "max": 40.8
+    },
+    "drag app": {
+      "n": 720,
+      "median": 1.8,
+      "p95": 4.8,
+      "max": 15.5
+    },
+    "span latency": {
+      "n": 66,
+      "median": 18.6,
+      "p95": 20.9,
+      "max": 21.7
+    },
+    "span app": {
+      "n": 66,
+      "median": 16.8,
+      "p95": 19.3,
+      "max": 19.8
+    },
+    "span work": {
+      "n": 66,
+      "median": 5.9,
+      "p95": 7.7,
+      "max": 9
+    },
+    "ready": {
+      "n": 3,
+      "median": 175,
+      "p95": 195,
+      "max": 195
+    }
+  },
+  "gpu rate 4 main, no word cache": {
+    "shape": {
+      "n": 56,
+      "median": 1.5,
+      "p95": 3,
+      "max": 4.1
+    }
+  },
+  "gpu rate 4 uncapped cache on": {
+    "n": 300,
+    "median": 0.8,
+    "p95": 1.5,
+    "max": 2.6
+  },
+  "gpu rate 4 uncapped cache off": {
+    "n": 300,
+    "median": 0.8,
+    "p95": 1.5,
+    "max": 4.8
+  },
+  "software info": {
+    "version": "149.0.7827.55",
+    "canvas": "unavailable_software",
+    "raster": "disabled_software"
+  },
+  "software rate 1 worker cache on": {
+    "key latency": {
+      "n": 162,
+      "median": 16.5,
+      "p95": 24.2,
+      "max": 29.7
+    },
+    "key app": {
+      "n": 162,
+      "median": 16.4,
+      "p95": 24,
+      "max": 29.5
+    },
+    "type work": {
+      "n": 162,
+      "median": 3.7,
+      "p95": 5.8,
+      "max": 6.6
+    },
+    "layout": {
+      "n": 882,
+      "median": 0.1,
+      "p95": 0.2,
+      "max": 0.2
+    },
+    "shape": {
+      "n": 168,
+      "median": 0.3,
+      "p95": 0.5,
+      "max": 0.7
+    },
+    "shape round trip": {
+      "n": 168,
+      "median": 2.3,
+      "p95": 5.5,
+      "max": 11
+    },
+    "drag interval": {
+      "n": 729,
+      "median": 16.7,
+      "p95": 16.7,
+      "max": 16.8
+    },
+    "drag late": 0,
+    "drag work": {
+      "n": 720,
+      "median": 4.1,
+      "p95": 5.3,
+      "max": 6.8
+    },
+    "drag latency": {
+      "n": 720,
+      "median": 31.6,
+      "p95": 33.5,
+      "max": 37.1
+    },
+    "drag app": {
+      "n": 720,
+      "median": 4.2,
+      "p95": 5.5,
+      "max": 21.3
+    },
+    "span latency": {
+      "n": 66,
+      "median": 18.3,
+      "p95": 20,
+      "max": 20.8
+    },
+    "span app": {
+      "n": 66,
+      "median": 17.8,
+      "p95": 19.5,
+      "max": 20.3
+    },
+    "span work": {
+      "n": 66,
+      "median": 5.1,
+      "p95": 6.1,
+      "max": 6.6
+    },
+    "ready": {
+      "n": 3,
+      "median": 154.9,
+      "p95": 165.5,
+      "max": 165.5
+    }
+  },
+  "software rate 1 worker cache off": {
+    "key latency": {
+      "n": 162,
+      "median": 23.8,
+      "p95": 33.2,
+      "max": 42.5
+    },
+    "key app": {
+      "n": 162,
+      "median": 23.6,
+      "p95": 33,
+      "max": 42.4
+    },
+    "type work": {
+      "n": 162,
+      "median": 10.9,
+      "p95": 13.2,
+      "max": 15.1
+    },
+    "layout": {
+      "n": 882,
+      "median": 0,
+      "p95": 0.1,
+      "max": 0.3
+    },
+    "shape": {
+      "n": 168,
+      "median": 0.3,
+      "p95": 0.5,
+      "max": 0.8
+    },
+    "shape round trip": {
+      "n": 168,
+      "median": 2.1,
+      "p95": 10,
+      "max": 16.2
+    },
+    "drag interval": {
+      "n": 729,
+      "median": 16.7,
+      "p95": 16.7,
+      "max": 16.8
+    },
+    "drag late": 0,
+    "drag work": {
+      "n": 720,
+      "median": 8.8,
+      "p95": 10.7,
+      "max": 13.1
+    },
+    "drag latency": {
+      "n": 720,
+      "median": 32,
+      "p95": 34.5,
+      "max": 46
+    },
+    "drag app": {
+      "n": 720,
+      "median": 8.9,
+      "p95": 10.8,
+      "max": 23
+    },
+    "span latency": {
+      "n": 66,
+      "median": 25.9,
+      "p95": 27.4,
+      "max": 27.7
+    },
+    "span app": {
+      "n": 66,
+      "median": 25.5,
+      "p95": 27,
+      "max": 27.3
+    },
+    "span work": {
+      "n": 66,
+      "median": 12.3,
+      "p95": 13.1,
+      "max": 13.2
+    },
+    "ready": {
+      "n": 3,
+      "median": 138.4,
+      "p95": 141.4,
+      "max": 141.4
+    }
+  },
+  "software rate 1 main cache on": {
+    "key latency": {
+      "n": 168,
+      "median": 5.7,
+      "p95": 14.3,
+      "max": 25.9
+    },
+    "key app": {
+      "n": 168,
+      "median": 5.4,
+      "p95": 14,
+      "max": 25.8
+    },
+    "type work": {
+      "n": 168,
+      "median": 4.8,
+      "p95": 6.4,
+      "max": 25
+    },
+    "layout": {
+      "n": 888,
+      "median": 0,
+      "p95": 0.1,
+      "max": 0.2
+    },
+    "shape": {
+      "n": 168,
+      "median": 0.2,
+      "p95": 0.5,
+      "max": 0.7
+    },
+    "shape round trip": {
+      "n": 168,
+      "median": 0.2,
+      "p95": 0.5,
+      "max": 0.7
+    },
+    "drag interval": {
+      "n": 729,
+      "median": 16.7,
+      "p95": 16.8,
+      "max": 16.8
+    },
+    "drag late": 0,
+    "drag work": {
+      "n": 720,
+      "median": 3.4,
+      "p95": 4.4,
+      "max": 6.2
+    },
+    "drag latency": {
+      "n": 720,
+      "median": 31.9,
+      "p95": 33.5,
+      "max": 36.6
+    },
+    "drag app": {
+      "n": 720,
+      "median": 3.6,
+      "p95": 4.6,
+      "max": 18.3
+    },
+    "span latency": {
+      "n": 66,
+      "median": 18.7,
+      "p95": 20.3,
+      "max": 20.8
+    },
+    "span app": {
+      "n": 66,
+      "median": 18.2,
+      "p95": 19.9,
+      "max": 20.4
+    },
+    "span work": {
+      "n": 66,
+      "median": 4.7,
+      "p95": 6.1,
+      "max": 6.4
+    },
+    "ready": {
+      "n": 3,
+      "median": 119.7,
+      "p95": 125.6,
+      "max": 125.6
+    }
+  },
+  "software rate 1 main cache off": {
+    "key latency": {
+      "n": 168,
+      "median": 12.7,
+      "p95": 17.5,
+      "max": 47.6
+    },
+    "key app": {
+      "n": 168,
+      "median": 12.5,
+      "p95": 17.3,
+      "max": 47.3
+    },
+    "type work": {
+      "n": 168,
+      "median": 12,
+      "p95": 15.5,
+      "max": 46.4
+    },
+    "layout": {
+      "n": 888,
+      "median": 0,
+      "p95": 0.1,
+      "max": 0.2
+    },
+    "shape": {
+      "n": 168,
+      "median": 0.2,
+      "p95": 0.4,
+      "max": 0.5
+    },
+    "shape round trip": {
+      "n": 168,
+      "median": 0.2,
+      "p95": 0.4,
+      "max": 0.5
+    },
+    "drag interval": {
+      "n": 729,
+      "median": 16.7,
+      "p95": 16.7,
+      "max": 16.8
+    },
+    "drag late": 0,
+    "drag work": {
+      "n": 720,
+      "median": 8.7,
+      "p95": 10.6,
+      "max": 15
+    },
+    "drag latency": {
+      "n": 720,
+      "median": 32.1,
+      "p95": 34.6,
+      "max": 43.9
+    },
+    "drag app": {
+      "n": 720,
+      "median": 8.8,
+      "p95": 10.7,
+      "max": 26.7
+    },
+    "span latency": {
+      "n": 66,
+      "median": 26.4,
+      "p95": 28.7,
+      "max": 29.7
+    },
+    "span app": {
+      "n": 66,
+      "median": 25.8,
+      "p95": 28.2,
+      "max": 29.1
+    },
+    "span work": {
+      "n": 66,
+      "median": 12.5,
+      "p95": 15.2,
+      "max": 16.6
+    },
+    "ready": {
+      "n": 3,
+      "median": 107,
+      "p95": 112.8,
+      "max": 112.8
+    }
+  },
+  "software rate 1 main, no word cache": {
+    "shape": {
+      "n": 56,
+      "median": 0.5,
+      "p95": 1.1,
+      "max": 1.1
+    }
+  },
+  "software rate 1 uncapped cache on": {
+    "n": 300,
+    "median": 1.5,
+    "p95": 2,
+    "max": 5.2
+  },
+  "software rate 1 uncapped cache off": {
+    "n": 300,
+    "median": 7.9,
+    "p95": 8.2,
+    "max": 10.6
+  },
+  "software rate 2 worker cache on": {
+    "key latency": {
+      "n": 162,
+      "median": 19.8,
+      "p95": 31.6,
+      "max": 46.1
+    },
+    "key app": {
+      "n": 162,
+      "median": 19.6,
+      "p95": 31.2,
+      "max": 45.6
+    },
+    "type work": {
+      "n": 162,
+      "median": 6.8,
+      "p95": 9.1,
+      "max": 13.2
+    },
+    "layout": {
+      "n": 882,
+      "median": 0,
+      "p95": 0.3,
+      "max": 0.4
+    },
+    "shape": {
+      "n": 168,
+      "median": 0.2,
+      "p95": 0.5,
+      "max": 0.6
+    },
+    "shape round trip": {
+      "n": 168,
+      "median": 3.9,
+      "p95": 11.2,
+      "max": 24
+    },
+    "drag interval": {
+      "n": 730,
+      "median": 16.7,
+      "p95": 16.7,
+      "max": 16.8
+    },
+    "drag late": 0,
+    "drag work": {
+      "n": 720,
+      "median": 5.6,
+      "p95": 7.8,
+      "max": 11.4
+    },
+    "drag latency": {
+      "n": 720,
+      "median": 31.8,
+      "p95": 34.8,
+      "max": 42.5
+    },
+    "drag app": {
+      "n": 720,
+      "median": 5.9,
+      "p95": 8,
+      "max": 17.7
+    },
+    "span latency": {
+      "n": 66,
+      "median": 22.1,
+      "p95": 23.8,
+      "max": 24.5
+    },
+    "span app": {
+      "n": 66,
+      "median": 21.1,
+      "p95": 23.1,
+      "max": 23.8
+    },
+    "span work": {
+      "n": 66,
+      "median": 8.2,
+      "p95": 9.4,
+      "max": 10.3
+    },
+    "ready": {
+      "n": 3,
+      "median": 164,
+      "p95": 175.2,
+      "max": 175.2
+    }
+  },
+  "software rate 2 worker cache off": {
+    "key latency": {
+      "n": 162,
+      "median": 34.7,
+      "p95": 50.1,
+      "max": 57.4
+    },
+    "key app": {
+      "n": 162,
+      "median": 34.3,
+      "p95": 49.9,
+      "max": 57.3
+    },
+    "type work": {
+      "n": 162,
+      "median": 20.9,
+      "p95": 23.1,
+      "max": 26.9
+    },
+    "layout": {
+      "n": 882,
+      "median": 0,
+      "p95": 0.3,
+      "max": 0.4
+    },
+    "shape": {
+      "n": 168,
+      "median": 0.2,
+      "p95": 0.4,
+      "max": 0.6
+    },
+    "shape round trip": {
+      "n": 168,
+      "median": 3.8,
+      "p95": 15.1,
+      "max": 22.2
+    },
+    "drag interval": {
+      "n": 1382,
+      "median": 16.7,
+      "p95": 16.8,
+      "max": 33.4
+    },
+    "drag late": 3,
+    "drag work": {
+      "n": 720,
+      "median": 19.9,
+      "p95": 23.6,
+      "max": 58.3
+    },
+    "drag latency": {
+      "n": 720,
+      "median": 65.5,
+      "p95": 68.5,
+      "max": 99.6
+    },
+    "drag app": {
+      "n": 720,
+      "median": 20.1,
+      "p95": 24.2,
+      "max": 58.4
+    },
+    "span latency": {
+      "n": 66,
+      "median": 36.2,
+      "p95": 41.9,
+      "max": 42.8
+    },
+    "span app": {
+      "n": 66,
+      "median": 35.4,
+      "p95": 40.6,
+      "max": 41.6
+    },
+    "span work": {
+      "n": 66,
+      "median": 22.4,
+      "p95": 27.9,
+      "max": 29.6
+    },
+    "ready": {
+      "n": 3,
+      "median": 162,
+      "p95": 174.1,
+      "max": 174.1
+    }
+  },
+  "software rate 2 main cache on": {
+    "key latency": {
+      "n": 168,
+      "median": 9.4,
+      "p95": 18,
+      "max": 39.8
+    },
+    "key app": {
+      "n": 168,
+      "median": 9.1,
+      "p95": 17.9,
+      "max": 39.4
+    },
+    "type work": {
+      "n": 168,
+      "median": 8.2,
+      "p95": 10.6,
+      "max": 37.9
+    },
+    "layout": {
+      "n": 888,
+      "median": 0,
+      "p95": 0.3,
+      "max": 0.4
+    },
+    "shape": {
+      "n": 168,
+      "median": 0.5,
+      "p95": 0.9,
+      "max": 1.1
+    },
+    "shape round trip": {
+      "n": 168,
+      "median": 0.5,
+      "p95": 0.9,
+      "max": 1.1
+    },
+    "drag interval": {
+      "n": 731,
+      "median": 16.7,
+      "p95": 16.8,
+      "max": 16.8
+    },
+    "drag late": 0,
+    "drag work": {
+      "n": 720,
+      "median": 5.6,
+      "p95": 7.7,
+      "max": 12
+    },
+    "drag latency": {
+      "n": 720,
+      "median": 32.5,
+      "p95": 35,
+      "max": 40.4
+    },
+    "drag app": {
+      "n": 720,
+      "median": 5.9,
+      "p95": 7.9,
+      "max": 20.5
+    },
+    "span latency": {
+      "n": 66,
+      "median": 22.9,
+      "p95": 23.6,
+      "max": 24
+    },
+    "span app": {
+      "n": 66,
+      "median": 22.1,
+      "p95": 22.7,
+      "max": 23.3
+    },
+    "span work": {
+      "n": 66,
+      "median": 8.2,
+      "p95": 9.3,
+      "max": 10.5
+    },
+    "ready": {
+      "n": 3,
+      "median": 128.5,
+      "p95": 130.7,
+      "max": 130.7
+    }
+  },
+  "software rate 2 main cache off": {
+    "key latency": {
+      "n": 168,
+      "median": 23.6,
+      "p95": 33.1,
+      "max": 64.8
+    },
+    "key app": {
+      "n": 168,
+      "median": 23.2,
+      "p95": 32.6,
+      "max": 64.3
+    },
+    "type work": {
+      "n": 168,
+      "median": 22.2,
+      "p95": 24.6,
+      "max": 62.9
+    },
+    "layout": {
+      "n": 888,
+      "median": 0.1,
+      "p95": 0.3,
+      "max": 0.5
+    },
+    "shape": {
+      "n": 168,
+      "median": 0.5,
+      "p95": 0.9,
+      "max": 1
+    },
+    "shape round trip": {
+      "n": 168,
+      "median": 0.5,
+      "p95": 0.9,
+      "max": 1
+    },
+    "drag interval": {
+      "n": 1389,
+      "median": 16.7,
+      "p95": 16.8,
+      "max": 33.4
+    },
+    "drag late": 2,
+    "drag work": {
+      "n": 720,
+      "median": 20.2,
+      "p95": 23,
+      "max": 57.2
+    },
+    "drag latency": {
+      "n": 720,
+      "median": 65.6,
+      "p95": 68.5,
+      "max": 99
+    },
+    "drag app": {
+      "n": 720,
+      "median": 20.5,
+      "p95": 23.4,
+      "max": 57.4
+    },
+    "span latency": {
+      "n": 66,
+      "median": 36.6,
+      "p95": 41.4,
+      "max": 42.1
+    },
+    "span app": {
+      "n": 66,
+      "median": 35.7,
+      "p95": 40.1,
+      "max": 41.1
+    },
+    "span work": {
+      "n": 66,
+      "median": 22.5,
+      "p95": 27.6,
+      "max": 28.4
+    },
+    "ready": {
+      "n": 3,
+      "median": 132.1,
+      "p95": 135.6,
+      "max": 135.6
+    }
+  },
+  "software rate 2 main, no word cache": {
+    "shape": {
+      "n": 56,
+      "median": 0.9,
+      "p95": 1.4,
+      "max": 2.1
+    }
+  },
+  "software rate 2 uncapped cache on": {
+    "n": 300,
+    "median": 3.7,
+    "p95": 5.6,
+    "max": 8.5
+  },
+  "software rate 2 uncapped cache off": {
+    "n": 300,
+    "median": 17.4,
+    "p95": 18.6,
+    "max": 20.9
+  },
+  "software rate 4 worker cache on": {
+    "key latency": {
+      "n": 162,
+      "median": 31.1,
+      "p95": 41.5,
+      "max": 50.1
+    },
+    "key app": {
+      "n": 162,
+      "median": 30.4,
+      "p95": 40.8,
+      "max": 48.7
+    },
+    "type work": {
+      "n": 162,
+      "median": 13.2,
+      "p95": 18,
+      "max": 20.7
+    },
+    "layout": {
+      "n": 882,
+      "median": 0,
+      "p95": 0.7,
+      "max": 0.9
+    },
+    "shape": {
+      "n": 168,
+      "median": 0.2,
+      "p95": 0.4,
+      "max": 0.6
+    },
+    "shape round trip": {
+      "n": 168,
+      "median": 7.7,
+      "p95": 14.6,
+      "max": 23.4
+    },
+    "drag interval": {
+      "n": 778,
+      "median": 16.7,
+      "p95": 16.7,
+      "max": 16.8
+    },
+    "drag late": 0,
+    "drag work": {
+      "n": 720,
+      "median": 11.5,
+      "p95": 15.9,
+      "max": 44.1
+    },
+    "drag latency": {
+      "n": 720,
+      "median": 32.9,
+      "p95": 46.4,
+      "max": 68.5
+    },
+    "drag app": {
+      "n": 720,
+      "median": 11.9,
+      "p95": 16.5,
+      "max": 44.9
+    },
+    "span latency": {
+      "n": 66,
+      "median": 29.4,
+      "p95": 31.8,
+      "max": 33
+    },
+    "span app": {
+      "n": 66,
+      "median": 27.5,
+      "p95": 29.8,
+      "max": 30.4
+    },
+    "span work": {
+      "n": 66,
+      "median": 16.6,
+      "p95": 19,
+      "max": 25.3
+    },
+    "ready": {
+      "n": 3,
+      "median": 199.2,
+      "p95": 207.5,
+      "max": 207.5
+    }
+  },
+  "software rate 4 worker cache off": {
+    "key latency": {
+      "n": 162,
+      "median": 58.3,
+      "p95": 69,
+      "max": 91
+    },
+    "key app": {
+      "n": 162,
+      "median": 57.5,
+      "p95": 68.4,
+      "max": 90.3
+    },
+    "type work": {
+      "n": 162,
+      "median": 41.6,
+      "p95": 46.1,
+      "max": 64
+    },
+    "layout": {
+      "n": 882,
+      "median": 0.1,
+      "p95": 0.7,
+      "max": 1.1
+    },
+    "shape": {
+      "n": 168,
+      "median": 0.2,
+      "p95": 0.5,
+      "max": 0.7
+    },
+    "shape round trip": {
+      "n": 168,
+      "median": 7.5,
+      "p95": 14.3,
+      "max": 30.7
+    },
+    "drag interval": {
+      "n": 1238,
+      "median": 33.3,
+      "p95": 49.9,
+      "max": 66.6
+    },
+    "drag late": 726,
+    "drag work": {
+      "n": 720,
+      "median": 40,
+      "p95": 48.8,
+      "max": 95.2
+    },
+    "drag latency": {
+      "n": 720,
+      "median": 93.2,
+      "p95": 107.1,
+      "max": 160.4
+    },
+    "drag app": {
+      "n": 720,
+      "median": 40.4,
+      "p95": 49.2,
+      "max": 96
+    },
+    "span latency": {
+      "n": 66,
+      "median": 57.9,
+      "p95": 59.9,
+      "max": 60.6
+    },
+    "span app": {
+      "n": 66,
+      "median": 56,
+      "p95": 57.8,
+      "max": 58.9
+    },
+    "span work": {
+      "n": 66,
+      "median": 45.3,
+      "p95": 46.6,
+      "max": 47.7
+    },
+    "ready": {
+      "n": 3,
+      "median": 203.8,
+      "p95": 212.5,
+      "max": 212.5
+    }
+  },
+  "software rate 4 main cache on": {
+    "key latency": {
+      "n": 168,
+      "median": 19.3,
+      "p95": 27.1,
+      "max": 54.7
+    },
+    "key app": {
+      "n": 168,
+      "median": 18.6,
+      "p95": 25.9,
+      "max": 54.1
+    },
+    "type work": {
+      "n": 168,
+      "median": 16.9,
+      "p95": 21.8,
+      "max": 51.6
+    },
+    "layout": {
+      "n": 888,
+      "median": 0.1,
+      "p95": 0.7,
+      "max": 1
+    },
+    "shape": {
+      "n": 168,
+      "median": 0.8,
+      "p95": 1.9,
+      "max": 2.3
+    },
+    "shape round trip": {
+      "n": 168,
+      "median": 0.8,
+      "p95": 1.9,
+      "max": 2.3
+    },
+    "drag interval": {
+      "n": 770,
+      "median": 16.7,
+      "p95": 16.7,
+      "max": 16.8
+    },
+    "drag late": 0,
+    "drag work": {
+      "n": 720,
+      "median": 11.3,
+      "p95": 16,
+      "max": 47.7
+    },
+    "drag latency": {
+      "n": 720,
+      "median": 33.1,
+      "p95": 46.2,
+      "max": 71.8
+    },
+    "drag app": {
+      "n": 720,
+      "median": 11.9,
+      "p95": 16.2,
+      "max": 48.7
+    },
+    "span latency": {
+      "n": 66,
+      "median": 29.3,
+      "p95": 32.2,
+      "max": 36
+    },
+    "span app": {
+      "n": 66,
+      "median": 27.6,
+      "p95": 30.3,
+      "max": 33.9
+    },
+    "span work": {
+      "n": 66,
+      "median": 16.8,
+      "p95": 19.9,
+      "max": 22.7
+    },
+    "ready": {
+      "n": 3,
+      "median": 202,
+      "p95": 209.5,
+      "max": 209.5
+    }
+  },
+  "software rate 4 main cache off": {
+    "key latency": {
+      "n": 168,
+      "median": 47.4,
+      "p95": 57.7,
+      "max": 119.4
+    },
+    "key app": {
+      "n": 168,
+      "median": 46.8,
+      "p95": 56.7,
+      "max": 118.4
+    },
+    "type work": {
+      "n": 168,
+      "median": 44.9,
+      "p95": 50.6,
+      "max": 116
+    },
+    "layout": {
+      "n": 888,
+      "median": 0.1,
+      "p95": 0.8,
+      "max": 1.1
+    },
+    "shape": {
+      "n": 168,
+      "median": 0.9,
+      "p95": 1.6,
+      "max": 2.5
+    },
+    "shape round trip": {
+      "n": 168,
+      "median": 0.9,
+      "p95": 1.6,
+      "max": 2.5
+    },
+    "drag interval": {
+      "n": 1215,
+      "median": 33.3,
+      "p95": 49.9,
+      "max": 50.1
+    },
+    "drag late": 726,
+    "drag work": {
+      "n": 720,
+      "median": 40,
+      "p95": 45.9,
+      "max": 99.7
+    },
+    "drag latency": {
+      "n": 720,
+      "median": 91,
+      "p95": 103.5,
+      "max": 154
+    },
+    "drag app": {
+      "n": 720,
+      "median": 40.4,
+      "p95": 47.1,
+      "max": 111.2
+    },
+    "span latency": {
+      "n": 66,
+      "median": 57.8,
+      "p95": 62,
+      "max": 67
+    },
+    "span app": {
+      "n": 66,
+      "median": 55.8,
+      "p95": 59.8,
+      "max": 65
+    },
+    "span work": {
+      "n": 66,
+      "median": 46,
+      "p95": 49.7,
+      "max": 56.1
+    },
+    "ready": {
+      "n": 3,
+      "median": 196.3,
+      "p95": 205.8,
+      "max": 205.8
+    }
+  },
+  "software rate 4 main, no word cache": {
+    "shape": {
+      "n": 56,
+      "median": 1.6,
+      "p95": 2.9,
+      "max": 4.8
+    }
+  },
+  "software rate 4 uncapped cache on": {
+    "n": 300,
+    "median": 8.7,
+    "p95": 11.8,
+    "max": 13.1
+  },
+  "software rate 4 uncapped cache off": {
+    "n": 300,
+    "median": 39.5,
+    "p95": 42,
+    "max": 53.6
+  }
+}
