@@ -590,8 +590,9 @@ gets a new entry that supersedes the old one, which stays.
   reply to wait for or discard.
 - **Limit:**
   - CPU throttling doesn't slow the laptop's GPU, so its numbers are kinder
-    than a phone's. No frame times were recorded on the Pixel, and nothing
-    records which shaping mode it ran.
+    than a phone's. No frame times were recorded on the Pixel.
+  - The Pixel run used worker shaping, and it already felt smooth. Main-thread
+    shaping wasn't tried by hand, so the gain is measured, not felt.
   - Tested: one title over one photo. Not tested: several elements, layers
     above with blend modes, pinch and pan.
   - The spike's fit rules and controls are not decisions. They are in
