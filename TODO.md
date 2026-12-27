@@ -25,9 +25,6 @@ In order. See [decision 16](docs/decisions.md#16-preliminary-tech-directions).
 Measured as [decision 24](docs/decisions.md#24-measured-on-desktop-proxies-and-an-android-phone)
 says.
 
-- **A title always fits perfectly** while you type it and break its lines, and
-  moving it across the grid stays at 60 fps in throttled Chromium: one title,
-  one font, and fun for five minutes on the Pixel 6a.
 - **Big photos and drafts survive on the Pixel 6a:** ten 48 MP imports
   without a reload, and a draft still there after relaunch. The iOS risks, tab
   reloads under memory pressure and Home Screen installs starting empty, are

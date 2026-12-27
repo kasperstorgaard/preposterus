@@ -135,6 +135,24 @@ Considered and rejected, or out of scope.
 - Compensate for side bearings on large type, or big titles look indented.
 - Shape each word once per font and weight, then cache.
 
+### From spike 2
+
+Calls the [spike](spikes/2-title-fit.md) made to work at all. Each needs a
+product decision.
+
+- A title is at most 40% of the page high. Without a limit, the largest step
+  that fits the width gives one huge word per line. Should it depend on the
+  format or the role?
+- A typed return forces a break, and each typed line is still balanced if it
+  wraps. Or should typed breaks switch wrapping off?
+- A word too long for its span steps down first, then widens the span. Text
+  that fits no way is refused.
+- Steps of 4:3, 24 to 180 pt. A keystroke can change the size by a third. Too
+  coarse?
+- The title moves across columns only. Should it move vertically?
+- Move arrows sit under the outline. On its edges they covered letters.
+- The first baseline is fixed, so typing Å doesn't make the title jump.
+
 ## Fonts and the tuning tool
 
 - Custom fonts come after v1, but the tuning format exists from day one.

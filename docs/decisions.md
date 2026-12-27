@@ -306,6 +306,8 @@ gets a new entry that supersedes the old one, which stays.
      font build fails on a font missing part of the Western set.
 - **Superseded in part:** by [25](#25-krilla-is-the-pdf-exporter). Spike 1 is
   done, and point 5 is no longer preliminary.
+- **Superseded in part:** by [26](#26-shaping-runs-on-the-main-thread). Spike 2 is
+  done. Shaping runs on the main thread, and layer caching holds.
 
 ## 17. The PDF WASM is built locally and committed
 
@@ -566,3 +568,30 @@ gets a new entry that supersedes the old one, which stays.
     service worker was not.
   - Two instances of one variable font share a name in the PDF.
 - **Note:** the report is in [spikes/1-krilla-wasm.md](spikes/1-krilla-wasm.md).
+
+## 26. Shaping runs on the main thread
+
+- **Date:** 2026-12-27
+- **Decision:** spike 2 passed. HarfBuzz shapes on the main thread, with the
+  engine, not in a worker as [16](#16-preliminary-tech-directions), point 3,
+  had it. Workers keep scrim sampling, photo decoding and PDF export. Layer
+  caching (point 4) holds.
+  - Shaping a keystroke: 0.2 ms median at rate 1, 1.9 ms at p95 at rate 4.
+  - Keystroke to painted frame, rate 1: 2.3 ms median on the main thread,
+    11.4 ms with a worker. The worker puts the poster a frame behind the text
+    field.
+  - Dragging held 60 fps at CPU rates 1, 2 and 4. Without the layer cache,
+    software drawing drops to about 30 fps from rate 2.
+  - On the Pixel 6a it works well, and resizing is smooth.
+- **Alternatives:** shaping in a worker.
+- **Why:** it's faster and simpler: no reply to wait for or discard. "The
+  resizing is super smooth."
+- **Limit:**
+  - CPU throttling doesn't slow the laptop's GPU, so its numbers are kinder
+    than a phone's. No frame times were recorded on the Pixel.
+  - Tested: one title over one photo. Not tested: several elements, layers
+    above with blend modes, pinch and pan.
+  - The spike's fit rules and controls are not decisions. They are in
+    [ideas](ideas.md#type), for when type is taken on.
+- **Note:** the report is in [spikes/2-title-fit.md](spikes/2-title-fit.md).
+
