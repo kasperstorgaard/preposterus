@@ -19,6 +19,7 @@ Considered and rejected, or out of scope.
 | Special cases for Å and other accents | The normal leading covers them ([16](decisions.md#16-preliminary-tech-directions)) |
 | Layout by CSS or `contenteditable`, for the first build | Our own engine ([16](decisions.md#16-preliminary-tech-directions)) |
 | Layout engine in a worker | Typing and moving re-run it every frame ([16](decisions.md#16-preliminary-tech-directions)) |
+| Shaping in a worker | A keystroke paints later, for no gain ([26](decisions.md#26-shaping-runs-on-the-main-thread)) |
 | Translated app copy | English only ([8](decisions.md#8-english-only-open-props)) |
 | A library of saved posters in v0.5 | A single draft ([20](decisions.md#20-local-only-for-v05-every-export-carries-the-design)) |
 | Server backup and encryption without accounts | The key is lost or the server sees it ([22](decisions.md#22-later-with-accounts-design-files-backed-up-encrypted)) |
@@ -133,7 +134,29 @@ Considered and rejected, or out of scope.
   subtitle sized.
 - Set a floor. Below it, suggest a roomier layout or say "cut some text".
 - Compensate for side bearings on large type, or big titles look indented.
-- Shape each word once per font and weight, then cache.
+- Shape each word once per font and weight, then cache. Spike 2: the cache
+  saves about 1 ms at the p95 on a slow CPU.
+
+### From spike 2
+
+Calls the [spike](spikes/2-title-fit.md) made to work at all. Each needs a
+product decision.
+
+- A title is at most 40% of the page high. Without a limit, the largest step
+  that fits the width gives one huge word per line. Should it depend on the
+  format or the role?
+- A typed return forces a break, and each typed line is still balanced if it
+  wraps. Or should typed breaks switch wrapping off?
+- A word too long for its span steps down first, then widens the span. Text
+  that fits no way is refused.
+- Steps of 4:3, 24 to 180 pt. A keystroke can change the size by a third. Too
+  coarse?
+- The title moves across columns only. Should it move vertically?
+- Move arrows sit under the outline. On its edges they covered letters.
+- The span stepper shows when a long word widened the span (`4>6`).
+- Anybody kerns across a space only before punctuation (`Y ,`, `r .`), so the
+  spike left out the pair adjustment in
+  [16](decisions.md#16-preliminary-tech-directions). Other fonts may need it.
 
 ## Fonts and the tuning tool
 
