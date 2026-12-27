@@ -576,22 +576,24 @@ gets a new entry that supersedes the old one, which stays.
   engine, not in a worker as [16](#16-preliminary-tech-directions), point 3,
   had it. Workers keep scrim sampling, photo decoding and PDF export. Layer
   caching (point 4) holds.
-  - Shaping a keystroke: 0.2 ms median at rate 1, 1.9 ms at p95 at rate 4.
-  - Keystroke to painted frame, rate 1: 2.3 ms median on the main thread,
-    11.4 ms with a worker. The worker puts the poster a frame behind the text
-    field.
-  - Dragging held 60 fps at CPU rates 1, 2 and 4. Without the layer cache,
-    software drawing drops to about 30 fps from rate 2.
-  - On the Pixel 6a it works well, and resizing is smooth.
+  - Shaping a keystroke: 0.2 ms median at rate 1, 1.9 ms p95 at rate 4.
+  - Keystroke to painted frame, rate 1, GPU raster: 2.3 ms median on the main
+    thread, 11.4 ms with a worker. The worker likely puts the poster a frame
+    behind the text field.
+  - With GPU raster, dragging held 60 fps at CPU rates 1, 2 and 4. With
+    software raster and the layer cache, rate 4 painted about 56 moves a
+    second. Without the cache, about 30 at rate 2 and 17 at rate 4.
+  - On the Pixel 6a: "Works well, just the controls and everything that needs
+    a lot of product. But the resizing is super smooth."
 - **Alternatives:** shaping in a worker.
-- **Why:** it's faster and simpler: no reply to wait for or discard. "The
-  resizing is super smooth."
+- **Why:** the poster follows a keystroke sooner, and the code is simpler: no
+  reply to wait for or discard.
 - **Limit:**
   - CPU throttling doesn't slow the laptop's GPU, so its numbers are kinder
-    than a phone's. No frame times were recorded on the Pixel.
+    than a phone's. No frame times were recorded on the Pixel, and nothing
+    records which shaping mode it ran.
   - Tested: one title over one photo. Not tested: several elements, layers
     above with blend modes, pinch and pan.
   - The spike's fit rules and controls are not decisions. They are in
-    [ideas](ideas.md#type), for when type is taken on.
+    [ideas](ideas.md#from-spike-2), for when type is taken on.
 - **Note:** the report is in [spikes/2-title-fit.md](spikes/2-title-fit.md).
-

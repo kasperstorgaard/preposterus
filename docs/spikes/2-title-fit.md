@@ -8,8 +8,9 @@
   lines.
 - With GPU raster, dragging keeps 60 fps at CPU rates 1, 2 and 4. No frame
   was late. Drag frame work at rate 4 is 4.5 ms at p95.
-- **Shaping should move to the main thread.** It costs under 1 ms a keystroke
-  even at rate 4. The worker puts the poster one frame behind the textarea.
+- **Shaping should move to the main thread.** A keystroke costs 0.8 ms
+  median, 1.9 ms p95, at rate 4. With the worker, the poster paints about 9 ms
+  later, likely a frame behind the textarea.
 - **Keep the layer cache.** It makes no difference with GPU raster, and it is
   the difference between 60 and 30 fps without it.
 - On the Pixel 6a it works well, and resizing is "super smooth". The controls
@@ -111,9 +112,11 @@ Median / p95 in ms, cache on unless said.
 | Software | 2 | 19.8 / 31.6 | 9.4 / 18.0 | 34.7 / 50.1 | 23.6 / 33.1 |
 | Software | 4 | 31.1 / 41.5 | 19.3 / 27.1 | 58.3 / 69.0 | 47.4 / 57.7 |
 
-A span tap paints in 15-18 ms (median) with GPU raster.
+A span tap paints in 15.1-18.6 ms (median) with GPU raster.
 
-A drag move paints about 31 ms after its event in every setup. About 30 ms of
+A drag move paints about 31 ms after its event in every setup with the cache
+on, or with GPU raster. Software raster without the cache is slower: 65.5 ms at
+rate 2 and 91-93 ms at rate 4. About 30 ms of
 that is before the app's handler runs. The likely cause is how Chromium queues
 a CDP-sent touch, which is not proven.
 From the handler to paint is 0.9 ms at rate 1 and 1.7 ms at rate 4 (GPU).
@@ -149,7 +152,8 @@ Vsync off, so the interval between frames includes raster. Median / p95 in ms.
   and text that cannot fit is refused at once.
 - Ready after load was 111 ms on the main thread and 150 ms with the worker
   (rate 1, photo from localhost).
-- The word cache helps by under 1 ms. Keep it or drop it.
+- The word cache saves 0.3 ms at the median at rate 1, and 1.1 ms at the p95
+  at rate 4. Keep it or drop it.
 - Scrim sampling, photo decoding and PDF export still belong in workers.
 
 ## Layer caching
@@ -221,11 +225,8 @@ decisions were silent:
 
 ## For the decisions
 
-- **11:** add a maximum title height (or a maximum number of lines) to
-  auto-size. Say that balancing applies within each typed line, and what
-  happens to a word wider than its span.
-- **12:** "move arrows" need a place. Under the outline worked. The stepper has
-  to show when the span was widened.
+- **11 and 12:** the fit rules and controls the spike needed are open
+  questions in [ideas](../ideas.md#from-spike-2), not decisions.
 - **16.3:** shape on the main thread, not in a worker.
 - **16.3:** Anybody kerns across a space only before punctuation (`Y ,`,
   `r .`). The pair adjustment was left out. Other fonts may need it.
