@@ -206,6 +206,8 @@ gets a new entry that supersedes the old one, which stays.
 - **Why:** checked in December 2026, HTML-in-Canvas was in Chrome only, so no
   iPhones. It would also leave line breaking to the browser and export only
   pixels.
+- **Superseded in part:** by [25](#25-krilla-is-the-pdf-exporter). krilla in WASM
+  is verified.
 
 ## 16. Preliminary tech directions
 
@@ -302,6 +304,8 @@ gets a new entry that supersedes the old one, which stays.
   4. One display list with every op type matches between canvas and PDF in
      Playwright, within a set threshold. It picks the PDF snapshot plugin. The
      font build fails on a font missing part of the Western set.
+- **Superseded in part:** by [25](#25-krilla-is-the-pdf-exporter). Spike 1 is
+  done, and point 5 is no longer preliminary.
 
 ## 17. The PDF WASM is built locally and committed
 
@@ -534,14 +538,16 @@ gets a new entry that supersedes the old one, which stays.
 ## 25. krilla is the PDF exporter
 
 - **Date:** 2026-12-27
-- **Decision:** spike 1 passed. krilla replaces the preliminary PDF direction
-  in [16](#16-preliminary-tech-directions), point 5, and adds to points 1, 3
-  and 10.
+- **Decision:** spike 1 passed. It confirms
+  [16](#16-preliminary-tech-directions), point 5, and adds to points 1, 3 and
+  10.
   - krilla 0.8.2 builds to `wasm32-unknown-unknown` with no patches:
-    `default-features = false`, `features = ["raster-images"]`,
-    `opt-level = "z"` and `wasm-opt -O3`. 513 kB gzipped, 414 kB brotli.
-  - On the Pixel 6a, offline in Chrome: the PDF in 93 ms, 133 ms from tap to
-    result, 17.9 MB of WASM memory. Text copies.
+    `default-features = false`, `features = ["raster-images"]`, a release
+    profile with `opt-level = "z"`, LTO, one codegen unit and
+    `panic = "abort"`, then `wasm-opt -O3`. 512 kB with `gzip -9`, 414 kB
+    brotli.
+  - On the Pixel 6a in Chrome, loaded and then in airplane mode: the PDF in
+    93 ms, 133 ms from tap to result, 18.4 MB of WASM memory. Text copies.
   - A glyph run carries its source text and each glyph's cluster range, or the
     text doesn't copy (point 1).
   - HarfBuzz clusters are UTF-16 indexes in JS. krilla takes UTF-8 byte ranges.
@@ -549,11 +555,14 @@ gets a new entry that supersedes the old one, which stays.
   - krilla instances variable fonts itself, so the PDF needs no static
     instances (point 10).
   - JPEGs go in as they are, so a photo's size barely changes export time.
-    Transparent PNGs are decoded and recompressed.
 - **Alternatives:** pdf-writer and subsetter, the fallback in 16.
 - **Why:** it works, at the low end of the 0.5-1.2 MB guess. "Really good
   quality."
-- **Limit:** not yet tested: transparent PNGs, embedded design files, radial
-  gradients, clips, group opacity, other blend modes, Apple viewers, Acrobat
-  and printing. Two instances of one variable font share a name in the PDF.
+- **Limit:**
+  - Not yet tested: transparent PNGs (krilla's docs say it decodes and
+    recompresses them), embedded design files, radial gradients, clips, group
+    opacity, other blend modes, Apple viewers, Acrobat and printing.
+  - Offline was tested with the page loaded and no reload. Precaching by a
+    service worker was not.
+  - Two instances of one variable font share a name in the PDF.
 - **Note:** the report is in [spikes/1-krilla-wasm.md](spikes/1-krilla-wasm.md).

@@ -25,8 +25,10 @@ The krilla WASM, in bytes. The shipped build is `opt-level="z"` and
 | `3`, before wasm-opt | 2,210,465 | 737,741 | 546,562 |
 | `3`, wasm-opt -O3 | 1,931,722 | 703,121 | 519,734 |
 
-- JS glue: 11.7 KB raw, 3.1 KB gzipped.
-- HarfBuzz WASM, for comparison: 444 KB raw, 181 KB gzipped.
+- JS glue: 11.7 kB raw, 3.1 kB gzipped.
+- HarfBuzz WASM, for comparison: 444 kB raw, 181 kB gzipped.
+- The gzip tool behind the table wasn't recorded. GNU `gzip -9` gives 512,394
+  bytes for the shipped build.
 - brotli numbers come from Node's zlib. There is no `brotli` binary here.
 
 ## Pixel 6a, by hand
@@ -44,8 +46,13 @@ the page reported no connection.
 | PDF | 93 |
 | Tap to result | 133 |
 
-- WASM memory after export: 17.9 MB. PDF size: 3.1 MB.
-- The PDF opened in Chrome's viewer and rendered as on desktop.
+- WASM memory after export: 18.4 MB (280 pages), the same as on desktop. PDF
+  size: 3.2 MB.
+- The PDF opened in Chrome's viewer and rendered as on desktop, with no holes
+  in `g`, `r` or `d`.
+- Offline means loaded first, then airplane mode, no reload. There was no
+  service worker, and the address was the laptop's, not a preview URL.
+- The Android and Chrome versions weren't recorded.
 - The title copied out as the source text.
 
 ## Times
@@ -103,8 +110,8 @@ The real app, export in its worker, rate 1:
   test of worker code needs the same, or another throttle.
 - WASM compiles off the main thread, so the throttle barely touches it.
 - Files come from localhost. No network time is included.
-- WASM memory after export: 17.5 MB.
-- PDF size: 3.1 MB, almost all the JPEG.
+- WASM memory after export: 18.4 MB.
+- PDF size: 3.2 MB, almost all the JPEG.
 
 ### WebKit, iPhone 11 profile
 
@@ -133,7 +140,7 @@ They work. No static instance is needed.
 - Both instances are named `Anybody-Thin`, after the default. The subset tags
   differ. Static instances with their own names would avoid this.
 - The instanced outlines keep overlapping contours. They render correctly in
-  poppler. Check `g`, `r` and `d` on the phone.
+  poppler and in Chrome on the Pixel 6a.
 
 ## What had to change
 
@@ -150,8 +157,8 @@ Nothing in krilla or its dependencies.
 
 ## For decision 16
 
-- **Point 5:** krilla is confirmed. Size is 0.51 MB gzipped,
-  at the low end of the guess. Note the features and `opt-level = "z"`.
+- **Point 5:** krilla is confirmed. Size is 0.51 MB gzipped, at the low end of
+  the guess. Note the features and the release profile.
 - **Point 1:** a glyph run needs more than ids and positions. It needs its source
   text and each glyph's cluster range, or text does not copy.
 - **Point 3:** HarfBuzz clusters are UTF-16 indexes in JS. krilla wants UTF-8
@@ -172,9 +179,11 @@ build the same bytes.
   slower than JPEG.
 - Embedded design files (decision 20), radial gradients, clips, group opacity,
   other blend modes.
-- Android viewers, Acrobat, Apple viewers and printing.
+- Other Android viewers, Acrobat, Apple viewers and printing.
 
 ## Code
 
-The binding, the test page and the scripts are on the `spike-krilla-wasm`
-branch, under `spike/krilla-wasm/`.
+The binding, the test page and the scripts are under `spike/krilla-wasm/` at
+commit
+[`a547bc4`](https://github.com/kasperstorgaard/preposterus/tree/a547bc4/spike/krilla-wasm),
+on the `spike-krilla-wasm` branch. The release profile is in its `Cargo.toml`.
