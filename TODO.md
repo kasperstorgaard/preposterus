@@ -25,9 +25,6 @@ In order. See [decision 16](docs/decisions.md#16-preliminary-tech-directions).
 Measured as [decision 24](docs/decisions.md#24-measured-on-desktop-proxies-and-an-android-phone)
 says.
 
-- **A print PDF comes out of the Pixel 6a and Playwright WebKit,
-  offline,** with copyable text, or we know krilla in WASM can't do it. Size
-  and time are recorded.
 - **A title always fits perfectly** while you type it and break its lines, and
   moving it across the grid stays at 60 fps in throttled Chromium: one title,
   one font, and fun for five minutes on the Pixel 6a.
