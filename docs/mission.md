@@ -47,4 +47,4 @@ them.
 | ---------------------------- | ----------------------------------- |
 | App JS, first load           | TBD                                 |
 | WASM, first load: harfbuzzjs | TBD (about 170 kB brotli, measured) |
-| WASM, lazy: krilla           | TBD                                 |
+| WASM, lazy: krilla           | TBD (about 414 kB brotli, measured) |

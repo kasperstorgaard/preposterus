@@ -26,6 +26,7 @@ A Bun project: Vite and Preact. Scripts are in `package.json`.
 - [`docs/ideas.md`](docs/ideas.md) — ideas, not decisions. Read only when
   taking on a system.
 - [`docs/harness.md`](docs/harness.md) — the tooling that enforces the rules.
+- `docs/spikes/` — spike reports, named by spike number.
 
 Writing or changing tests: use the
 [`testing`](.claude/skills/testing/SKILL.md) skill.
