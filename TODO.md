@@ -22,14 +22,19 @@ PR finishes only part of an item, trim the item to what is left.
 
 In order. See [decision 16](docs/decisions.md#16-preliminary-tech-directions).
 
-- **A print PDF comes out of an iPhone 11, offline,** with copyable text, or we
-  know krilla in WASM can't do it. Size and time are recorded.
+Measured as [decision 24](docs/decisions.md#24-measured-on-desktop-proxies-and-an-android-phone)
+says.
+
+- **A print PDF comes out of the Pixel 6a and Playwright WebKit,
+  offline,** with copyable text, or we know krilla in WASM can't do it. Size
+  and time are recorded.
 - **A title always fits perfectly** while you type it and break its lines, and
-  moving it across the grid stays at 60 fps on an iPhone 11: one title, one
-  font, and fun for five minutes.
-- **Big photos and drafts survive on an iPhone:** ten 48 MP imports without a
-  reload, and a draft still there after relaunch, in a tab and in a Home
-  Screen install.
+  moving it across the grid stays at 60 fps in throttled Chromium: one title,
+  one font, and fun for five minutes on the Pixel 6a.
+- **Big photos and drafts survive on the Pixel 6a:** ten 48 MP imports
+  without a reload, and a draft still there after relaunch. The iOS risks, tab
+  reloads under memory pressure and Home Screen installs starting empty, are
+  left out.
 - **The PDF matches the preview,** and a font missing part of the Western set
   fails the build.
 - **The performance budgets are numbers,** replacing TBD in
@@ -47,7 +52,7 @@ In order. See [decision 16](docs/decisions.md#16-preliminary-tech-directions).
 
 ## Interface
 
-- **The control limits are checked visually** on an iPhone 11, in the app, and
+- **The control limits are checked visually** on a phone, in the app, and
   the numbers in [decision
   12](docs/decisions.md#12-contextual-menus-in-four-levels-of-control) are
   confirmed or changed.
