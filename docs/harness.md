@@ -49,7 +49,7 @@ without them until then.
   | ------------------------- | --------------------------------------------------- |
   | `test-top-level`          | only imports and top-level `test(...)` calls        |
   | `test-no-helpers`         | no functions declared inside a test                 |
-  | `test-single-assert`      | one assert, last; the act in a `const`, not in it   |
+  | `test-single-assert`      | only `const`s, then one assert; no calls inside it  |
   | `test-unit-imports`       | `bun:test`, `@std/assert` and the module under test |
   | `test-imports-own-module` | the module is loaded, so coverage measures it       |
   | `engine-has-test`         | every engine module has a sibling test              |
@@ -57,7 +57,7 @@ without them until then.
   | `no-mocks`                | no mocks, spies or fake clocks; no e2e route stubs  |
   | `no-component-tests`      | no `*_test.tsx` and no component test libraries     |
   | `disable-needs-reason`    | every `oxlint-disable` names its rules and says why |
-  | `e2e-role-locators`       | `getByRole` and `getByLabel` only                   |
+  | `e2e-role-locators`       | role and label locators only; no selectors on pages |
   | `e2e-page-structure`      | page tests: one `goto`, asserts at the end          |
 
   The unit rules (`test-unit-imports`, `test-imports-own-module`,
@@ -65,7 +65,18 @@ without them until then.
   built-in rules, `consistent-type-assertions` and `no-non-null-assertion`. In
   `e2e/`, the shape rules (`test-top-level`, `test-no-helpers`,
   `test-single-assert`) and `no-type-assertions` are off too. In `snapshots/`,
-  the assert may hold a locator call.
+  `test-single-assert` only counts: one assert, last. Actions may come before
+  it, and it may hold a locator call.
+
+  `e2e-role-locators` knows `page.click(selector)` from `locator.click()` by
+  the receiver's name: `page`, `frame`, `popup` or a name ending in `Page`,
+  `Frame` or `Popup`. A page under another name gets through. A call with no
+  argument, or only options, is a locator action.
+
+  The plugin's own tests in `plugins/` are outside the test style lint. They use
+  helpers and loops on purpose.
+- **Limits:** `page.evaluate` with DOM queries, `.filter({ hasText })` and a
+  side effect inside a `const` (`const _ = input.push(x)`) are held by review.
 - **Why:** rules 7 and 8.
 - **When:** first code PR.
 - **Done when:** each rule fails the lint on a violation, and has its own test.
@@ -78,16 +89,18 @@ without them until then.
 ## Import boundary lint
 
 - **What:** the engine imports nothing from the UI, the DOM or I/O. Imports
-  point inward. `import type` passes. The `engine-imports` rule lets an engine
-  file import only engine files, so packages are out too.
+  point inward. The `engine-imports` rule lets an engine file import only engine
+  files, types included, so packages are out too.
 - **Why:** rule 6. A pure core runs on any thread and under `bun test`, and
   gives preview and export one layout.
 - **When:** first code PR.
 - **Done when:** an engine file that imports UI or I/O code fails the lint.
 - **Globals:** `src/engine/tsconfig.json` has no DOM lib and no Bun or Node
   types, so `document`, `window`, `fetch` and the like don't typecheck there.
-- **Limits:** a per-file lint does not see transitive imports. Engine tests are
-  typechecked with every global.
+  A `/// <reference>` directive anywhere in `src/` fails the lint.
+- **Limits:** the lint reads one file at a time. It holds because every engine
+  file is held, so imports can't leave the engine. Engine tests are typechecked
+  with every global.
 
 ## Image snapshots
 

@@ -65,8 +65,9 @@ export default {
 
     /**
      * Exactly one assert call per test (assert* or expect), as the last
-     * statement. The act goes in a const: no call or await inside the assert.
-     * In snapshots/ the assert takes a locator call, so only the count holds.
+     * statement. Only `const` declarations come before it, and the act goes in
+     * one: no call or await inside the assert. In snapshots/ the test drives the
+     * page and the assert takes a locator call, so only the count holds.
      */
     "test-single-assert": {
       create(context: Context) {
@@ -112,6 +113,16 @@ export default {
               last?.type === "AwaitExpression" ? last.argument : last;
             const root = chainRoot(call);
             if (current.asserts.length === 1 && current.asserts[0] === root) {
+              if (isSnapshot || fn.body.type !== "BlockStatement") return;
+              const before: Node[] = fn.body.body.slice(0, -1);
+              for (const statement of before) {
+                if (statement.kind === "const") continue;
+                context.report({
+                  node: statement,
+                  message:
+                    "Only `const` declarations come before the assert: `const result = …`.",
+                });
+              }
               return;
             }
             context.report({
@@ -204,7 +215,8 @@ export default {
 
     /**
      * The engine imports only the engine: no UI, no packages (Preact included),
-     * no node: or bun: modules. `import type` passes. Tests are held by
+     * no node: or bun: modules. Type imports too: a type import of a file that
+     * references the DOM brings its globals back. Tests are held by
      * test-unit-imports instead.
      */
     "engine-imports": {
@@ -224,7 +236,7 @@ export default {
           }
           context.report({
             node,
-            message: `The engine imports only the engine (\`import type\` is fine): "${source ?? "a computed path"}"`,
+            message: `The engine imports only the engine, types included: "${source ?? "a computed path"}"`,
           });
         };
         return {
@@ -235,14 +247,15 @@ export default {
               message: "The engine holds no JSX: it would import Preact.",
             });
           },
-          ImportDeclaration(node: Node) {
-            if (node.importKind !== "type") check(node);
-          },
+          ImportDeclaration: check,
           ExportNamedDeclaration(node: Node) {
-            if (node.source && node.exportKind !== "type") check(node);
+            if (node.source) check(node);
           },
-          ExportAllDeclaration(node: Node) {
-            if (node.exportKind !== "type") check(node);
+          ExportAllDeclaration: check,
+          // `import("…").A` in a type, and `import a = require("…")`
+          TSImportType: check,
+          TSExternalModuleReference(node: Node) {
+            check({ ...node, source: node.expression });
           },
           ImportExpression: check,
         };
@@ -354,7 +367,13 @@ export default {
       },
     },
 
-    /** Playwright locators are role or label based, page objects included. */
+    /**
+     * Playwright locators are role or label based, page objects included. Also
+     * no selector actions on a page or frame (`page.click(selector)`). Those are
+     * told apart from locator actions by the receiver's name, and by the first
+     * argument: a page method takes a selector there, a locator action takes
+     * nothing or options.
+     */
     "e2e-role-locators": {
       create(context: Context) {
         return {
@@ -362,7 +381,15 @@ export default {
             const { callee } = node;
             if (callee.type !== "MemberExpression") return;
             const name = callee.property.name;
-            if (!BANNED_LOCATORS.has(name)) return;
+            const first: Node | undefined = node.arguments[0];
+            const isSelectorAction =
+              SELECTOR_METHODS.has(name) &&
+              isPageLike(callee.object) &&
+              first !== undefined &&
+              first.type !== "ObjectExpression";
+            if (!BANNED_LOCATORS.has(name) && !isSelectorAction) {
+              return;
+            }
             context.report({
               node: callee.property,
               message: `Use getByRole or getByLabel, not ${name}().`,
@@ -426,14 +453,56 @@ const COMPONENT_TEST_LIBS = [
 ];
 const BANNED_LOCATORS = new Set([
   "locator",
+  "frameLocator",
+  "waitForSelector",
   "$",
   "$$",
+  "$eval",
+  "$$eval",
   "getByTestId",
   "getByText",
   "getByPlaceholder",
   "getByAltText",
   "getByTitle",
 ]);
+
+// Page and Frame methods that take a selector. Locators have the same names
+// without one, so these count only on a page or frame.
+const SELECTOR_METHODS = new Set([
+  "check",
+  "click",
+  "dblclick",
+  "dispatchEvent",
+  "dragAndDrop",
+  "fill",
+  "focus",
+  "getAttribute",
+  "hover",
+  "innerHTML",
+  "innerText",
+  "inputValue",
+  "isChecked",
+  "isDisabled",
+  "isEditable",
+  "isEnabled",
+  "isHidden",
+  "isVisible",
+  "press",
+  "selectOption",
+  "setChecked",
+  "setInputFiles",
+  "tap",
+  "textContent",
+  "type",
+  "uncheck",
+]);
+
+// page, this.page, newPage, popup, frame, page.mainFrame()
+function isPageLike(node: Node): boolean {
+  const target = node.type === "CallExpression" ? node.callee : node;
+  const name = target.property?.name ?? target.name;
+  return /^(page|frame|popup)$|(Page|Frame|Popup)$/.test(name ?? "");
+}
 
 function slashed(filename: string): string {
   return `/${filename.replaceAll("\\", "/")}`.replace(/^\/\//, "/");

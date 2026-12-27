@@ -110,3 +110,31 @@ test("a type assertion outside tests passes", () => {
 
   deepStrictEqual(result, []);
 });
+
+const TRIPLE_SLASH = "typescript(triple-slash-reference)";
+
+// Each would bring globals into the engine typecheck, directly or through an
+// `import type` of the file
+for (const path of ["src/engine/a.ts", "src/ui/a.ts"]) {
+  for (const reference of [
+    'lib="dom"',
+    'types="bun"',
+    'path="../ui/globals.d.ts"',
+  ]) {
+    test(`a reference ${reference} fails in ${path}`, () => {
+      const code = `/// <reference ${reference} />\nexport type A = number;\n`;
+
+      const result = lint(path, code);
+
+      deepStrictEqual(result, [TRIPLE_SLASH]);
+    });
+  }
+}
+
+test("a type import from a package fails in the engine", () => {
+  const code = 'import type { VNode } from "preact";\nexport type A = VNode;\n';
+
+  const result = lint("src/engine/a.ts", code);
+
+  deepStrictEqual(result, ["preposterus(engine-imports)"]);
+});
